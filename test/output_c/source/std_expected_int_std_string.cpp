@@ -78,6 +78,13 @@ bool MR_C_std_expected_int_std_string_success(const MR_C_std_expected_int_std_st
     ) // MRBINDC_TRY
 }
 
+MR_C_std_expected_int_std_string *MR_C_std_expected_int_std_string_FromError(const char *error, const char *error_end)
+{
+    MRBINDC_TRY(
+    return (MR_C_std_expected_int_std_string *)new std::expected<int, std::string>(std::expected<int, std::string>(std::unexpect, ((error ? void() : MRBINDC_THROW("Parameter `error` can not be null.", void)), (error_end ? std::string(error, std::size_t(error_end - error)) : std::string(error)))));
+    ) // MRBINDC_TRY
+}
+
 const int *MR_C_std_expected_int_std_string_value(const MR_C_std_expected_int_std_string *_this)
 {
     MRBINDC_TRY(

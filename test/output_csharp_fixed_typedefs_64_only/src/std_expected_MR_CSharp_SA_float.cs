@@ -65,6 +65,16 @@ public static partial class MR
                 }
 
                 /// <summary>
+                /// Constructs an instance representing an error, storing a copy of `error`.
+                /// </summary>
+                public static unsafe MR.CS.Std.Expected_MRCSharpSA_Float fromError(float error)
+                {
+                    [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_std_expected_MR_CSharp_SA_float_FromError", ExactSpelling = true)]
+                    extern static unsafe MR.CS.Std.Expected_MRCSharpSA_Float._Underlying *__MR_C_std_expected_MR_CSharp_SA_float_FromError(float error);
+                    return new(__MR_C_std_expected_MR_CSharp_SA_float_FromError(error), is_owning: true);
+                }
+
+                /// <summary>
                 /// If this instance represents success, returns the stored `MR::CSharp::SA`. Otherwise null.
                 /// </summary>
                 public unsafe MR.CS.CSharp.Const_SA? value()
