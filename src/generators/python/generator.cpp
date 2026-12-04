@@ -2136,6 +2136,7 @@ namespace mrbind::Python
         std::size_t star = sig.find("(*)(");
         std::string c_ret = Trim(sig.substr(0, star));
         std::vector<std::string> c_param_types;
+        std::string return_pass_by;
         {
             std::string inner = sig.substr(star + 4, sig.size() - star - 5);
             int depth = 0;
@@ -2151,13 +2152,16 @@ namespace mrbind::Python
                     std::size_t k = decl.size();
                     while (k > 0 && (std::isalnum((unsigned char)decl[k - 1]) || decl[k - 1] == '_'))
                         k--;
-                    c_param_types.push_back(Trim(decl.substr(0, k)));
+                    if (EndsWith(decl, "*_return_pass_by"))
+                        return_pass_by = Trim(decl.substr(0, k)); // The output parameter of a class returned by value, before the regular ones.
+                    else
+                        c_param_types.push_back(Trim(decl.substr(0, k)));
                     start = j + 1;
                 }
             }
             c_param_types.resize(c_param_types.size() - 2); // `_userdata` and `_cleanup_value`.
         }
-        std::string params, py_args;
+        std::string params = return_pass_by.empty() ? "" : return_pass_by + " rpb_, ", py_args;
         std::size_t i = 0;
         bool ok = true;
         for (const auto &p : call->params)
@@ -2193,7 +2197,49 @@ namespace mrbind::Python
             ok = false;
         std::string rtype = c_ret;
         std::optional<std::string> ret_conv;
-        if (ok && rtype != "void")
+        // An `expected` with a `std::string` error: the result of the callable is the value, an exception raised by it is the error.
+        const TypeInfo *ret_ex = std::count(rtype.begin(), rtype.end(), '*') == 1 && types_by_c_name.contains(StripType(rtype).base) ? types_by_c_name.at(StripType(rtype).base) : nullptr;
+        if (ret_ex && !ret_ex->is_expected)
+            ret_ex = nullptr;
+        if (ok && ret_ex)
+        {
+            const CInterop::ClassMethod *def = FindMethod(*ret_ex, "_DefaultConstruct");
+            const CInterop::ClassMethod *from_error = FindMethod(*ret_ex, "_FromError");
+            const CInterop::ClassMethod *value_mut = FindMethod(*ret_ex, "_value_mut");
+            std::string vt = StripType(ret_ex->expected_value).base;
+            std::optional<std::string> assign;
+            if (vt != "void" && value_mut && value_mut->params.size() == 1 && value_mut->params[0].c_params.size() == 1)
+                assign = AssignFromPy(vt, "dst_", "r_");
+            if (return_pass_by.empty() || !def || !from_error || StripType(ret_ex->expected_error).base != "std::string" || from_error->params.size() != 2 || from_error->params[1].c_params.size() != 2 || (vt != "void" && !assign))
+            {
+                ok = false;
+            }
+            else
+            {
+                std::string c = ret_ex->c_name;
+                std::string r = "    " + c + " *ret_ = nullptr;\n    if (r_)\n    {\n        ret_ = " + def->c_name + "();\n";
+                if (assign)
+                {
+                    // `AssignFromPy()` returns null on failure, then the error is the `TypeError`.
+                    r += "        const void *ok_ = [&]() -> const void *\n        {\n            auto dst_ = " + value_mut->c_name + "((" + value_mut->params[0].c_params[0].c_type + ")ret_);\n";
+                    r += Strings::Indent(*assign, 2) + "            return ret_;\n        }();\n";
+                    r += "        if (!ok_) {" + c + "_Destroy(ret_); ret_ = nullptr;}\n";
+                }
+                r += "        Py_DECREF(r_);\n    }\n";
+                // The `BaseException`s that aren't `Exception`s (`KeyboardInterrupt`, `SystemExit`) propagate.
+                r += "    if (!ret_)\n    {\n        if (!PyErr_ExceptionMatches(PyExc_Exception)) rt::ThrowPythonError(gil_);\n";
+                r += "        std::string m_ = rt::TakeErrorMessage();\n        ret_ = " + from_error->c_name + "(m_.data(), m_.data() + m_.size());\n    }\n";
+                // The C++ side moves from the result and destroys it.
+                r += "    *rpb_ = " + StripType(return_pass_by).base + "_MoveAndDestroy;\n";
+                r += "    PyGILState_Release(gil_);\n    return ret_;\n";
+                ret_conv = std::move(r);
+            }
+        }
+        else if (!return_pass_by.empty())
+        {
+            ok = false; // A class by value.
+        }
+        else if (ok && rtype != "void")
         {
             ret_conv = PyToCReturn(call->ret.cpp_type, rtype, "r_", "ret_");
             ok = ret_conv.has_value();
@@ -2211,6 +2257,11 @@ namespace mrbind::Python
         o += py_args;
         o += "    PyObject *r_ = PyObject_CallObject((PyObject *)ud_, args_);\n";
         o += "    Py_DECREF(args_);\n";
+        if (ret_ex)
+        {
+            o += *ret_conv + "}\n";
+            return;
+        }
         o += "    if (!r_) rt::ThrowPythonError(gil_);\n";
         if (rtype == "void")
         {

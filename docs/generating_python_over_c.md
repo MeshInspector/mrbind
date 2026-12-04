@@ -119,8 +119,8 @@ The pybind11 target has a few naming bugs that this generator doesn't copy:
 * The offset of a reference field (`_offsetof_<field>`) is that of the next non-reference field minus the pointer sizes, if the parser's target platform has another pointer size (the other offsets are computed on this one). Without such a next field there is none.
 * The sets have no `erase()` in the C bindings, so `discard()`, `remove()` and `pop()` rebuild the set. `pop()` returns the removed element.
 * The empty tag types (e.g. `std::monostate`, a `std::greater<T>` comparator) are classes without constructors, like in pybind11. The C bindings don't take them, so a parameter of such type is only checked.
-* `expected<T, E>` is a class (with `__bool__()`, `value()` and `error()`) only as the element of a `std::vector`. Elsewhere a returned one is unwrapped into the value, or raises its error. It has no `make_unexpected()`, the C bindings can't make one in the error state.
-* A `std::function` returning `expected<T, E>` can hold a Python function (pybind11 can't).
+* `expected<T, E>` is a class (with `__bool__()`, `value()` and `error()`) only as the element of a `std::vector`. Elsewhere a returned one is unwrapped into the value, or raises its error. It has no `make_unexpected()`.
+* A `std::function` returning `expected<T, std::string>` can hold a Python function (pybind11 can't). Its result is the value (ignored for `expected<void, std::string>`), and an `Exception` it raises is the error: its `str()`, or the name of its type if that is empty. A result that doesn't convert to `T` is the error of the `TypeError`. The other `BaseException`s (`KeyboardInterrupt`, `SystemExit`) propagate through C++.
 * The abstract classes have no `assign()`, the C bindings don't assign them.
 * The methods that `using Base::f;` brings into a class are bound on it too (the fields aren't, like in pybind11): the description can't tell them from the methods hiding those of the base.
 * A `std::optional` without a class in the C bindings (e.g. only a parameter) has no Python class, its parameters take the value or `None`.

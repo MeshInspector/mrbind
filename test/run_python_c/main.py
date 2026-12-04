@@ -80,6 +80,23 @@ check(type(cs.test_shcptr(cs.SA(), cs.SA())) is cs.ConstSA and type(cs.test_shpt
 cv = m.Const_std_vector_int(v)
 check(list(cv) == [0, 0, 0, 7] and not hasattr(cv, "append") and isinstance(v, m.Const_std_vector_int), "const vector")
 
+# Callbacks returning `expected`: the result is the value, a raised `Exception` is the error.
+se = m.StdExpected
+check(se.CallExpFunc(lambda x: x * 2, 21) == "value 42", "expected callback value")
+
+
+def fail(x):
+    raise ValueError(f"bad {x}")
+
+
+check(se.CallExpFunc(fail, 3) == "error bad 3", "expected callback error")
+check(se.CallExpFunc(lambda x: "str", 1).startswith("error "), "expected callback value of a wrong type")
+check(se.CallExpFunc(m.func_std_expected_int_std_string_from_int(fail), 4) == "error bad 4", "expected callback wrapper")
+check(se.CallExpVoidFunc(lambda: None) == "value", "expected<void> callback value")
+check(se.CallExpVoidFunc(lambda: 1 / 0) == "error division by zero", "expected<void> callback error")
+check(se.CallExpVoidFunc(lambda: (_ for _ in ()).throw(RuntimeError())) == "error RuntimeError", "error without a message")
+# A `KeyboardInterrupt` would propagate as a C++ exception, which these C bindings (without `--no-handle-exceptions`) don't pass through.
+
 # `--extra-python` functions are a part of the module.
 check(m.make_a("extra").x == "extra" and m.make_a.__module__ == "mrbind_test", "extra python")
 

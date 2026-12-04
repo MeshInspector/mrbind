@@ -1092,6 +1092,38 @@ namespace mrbind_py
         throw e;
     }
 
+    // Takes the current Python error, returning its `str()`, or the name of its type if that is empty. For the callbacks returning an `expected`.
+    inline std::string TakeErrorMessage()
+    {
+        PyObject *type = nullptr, *value = nullptr, *traceback = nullptr;
+        PyErr_Fetch(&type, &value, &traceback);
+        PyErr_NormalizeException(&type, &value, &traceback);
+        std::string ret;
+        auto Append = [&](PyObject *s)
+        {
+            if (!s)
+                return;
+            if (PyObject *b = PyUnicode_AsUTF8String(s))
+            {
+                char *data = nullptr;
+                Py_ssize_t size = 0;
+                if (PyBytes_AsStringAndSize(b, &data, &size) == 0)
+                    ret.assign(data, std::size_t(size));
+                Py_DECREF(b);
+            }
+            Py_DECREF(s);
+        };
+        if (value)
+            Append(PyObject_Str(value));
+        if (ret.empty() && type)
+            Append(PyObject_GetAttrString(type, "__name__"));
+        PyErr_Clear();
+        Py_XDECREF(type);
+        Py_XDECREF(value);
+        Py_XDECREF(traceback);
+        return ret;
+    }
+
     // Like the pybind11 target: prints the first 3 calls of a deprecated function to stderr.
     inline void WarnDeprecated(int &counter, const char *module, const char *name, const char *message)
     {
