@@ -117,6 +117,27 @@ public static partial class MR
                 extern static unsafe MR.CS.Std.Vector_StdExpectedIntStdString._Underlying *__MR_StdExpected_GetExpVec();
                 return MR.CS.Misc.Move(new MR.CS.Std.Vector_StdExpectedIntStdString(__MR_StdExpected_GetExpVec(), is_owning: true));
             }
+
+            // Callbacks returning `expected`.
+            /// <summary>
+            /// Generated from function `MR::StdExpected::CallExpFunc`.
+            /// </summary>
+            public static unsafe MR.CS.Misc._Moved<MR.CS.Std.String> callExpFunc(MR.CS.Std._ByValue_Function_StdExpectedIntStdString_From_Int f, int x)
+            {
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_StdExpected_CallExpFunc", ExactSpelling = true)]
+                extern static unsafe MR.CS.Std.String._Underlying *__MR_StdExpected_CallExpFunc(MR.CS.Misc._PassBy f_pass_by, MR.CS.Std.Function_StdExpectedIntStdString_From_Int._Underlying *f, int x);
+                return MR.CS.Misc.Move(new MR.CS.Std.String(__MR_StdExpected_CallExpFunc(f.PassByMode, f.Value is not null ? f.Value._UnderlyingPtr : null, x), is_owning: true));
+            }
+
+            /// <summary>
+            /// Generated from function `MR::StdExpected::CallExpVoidFunc`.
+            /// </summary>
+            public static unsafe MR.CS.Misc._Moved<MR.CS.Std.String> callExpVoidFunc(MR.CS.Std._ByValue_Function_StdExpectedVoidStdString f)
+            {
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_StdExpected_CallExpVoidFunc", ExactSpelling = true)]
+                extern static unsafe MR.CS.Std.String._Underlying *__MR_StdExpected_CallExpVoidFunc(MR.CS.Misc._PassBy f_pass_by, MR.CS.Std.Function_StdExpectedVoidStdString._Underlying *f);
+                return MR.CS.Misc.Move(new MR.CS.Std.String(__MR_StdExpected_CallExpVoidFunc(f.PassByMode, f.Value is not null ? f.Value._UnderlyingPtr : null), is_owning: true));
+            }
         }
     }
 }

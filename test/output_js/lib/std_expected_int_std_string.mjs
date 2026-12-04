@@ -45,6 +45,23 @@ export class MR_C_std_expected_int_std_string extends ffi.CppObject
         super(L.MR_C_std_expected_int_std_string.__ctor(args), L.MR_C_std_expected_int_std_string.__destroy, null);
     }
 
+    static FromError(error)
+    {
+        const __sp = ffi.stackSave();
+        try
+        {
+            const __str_error = ffi.utf8(ffi.nonNullString(error, "error"));
+            const __end_error = ffi.utf8End();
+            const __ret = ffi.C.MR_C_std_expected_int_std_string_FromError(__str_error, __end_error);
+            ffi.check();
+            return (new L.MR_C_std_expected_int_std_string(ffi.RAW, (__ret >>> 0), true, null)).valueOrThrow();
+        }
+        finally
+        {
+            ffi.stackRestore(__sp);
+        }
+    }
+
     assignFromAnother(other)
     {
         ffi.C.MR_C_std_expected_int_std_string_AssignFromAnother(this.rawPointer(), ffi.PASS_BY_COPY, ffi.ptrNonNull(other, "other"));

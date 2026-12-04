@@ -26,6 +26,12 @@ export declare class MR_C_expected_MR_CSharp_ExposedLayout_float extends ffi.Cpp
     /** Wraps an existing object: `new X(ffi.RAW, pointer, owned, owner)`. Not for normal use. */
     constructor(raw: typeof ffi.RAW, pointer: number, owned: boolean, owner: unknown);
     /**
+     * Constructs an instance representing an error, storing a copy of `error`.
+     *
+     * Calls `MR_C_expected_MR_CSharp_ExposedLayout_float_FromError()`. The C++ function returns `expected<MR::CSharp::ExposedLayout, float>`: the value is returned and an error is thrown as `UnexpectedResultException`.
+     */
+    static FromError(error: number): L.MR_CSharp_ExposedLayout;
+    /**
      * Assigns the contents from another instance. Both objects remain alive after the call.
      * The reference to the parameter `other` might be preserved in this object.
      *

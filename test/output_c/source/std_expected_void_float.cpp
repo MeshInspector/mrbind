@@ -75,6 +75,13 @@ bool MR_C_std_expected_void_float_success(const MR_C_std_expected_void_float *_t
     ) // MRBINDC_TRY
 }
 
+MR_C_std_expected_void_float *MR_C_std_expected_void_float_FromError(float error)
+{
+    MRBINDC_TRY(
+    return (MR_C_std_expected_void_float *)new std::expected<void, float>(std::expected<void, float>(std::unexpect, error));
+    ) // MRBINDC_TRY
+}
+
 bool MR_C_std_expected_void_float_value(const MR_C_std_expected_void_float *_this)
 {
     MRBINDC_TRY(

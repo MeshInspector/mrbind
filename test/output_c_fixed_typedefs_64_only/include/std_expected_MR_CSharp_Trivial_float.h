@@ -63,6 +63,10 @@ MR_C_API MR_C_std_expected_MR_CSharp_Trivial_float *MR_C_std_expected_MR_CSharp_
 /// Parameter `_this` can not be null. It is a single object.
 MR_C_API bool MR_C_std_expected_MR_CSharp_Trivial_float_success(const MR_C_std_expected_MR_CSharp_Trivial_float *_this);
 
+/// Constructs an instance representing an error, storing a copy of `error`.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_C_std_expected_MR_CSharp_Trivial_float_Destroy()` to free it when you're done using it.
+MR_C_API MR_C_std_expected_MR_CSharp_Trivial_float *MR_C_std_expected_MR_CSharp_Trivial_float_FromError(float error);
+
 /// If this instance represents success, returns the stored `MR::CSharp::Trivial`. Otherwise null.
 /// Parameter `_this` can not be null. It is a single object.
 /// The reference to this object might be preserved as the return value.

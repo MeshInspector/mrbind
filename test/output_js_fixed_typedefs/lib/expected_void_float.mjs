@@ -69,6 +69,25 @@ export class MR_C_expected_void_float extends ffi.CppObject
         super(L.MR_C_expected_void_float.__ctor(args), L.MR_C_expected_void_float.__destroy, null);
     }
 
+    static FromError(error)
+    {
+        const __sp = ffi.stackSave();
+        try
+        {
+            const __ret = ffi.C.MR_C_expected_void_float_FromError(error);
+            ffi.check();
+            (new L.MR_C_expected_void_float(ffi.RAW, (__ret >>> 0), true, null)).valueOrThrow();
+        }
+        catch (__e)
+        {
+            throw ffi.cppError(__e);
+        }
+        finally
+        {
+            ffi.stackRestore(__sp);
+        }
+    }
+
     assignFromAnother(other)
     {
         const __sp = ffi.stackSave();

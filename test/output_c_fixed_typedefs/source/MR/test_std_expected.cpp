@@ -7,6 +7,7 @@
 
 #include <cstdint>
 #include <expected>
+#include <functional>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -84,5 +85,22 @@ void MR_StdExpected_SetExpVoidDef(const MR_C_expected_void_float *_1)
 MR_C_std_vector_expected_int32_t_std_string *MR_StdExpected_GetExpVec(void)
 {
     return (MR_C_std_vector_expected_int32_t_std_string *)new std::vector<std::expected<int32_t, std::string>>(::MR::StdExpected::GetExpVec());
+}
+
+MR_C_std_string *MR_StdExpected_CallExpFunc(MR_C_PassBy f_pass_by, MR_C_std_function_expected_int32_t_std_string_from_int32_t *f, int32_t x)
+{
+    MRBINDC_CLASSARG_GUARD(f, std::function<std::expected<int32_t, std::string>(int32_t)>);
+    return (MR_C_std_string *)new std::string(::MR::StdExpected::CallExpFunc(
+        (MRBINDC_CLASSARG_DEF_CTOR(f, std::function<std::expected<int32_t, std::string>(int32_t)>) MRBINDC_CLASSARG_COPY(f, (std::function<std::expected<int32_t, std::string>(int32_t)>), std::function<std::expected<int32_t, std::string>(int32_t)>) MRBINDC_CLASSARG_MOVE(f, (std::function<std::expected<int32_t, std::string>(int32_t)>), std::function<std::expected<int32_t, std::string>(int32_t)>) MRBINDC_CLASSARG_NO_DEF_ARG(f, MR_C_PassBy_DefaultArgument, std::function<std::expected<int32_t, std::string>(int32_t)>) MRBINDC_CLASSARG_NO_DEF_ARG(f, MR_C_PassBy_NoObject, std::function<std::expected<int32_t, std::string>(int32_t)>) MRBINDC_CLASSARG_END(f, std::function<std::expected<int32_t, std::string>(int32_t)>)),
+        x
+    ));
+}
+
+MR_C_std_string *MR_StdExpected_CallExpVoidFunc(MR_C_PassBy f_pass_by, MR_C_std_function_expected_void_std_string *f)
+{
+    MRBINDC_CLASSARG_GUARD(f, std::function<std::expected<void, std::string>(void)>);
+    return (MR_C_std_string *)new std::string(::MR::StdExpected::CallExpVoidFunc(
+        (MRBINDC_CLASSARG_DEF_CTOR(f, std::function<std::expected<void, std::string>(void)>) MRBINDC_CLASSARG_COPY(f, (std::function<std::expected<void, std::string>(void)>), std::function<std::expected<void, std::string>(void)>) MRBINDC_CLASSARG_MOVE(f, (std::function<std::expected<void, std::string>(void)>), std::function<std::expected<void, std::string>(void)>) MRBINDC_CLASSARG_NO_DEF_ARG(f, MR_C_PassBy_DefaultArgument, std::function<std::expected<void, std::string>(void)>) MRBINDC_CLASSARG_NO_DEF_ARG(f, MR_C_PassBy_NoObject, std::function<std::expected<void, std::string>(void)>) MRBINDC_CLASSARG_END(f, std::function<std::expected<void, std::string>(void)>))
+    ));
 }
 

@@ -14,4 +14,6 @@ export { MR_StdExpected_SetExpVoidConstRef as SetExpVoidConstRef } from "../../l
 export { MR_StdExpected_SetExpVoidDefTrivial as SetExpVoidDefTrivial } from "../../lib/_all.mjs";
 export { MR_StdExpected_SetExpVoidDef as SetExpVoidDef } from "../../lib/_all.mjs";
 export { MR_StdExpected_GetExpVec as GetExpVec } from "../../lib/_all.mjs";
+export { MR_StdExpected_CallExpFunc as CallExpFunc } from "../../lib/_all.mjs";
+export { MR_StdExpected_CallExpVoidFunc as CallExpVoidFunc } from "../../lib/_all.mjs";
 

@@ -23,6 +23,7 @@ pub mod expected_MR_CSharp_Trivial_float;
 pub mod expected_int32_t_float;
 pub mod expected_int32_t_std_string;
 pub mod expected_void_float;
+pub mod expected_void_std_string;
 pub mod iostream;
 pub mod phmap_btree_map_int32_t_float;
 pub mod phmap_btree_multimap_int32_t_float;
@@ -47,6 +48,8 @@ pub mod std_function_MR_CSharp_E1_from_MR_CSharp_E1;
 pub mod std_function_MR_CSharp_ExposedLayoutC_from_MR_CSharp_ExposedLayoutC;
 pub mod std_function_MR_StdFunction_A;
 pub mod std_function_MR_StdFunction_E_from_int32_t_MR_StdFunction_E;
+pub mod std_function_expected_int32_t_std_string_from_int32_t;
+pub mod std_function_expected_void_std_string;
 pub mod std_function_int32_t;
 pub mod std_function_int32_t_from_int32_t_int32_t;
 pub mod std_function_int32_t_from_std_string;
@@ -814,6 +817,7 @@ pub mod mr
         pub use crate::expected_int32_t_float::expected_int32_t_float;
         pub use crate::expected_int32_t_std_string::expected_int32_t_std_string;
         pub use crate::expected_void_float::expected_void_float;
+        pub use crate::expected_void_std_string::expected_void_std_string;
         pub use crate::std_array_MR_StdContainers_A_42::std_array_MR_StdContainers_A_42;
         pub use crate::std_array_MR_StdContainers_NonAssignable_42::std_array_MR_StdContainers_NonAssignable_42;
         pub use crate::std_array_int32_t_43::std_array_int32_t_43;
@@ -829,6 +833,8 @@ pub mod mr
         pub use crate::std_function_MR_CSharp_ExposedLayoutC_from_MR_CSharp_ExposedLayoutC::std_function_MR_CSharp_ExposedLayoutC_from_MR_CSharp_ExposedLayoutC;
         pub use crate::std_function_MR_StdFunction_A::std_function_MR_StdFunction_A;
         pub use crate::std_function_MR_StdFunction_E_from_int32_t_MR_StdFunction_E::std_function_MR_StdFunction_E_from_int32_t_MR_StdFunction_E;
+        pub use crate::std_function_expected_int32_t_std_string_from_int32_t::std_function_expected_int32_t_std_string_from_int32_t;
+        pub use crate::std_function_expected_void_std_string::std_function_expected_void_std_string;
         pub use crate::std_function_int32_t_rvalue_ref::std_function_int32_t_rvalue_ref;
         pub use crate::std_function_int32_t_ref_from_int32_t_ref_int32_t_rvalue_ref::std_function_int32_t_ref_from_int32_t_ref_int32_t_rvalue_ref;
         pub use crate::std_function_int32_t_from_int32_t_int32_t::std_function_int32_t_from_int32_t_int32_t;
@@ -1337,6 +1343,8 @@ pub mod mr
         pub use crate::MR::test_std_expected::set_exp_void_def_trivial;
         pub use crate::MR::test_std_expected::set_exp_void_def;
         pub use crate::MR::test_std_expected::get_exp_vec;
+        pub use crate::MR::test_std_expected::call_exp_func;
+        pub use crate::MR::test_std_expected::call_exp_void_func;
     }
 
     pub mod std_filesystem

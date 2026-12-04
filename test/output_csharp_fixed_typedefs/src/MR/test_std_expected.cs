@@ -96,7 +96,30 @@ public static partial class MR
                 return MR.CS.Misc.Move(new MR.CS.Std.Vector_ExpectedInt32TStdString(__MR_StdExpected_GetExpVec(), is_owning: true));
             }
 
+            // Callbacks returning `expected`.
+            /// <summary>
+            /// Generated from function `MR::StdExpected::CallExpFunc`.
+            /// </summary>
+            public static unsafe MR.CS.Misc._Moved<MR.CS.Std.String> callExpFunc(MR.CS.Std._ByValue_Function_ExpectedInt32TStdString_From_Int32T f, int x)
+            {
+                return MR.CS.Misc.Move(new MR.CS.Std.String(__MR_StdExpected_CallExpFunc(f.PassByMode, f.Value is not null ? f.Value._UnderlyingPtr : null, x), is_owning: true));
+            }
+
+            /// <summary>
+            /// Generated from function `MR::StdExpected::CallExpVoidFunc`.
+            /// </summary>
+            public static unsafe MR.CS.Misc._Moved<MR.CS.Std.String> callExpVoidFunc(MR.CS.Std._ByValue_Function_ExpectedVoidStdString f)
+            {
+                return MR.CS.Misc.Move(new MR.CS.Std.String(__MR_StdExpected_CallExpVoidFunc(f.PassByMode, f.Value is not null ? f.Value._UnderlyingPtr : null), is_owning: true));
+            }
+
             // DllImport:
+
+            [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_StdExpected_CallExpFunc", ExactSpelling = true)]
+            extern static unsafe MR.CS.Std.String._Underlying *__MR_StdExpected_CallExpFunc(MR.CS.Misc._PassBy f_pass_by, MR.CS.Std.Function_ExpectedInt32TStdString_From_Int32T._Underlying *f, int x);
+
+            [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_StdExpected_CallExpVoidFunc", ExactSpelling = true)]
+            extern static unsafe MR.CS.Std.String._Underlying *__MR_StdExpected_CallExpVoidFunc(MR.CS.Misc._PassBy f_pass_by, MR.CS.Std.Function_ExpectedVoidStdString._Underlying *f);
 
             [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_StdExpected_GetExp", ExactSpelling = true)]
             extern static unsafe MR.CS.Expected_Int32T_StdString._Underlying *__MR_StdExpected_GetExp();

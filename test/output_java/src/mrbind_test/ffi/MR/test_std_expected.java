@@ -20,5 +20,7 @@ public final class test_std_expected
         public static final java.lang.invoke.MethodHandle MR_StdExpected_SetExpVoidDefTrivial = mrbind_test.Ffi.downcall("", "MR_StdExpected_SetExpVoidDefTrivial", java.lang.foreign.FunctionDescriptor.ofVoid(java.lang.foreign.ValueLayout.ADDRESS));
         public static final java.lang.invoke.MethodHandle MR_StdExpected_SetExpVoidDef = mrbind_test.Ffi.downcall("", "MR_StdExpected_SetExpVoidDef", java.lang.foreign.FunctionDescriptor.ofVoid(java.lang.foreign.ValueLayout.ADDRESS));
         public static final java.lang.invoke.MethodHandle MR_StdExpected_GetExpVec = mrbind_test.Ffi.downcall("", "MR_StdExpected_GetExpVec", java.lang.foreign.FunctionDescriptor.of(java.lang.foreign.ValueLayout.ADDRESS));
+        public static final java.lang.invoke.MethodHandle MR_StdExpected_CallExpFunc = mrbind_test.Ffi.downcall("", "MR_StdExpected_CallExpFunc", java.lang.foreign.FunctionDescriptor.of(java.lang.foreign.ValueLayout.ADDRESS, java.lang.foreign.ValueLayout.JAVA_INT, java.lang.foreign.ValueLayout.ADDRESS, java.lang.foreign.ValueLayout.JAVA_INT));
+        public static final java.lang.invoke.MethodHandle MR_StdExpected_CallExpVoidFunc = mrbind_test.Ffi.downcall("", "MR_StdExpected_CallExpVoidFunc", java.lang.foreign.FunctionDescriptor.of(java.lang.foreign.ValueLayout.ADDRESS, java.lang.foreign.ValueLayout.JAVA_INT, java.lang.foreign.ValueLayout.ADDRESS));
     }
 }

@@ -14,6 +14,7 @@ unsafe extern "C"
     pub fn MR_C_std_expected_MR_CSharp_E1_float_ConstructFromAnother(other: *const crate::ffi::MR_C_std_expected_MR_CSharp_E1_float) -> *mut crate::ffi::MR_C_std_expected_MR_CSharp_E1_float;
     pub fn MR_C_std_expected_MR_CSharp_E1_float_AssignFromAnother(_this: *mut crate::ffi::MR_C_std_expected_MR_CSharp_E1_float, other: *const crate::ffi::MR_C_std_expected_MR_CSharp_E1_float);
     pub fn MR_C_std_expected_MR_CSharp_E1_float_success(_this: *const crate::ffi::MR_C_std_expected_MR_CSharp_E1_float) -> bool;
+    pub fn MR_C_std_expected_MR_CSharp_E1_float_FromError(error: f32) -> *mut crate::ffi::MR_C_std_expected_MR_CSharp_E1_float;
     pub fn MR_C_std_expected_MR_CSharp_E1_float_value(_this: *const crate::ffi::MR_C_std_expected_MR_CSharp_E1_float) -> *const crate::ffi::MR_CSharp_E1;
     pub fn MR_C_std_expected_MR_CSharp_E1_float_error(_this: *const crate::ffi::MR_C_std_expected_MR_CSharp_E1_float) -> *const f32;
     pub fn MR_C_std_expected_MR_CSharp_E1_float_value_mut(_this: *mut crate::ffi::MR_C_std_expected_MR_CSharp_E1_float) -> *mut crate::ffi::MR_CSharp_E1;

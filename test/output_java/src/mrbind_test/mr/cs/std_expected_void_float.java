@@ -124,6 +124,25 @@ public final class std_expected_void_float extends mrbind_test.CppObject
     }
 
     /**
+     * Constructs an instance representing an error, storing a copy of `error`.
+     *
+     * Calls `MR_C_std_expected_void_float_FromError()`. The C++ function returns `std::expected<void, float>`: the value is returned and an error is thrown as `UnexpectedResultException`.
+     */
+    public static void FromError(float error)
+    {
+        try
+        {
+            java.lang.foreign.MemorySegment __ret = (java.lang.foreign.MemorySegment)mrbind_test.ffi.std_expected_void_float.H0.MR_C_std_expected_void_float_FromError.invokeExact(error);
+            mrbind_test.Ffi.checkException();
+            (new mrbind_test.mr.cs.std_expected_void_float(__ret, true, null)).valueOrThrow();
+        }
+        catch (java.lang.Throwable __e)
+        {
+            throw mrbind_test.Ffi.rethrow(__e);
+        }
+    }
+
+    /**
      * Returns true if this instance stores nothing (which represents success).
      *
      * Calls `MR_C_std_expected_void_float_value()`.

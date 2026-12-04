@@ -76,6 +76,13 @@ bool MR_C_std_expected_MR_CSharp_ExposedLayout_float_success(const MR_C_std_expe
     ) // MRBINDC_TRY
 }
 
+MR_C_std_expected_MR_CSharp_ExposedLayout_float *MR_C_std_expected_MR_CSharp_ExposedLayout_float_FromError(float error)
+{
+    MRBINDC_TRY(
+    return (MR_C_std_expected_MR_CSharp_ExposedLayout_float *)new std::expected<MR::CSharp::ExposedLayout, float>(std::expected<MR::CSharp::ExposedLayout, float>(std::unexpect, error));
+    ) // MRBINDC_TRY
+}
+
 const MR_CSharp_ExposedLayout *MR_C_std_expected_MR_CSharp_ExposedLayout_float_value(const MR_C_std_expected_MR_CSharp_ExposedLayout_float *_this)
 {
     MRBINDC_TRY(

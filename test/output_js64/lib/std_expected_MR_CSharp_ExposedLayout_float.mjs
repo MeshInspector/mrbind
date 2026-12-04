@@ -45,6 +45,13 @@ export class MR_C_std_expected_MR_CSharp_ExposedLayout_float extends ffi.CppObje
         super(L.MR_C_std_expected_MR_CSharp_ExposedLayout_float.__ctor(args), L.MR_C_std_expected_MR_CSharp_ExposedLayout_float.__destroy, null);
     }
 
+    static FromError(error)
+    {
+        const __ret = ffi.C.MR_C_std_expected_MR_CSharp_ExposedLayout_float_FromError(error);
+        ffi.check();
+        return (new L.MR_C_std_expected_MR_CSharp_ExposedLayout_float(ffi.RAW, Number(__ret), true, null)).valueOrThrow();
+    }
+
     assignFromAnother(other)
     {
         ffi.C.MR_C_std_expected_MR_CSharp_ExposedLayout_float_AssignFromAnother(BigInt(this.rawPointer()), BigInt(ffi.ptrNonNull(other, "other")));

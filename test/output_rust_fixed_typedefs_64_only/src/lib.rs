@@ -43,6 +43,7 @@ pub mod std_expected_MR_CSharp_Trivial_float;
 pub mod std_expected_int_float;
 pub mod std_expected_int_std_string;
 pub mod std_expected_void_float;
+pub mod std_expected_void_std_string;
 pub mod std_filesystem_path;
 pub mod std_function_MR_CSharp_E1_from_MR_CSharp_E1;
 pub mod std_function_MR_CSharp_ExposedLayoutC_from_MR_CSharp_ExposedLayoutC;
@@ -53,6 +54,8 @@ pub mod std_function_int_from_int_int;
 pub mod std_function_int_from_std_string;
 pub mod std_function_int_ref_from_int_ref_int_rvalue_ref;
 pub mod std_function_int_rvalue_ref;
+pub mod std_function_std_expected_int_std_string_from_int;
+pub mod std_function_std_expected_void_std_string;
 pub mod std_function_std_string_from_int_float;
 pub mod std_function_std_string_from_int_int;
 pub mod std_function_void;
@@ -797,6 +800,7 @@ pub mod mr
         pub use crate::std_expected_int_float::std_expected_int_float;
         pub use crate::std_expected_int_std_string::std_expected_int_std_string;
         pub use crate::std_expected_void_float::std_expected_void_float;
+        pub use crate::std_expected_void_std_string::std_expected_void_std_string;
         pub use crate::std_filesystem_path::std_filesystem_path;
         pub use crate::std_function_MR_CSharp_E1_from_MR_CSharp_E1::std_function_MR_CSharp_E1_from_MR_CSharp_E1;
         pub use crate::std_function_MR_CSharp_ExposedLayoutC_from_MR_CSharp_ExposedLayoutC::std_function_MR_CSharp_ExposedLayoutC_from_MR_CSharp_ExposedLayoutC;
@@ -807,6 +811,8 @@ pub mod mr
         pub use crate::std_function_int_from_int_int::std_function_int_from_int_int;
         pub use crate::std_function_int_from_std_string::std_function_int_from_std_string;
         pub use crate::std_function_int::std_function_int;
+        pub use crate::std_function_std_expected_int_std_string_from_int::std_function_std_expected_int_std_string_from_int;
+        pub use crate::std_function_std_expected_void_std_string::std_function_std_expected_void_std_string;
         pub use crate::std_function_std_string_from_int_float::std_function_std_string_from_int_float;
         pub use crate::std_function_std_string_from_int_int::std_function_std_string_from_int_int;
         pub use crate::std_function_void_from_MR_StdFunction_A::std_function_void_from_MR_StdFunction_A;
@@ -1282,6 +1288,8 @@ pub mod mr
         pub use crate::MR::test_std_expected::set_exp_void_def_trivial;
         pub use crate::MR::test_std_expected::set_exp_void_def;
         pub use crate::MR::test_std_expected::get_exp_vec;
+        pub use crate::MR::test_std_expected::call_exp_func;
+        pub use crate::MR::test_std_expected::call_exp_void_func;
     }
 
     pub mod std_filesystem
