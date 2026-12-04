@@ -59,6 +59,11 @@ bool MR_C_expected_MR_CSharp_SA_float_success(const MR_C_expected_MR_CSharp_SA_f
     return bool(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const std::expected<MR::CSharp::SA, float> *)(_this)));
 }
 
+MR_C_expected_MR_CSharp_SA_float *MR_C_expected_MR_CSharp_SA_float_FromError(float error)
+{
+    return (MR_C_expected_MR_CSharp_SA_float *)new std::expected<MR::CSharp::SA, float>(std::expected<MR::CSharp::SA, float>(std::unexpect, error));
+}
+
 const MR_CSharp_SA *MR_C_expected_MR_CSharp_SA_float_value(const MR_C_expected_MR_CSharp_SA_float *_this)
 {
     auto &_self = ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const std::expected<MR::CSharp::SA, float> *)(_this));

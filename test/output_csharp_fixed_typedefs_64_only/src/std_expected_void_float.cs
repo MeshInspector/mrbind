@@ -65,6 +65,16 @@ public static partial class MR
                 }
 
                 /// <summary>
+                /// Constructs an instance representing an error, storing a copy of `error`.
+                /// </summary>
+                public static unsafe MR.CS.Std.Expected_Void_Float fromError(float error)
+                {
+                    [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_std_expected_void_float_FromError", ExactSpelling = true)]
+                    extern static unsafe MR.CS.Std.Expected_Void_Float._Underlying *__MR_C_std_expected_void_float_FromError(float error);
+                    return new(__MR_C_std_expected_void_float_FromError(error), is_owning: true);
+                }
+
+                /// <summary>
                 /// Returns true if this instance stores nothing (which represents success).
                 /// </summary>
                 public unsafe bool value()

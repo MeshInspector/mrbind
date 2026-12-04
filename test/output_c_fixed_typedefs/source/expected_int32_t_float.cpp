@@ -59,6 +59,11 @@ bool MR_C_expected_int32_t_float_success(const MR_C_expected_int32_t_float *_thi
     return bool(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const std::expected<int32_t, float> *)(_this)));
 }
 
+MR_C_expected_int32_t_float *MR_C_expected_int32_t_float_FromError(float error)
+{
+    return (MR_C_expected_int32_t_float *)new std::expected<int32_t, float>(std::expected<int32_t, float>(std::unexpect, error));
+}
+
 const int32_t *MR_C_expected_int32_t_float_value(const MR_C_expected_int32_t_float *_this)
 {
     auto &_self = ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const std::expected<int32_t, float> *)(_this));

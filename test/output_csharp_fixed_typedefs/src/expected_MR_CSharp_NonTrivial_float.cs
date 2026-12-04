@@ -60,6 +60,14 @@ public static partial class MR
             }
 
             /// <summary>
+            /// Constructs an instance representing an error, storing a copy of `error`.
+            /// </summary>
+            public static unsafe MR.CS.Misc._Moved<MR.CS.Expected_MRCSharpNonTrivial_Float> fromError(float error)
+            {
+                return MR.CS.Misc.Move(new MR.CS.Expected_MRCSharpNonTrivial_Float(__MR_C_expected_MR_CSharp_NonTrivial_float_FromError(error), is_owning: true));
+            }
+
+            /// <summary>
             /// If this instance represents success, returns the stored `MR::CSharp::NonTrivial`. Otherwise null.
             /// </summary>
             public unsafe MR.CS.CSharp.Const_NonTrivial? value()
@@ -90,6 +98,9 @@ public static partial class MR
 
             [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_expected_MR_CSharp_NonTrivial_float_Destroy", ExactSpelling = true)]
             extern static unsafe void __MR_C_expected_MR_CSharp_NonTrivial_float_Destroy(_Underlying *_this);
+
+            [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_expected_MR_CSharp_NonTrivial_float_FromError", ExactSpelling = true)]
+            extern static unsafe MR.CS.Expected_MRCSharpNonTrivial_Float._Underlying *__MR_C_expected_MR_CSharp_NonTrivial_float_FromError(float error);
 
             [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_expected_MR_CSharp_NonTrivial_float_error", ExactSpelling = true)]
             extern static unsafe float *__MR_C_expected_MR_CSharp_NonTrivial_float_error(_Underlying *_this);

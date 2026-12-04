@@ -76,6 +76,13 @@ bool MR_C_std_expected_MR_CSharp_SA_float_success(const MR_C_std_expected_MR_CSh
     ) // MRBINDC_TRY
 }
 
+MR_C_std_expected_MR_CSharp_SA_float *MR_C_std_expected_MR_CSharp_SA_float_FromError(float error)
+{
+    MRBINDC_TRY(
+    return (MR_C_std_expected_MR_CSharp_SA_float *)new std::expected<MR::CSharp::SA, float>(std::expected<MR::CSharp::SA, float>(std::unexpect, error));
+    ) // MRBINDC_TRY
+}
+
 const MR_CSharp_SA *MR_C_std_expected_MR_CSharp_SA_float_value(const MR_C_std_expected_MR_CSharp_SA_float *_this)
 {
     MRBINDC_TRY(

@@ -53,6 +53,18 @@ public static partial class MR
                     return __c_ret != 0;
                 }
 
+                /// Constructs an instance representing an error, storing a copy of `error`.
+                public static unsafe MR.CS.CSharp.ExposedLayout FromError(float error)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    var __c_ret = __MR_C_std_expected_MR_CSharp_ExposedLayout_float_FromError(error);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                    MR.CS.Std.Expected_MRCSharpExposedLayout_Float __expected_ret;
+                    __expected_ret = new(__c_ret, is_owning: true);
+                    if (__expected_ret.Error() is var __expected_error and not null) throw new MR.CS.Misc.UnexpectedResultException($"{__expected_error}");
+                    return __expected_ret.Value()!;
+                }
+
                 /// If this instance represents success, returns the stored `MR::CSharp::ExposedLayout`. Otherwise null.
                 public unsafe MR.CS.CSharp.ExposedLayout? Value()
                 {
@@ -81,6 +93,9 @@ public static partial class MR
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_std_expected_MR_CSharp_ExposedLayout_float_Destroy", ExactSpelling = true)]
                 extern static unsafe void __MR_C_std_expected_MR_CSharp_ExposedLayout_float_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_std_expected_MR_CSharp_ExposedLayout_float_FromError", ExactSpelling = true)]
+                extern static unsafe MR.CS.Std.Expected_MRCSharpExposedLayout_Float._Underlying *__MR_C_std_expected_MR_CSharp_ExposedLayout_float_FromError(float error);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_std_expected_MR_CSharp_ExposedLayout_float_error", ExactSpelling = true)]
                 extern static unsafe float *__MR_C_std_expected_MR_CSharp_ExposedLayout_float_error(_Underlying *_this);
