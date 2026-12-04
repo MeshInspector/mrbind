@@ -70,6 +70,21 @@ public static partial class MR
                 }
 
                 /// <summary>
+                /// Constructs an instance representing an error, storing a copy of `error`.
+                /// </summary>
+                public static unsafe MR.CS.Misc._Moved<MR.CS.Std.Expected_Int_StdString> fromError(ReadOnlySpan<char> error)
+                {
+                    [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_std_expected_int_std_string_FromError", ExactSpelling = true)]
+                    extern static unsafe MR.CS.Std.Expected_Int_StdString._Underlying *__MR_C_std_expected_int_std_string_FromError(byte *error, byte *error_end);
+                    byte[] __bytes_error = new byte[System.Text.Encoding.UTF8.GetMaxByteCount(error.Length)];
+                    int __len_error = System.Text.Encoding.UTF8.GetBytes(error, __bytes_error);
+                    fixed (byte *__ptr_error = __bytes_error)
+                    {
+                        return MR.CS.Misc.Move(new MR.CS.Std.Expected_Int_StdString(__MR_C_std_expected_int_std_string_FromError(__ptr_error, __ptr_error + __len_error), is_owning: true));
+                    }
+                }
+
+                /// <summary>
                 /// If this instance represents success, returns the stored `int`. Otherwise null.
                 /// </summary>
                 public unsafe int? value()

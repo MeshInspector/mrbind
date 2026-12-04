@@ -26,6 +26,12 @@ export declare class MR_C_std_expected_int_float extends ffi.CppObject
     /** Wraps an existing object: `new X(ffi.RAW, pointer, owned, owner)`. Not for normal use. */
     constructor(raw: typeof ffi.RAW, pointer: number, owned: boolean, owner: unknown);
     /**
+     * Constructs an instance representing an error, storing a copy of `error`.
+     *
+     * Calls `MR_C_std_expected_int_float_FromError()`. The C++ function returns `std::expected<int, float>`: the value is returned and an error is thrown as `UnexpectedResultException`.
+     */
+    static FromError(error: number): number;
+    /**
      * Assigns the contents from another instance. Both objects remain alive after the call.
      * The reference to the parameter `other` might be preserved in this object.
      *

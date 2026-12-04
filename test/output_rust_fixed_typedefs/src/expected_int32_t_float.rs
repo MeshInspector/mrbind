@@ -49,6 +49,15 @@ impl expected_int32_t_float
         __ret
     }
 
+    /// Constructs an instance representing an error, storing a copy of `error`.
+    ///
+    /// Calls `MR_C_expected_int32_t_float_FromError()`.
+    pub fn from_error(error: f32) -> crate::Owned<crate::mr::cs::expected_int32_t_float>
+    {
+        let __ret = unsafe {crate::ffi::MR_C_expected_int32_t_float_FromError(error)};
+        unsafe {crate::Owned::from_raw(__ret as *mut crate::mr::cs::expected_int32_t_float)}
+    }
+
     /// If this instance represents success, returns the stored `int32_t`. Otherwise null.
     ///
     /// Calls `MR_C_expected_int32_t_float_value()`.

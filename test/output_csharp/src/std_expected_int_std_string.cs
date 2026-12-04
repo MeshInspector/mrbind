@@ -56,6 +56,22 @@ public static partial class MR
                     return __c_ret != 0;
                 }
 
+                /// Constructs an instance representing an error, storing a copy of `error`.
+                public static unsafe int FromError(string error)
+                {
+                    byte[] __bytes_error = System.Text.Encoding.UTF8.GetBytes(error);
+                    fixed (byte *__ptr_error = __bytes_error)
+                    {
+                        MR.CS.Misc._Exceptions.Prepare();
+                        var __c_ret = __MR_C_std_expected_int_std_string_FromError(__ptr_error, __ptr_error + __bytes_error.Length);
+                        MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                        MR.CS.Std.Expected_Int_StdString __expected_ret;
+                        __expected_ret = new(__c_ret, is_owning: true);
+                        if (__expected_ret.Error() is var __expected_error and not null) throw new MR.CS.Misc.UnexpectedResultException($"{__expected_error}");
+                        return __expected_ret.Value()!;
+                    }
+                }
+
                 /// If this instance represents success, returns the stored `int`. Otherwise null.
                 public unsafe int? Value()
                 {
@@ -87,6 +103,9 @@ public static partial class MR
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_std_expected_int_std_string_Destroy", ExactSpelling = true)]
                 extern static unsafe void __MR_C_std_expected_int_std_string_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_std_expected_int_std_string_FromError", ExactSpelling = true)]
+                extern static unsafe MR.CS.Std.Expected_Int_StdString._Underlying *__MR_C_std_expected_int_std_string_FromError(byte *error, byte *error_end);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_std_expected_int_std_string_error", ExactSpelling = true)]
                 extern static unsafe MR.CS.Std.Const_String._Underlying *__MR_C_std_expected_int_std_string_error(_Underlying *_this);

@@ -57,6 +57,17 @@ impl std_expected_MR_CSharp_E1_float
         __ret
     }
 
+    /// Constructs an instance representing an error, storing a copy of `error`.
+    ///
+    /// Calls `MR_C_std_expected_MR_CSharp_E1_float_FromError()`.
+    pub fn from_error(error: f32) -> crate::Owned<crate::mr::cs::std_expected_MR_CSharp_E1_float>
+    {
+        crate::__init_exceptions();
+        let __ret = unsafe {crate::ffi::MR_C_std_expected_MR_CSharp_E1_float_FromError(error)};
+        crate::__check_exception();
+        unsafe {crate::Owned::from_raw(__ret as *mut crate::mr::cs::std_expected_MR_CSharp_E1_float)}
+    }
+
     /// If this instance represents success, returns the stored `MR::CSharp::E1`. Otherwise null.
     ///
     /// Calls `MR_C_std_expected_MR_CSharp_E1_float_value()`.

@@ -49,6 +49,15 @@ impl std_expected_MR_CSharp_NonTrivial_float
         __ret
     }
 
+    /// Constructs an instance representing an error, storing a copy of `error`.
+    ///
+    /// Calls `MR_C_std_expected_MR_CSharp_NonTrivial_float_FromError()`.
+    pub fn from_error(error: f32) -> crate::Owned<crate::mr::cs::std_expected_MR_CSharp_NonTrivial_float>
+    {
+        let __ret = unsafe {crate::ffi::MR_C_std_expected_MR_CSharp_NonTrivial_float_FromError(error)};
+        unsafe {crate::Owned::from_raw(__ret as *mut crate::mr::cs::std_expected_MR_CSharp_NonTrivial_float)}
+    }
+
     /// If this instance represents success, returns the stored `MR::CSharp::NonTrivial`. Otherwise null.
     ///
     /// Calls `MR_C_std_expected_MR_CSharp_NonTrivial_float_value()`.

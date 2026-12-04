@@ -58,6 +58,11 @@ bool MR_C_std_expected_MR_CSharp_ExposedLayout_float_success(const MR_C_std_expe
     return bool(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const std::expected<MR::CSharp::ExposedLayout, float> *)(_this)));
 }
 
+MR_C_std_expected_MR_CSharp_ExposedLayout_float *MR_C_std_expected_MR_CSharp_ExposedLayout_float_FromError(float error)
+{
+    return (MR_C_std_expected_MR_CSharp_ExposedLayout_float *)new std::expected<MR::CSharp::ExposedLayout, float>(std::expected<MR::CSharp::ExposedLayout, float>(std::unexpect, error));
+}
+
 const MR_CSharp_ExposedLayout *MR_C_std_expected_MR_CSharp_ExposedLayout_float_value(const MR_C_std_expected_MR_CSharp_ExposedLayout_float *_this)
 {
     auto &_self = ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const std::expected<MR::CSharp::ExposedLayout, float> *)(_this));

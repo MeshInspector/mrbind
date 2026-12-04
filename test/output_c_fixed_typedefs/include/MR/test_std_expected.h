@@ -7,12 +7,17 @@
 #include <exports.h>
 #pragma pop_macro("MR_C_DISABLE_CONVENIENCE_INCLUDES")
 
+#include <stdint.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 typedef struct MR_C_expected_int32_t_std_string MR_C_expected_int32_t_std_string; // Defined in `#include <expected_int32_t_std_string.h>`.
 typedef struct MR_C_expected_void_float MR_C_expected_void_float; // Defined in `#include <expected_void_float.h>`.
+typedef struct MR_C_std_function_expected_int32_t_std_string_from_int32_t MR_C_std_function_expected_int32_t_std_string_from_int32_t; // Defined in `#include <std_function_expected_int32_t_std_string_from_int32_t.h>`.
+typedef struct MR_C_std_function_expected_void_std_string MR_C_std_function_expected_void_std_string; // Defined in `#include <std_function_expected_void_std_string.h>`.
+typedef struct MR_C_std_string MR_C_std_string; // Defined in `#include <std_string.h>`.
 typedef struct MR_C_std_vector_expected_int32_t_std_string MR_C_std_vector_expected_int32_t_std_string; // Defined in `#include <std_vector_expected_int32_t_std_string.h>`.
 
 
@@ -61,6 +66,15 @@ MR_C_API void MR_StdExpected_SetExpVoidDef(const MR_C_expected_void_float *_1);
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_C_std_vector_expected_int32_t_std_string_Destroy()` to free it when you're done using it.
 MR_C_API MR_C_std_vector_expected_int32_t_std_string *MR_StdExpected_GetExpVec(void);
 
+// Callbacks returning `expected`.
+// Generated from function `MR::StdExpected::CallExpFunc`.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_C_std_string_Destroy()` to free it when you're done using it.
+MR_C_API MR_C_std_string *MR_StdExpected_CallExpFunc(MR_C_PassBy f_pass_by, MR_C_std_function_expected_int32_t_std_string_from_int32_t *f, int32_t x);
+
+// Generated from function `MR::StdExpected::CallExpVoidFunc`.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_C_std_string_Destroy()` to free it when you're done using it.
+MR_C_API MR_C_std_string *MR_StdExpected_CallExpVoidFunc(MR_C_PassBy f_pass_by, MR_C_std_function_expected_void_std_string *f);
+
 #ifdef __cplusplus
 } // extern "C"
 #endif
@@ -74,6 +88,9 @@ MR_C_API MR_C_std_vector_expected_int32_t_std_string *MR_StdExpected_GetExpVec(v
 
 #include <expected_int32_t_std_string.h>
 #include <expected_void_float.h>
+#include <std_function_expected_int32_t_std_string_from_int32_t.h>
+#include <std_function_expected_void_std_string.h>
+#include <std_string.h>
 #include <std_vector_expected_int32_t_std_string.h>
 
 #endif // !defined(MR_C_DISABLE_CONVENIENCE_INCLUDES) && !defined(MR_C_DETAIL_INCLUDED_MR_TEST_STD_EXPECTED_H_2)

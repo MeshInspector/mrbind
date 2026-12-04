@@ -99,3 +99,22 @@ pub fn get_exp_vec() -> crate::Owned<crate::mr::cs::std_vector_expected_int32_t_
     unsafe {crate::Owned::from_raw(__ret as *mut crate::mr::cs::std_vector_expected_int32_t_std_string)}
 }
 
+/// Callbacks returning `expected`.
+/// Generated from function `MR::StdExpected::CallExpFunc`.
+///
+/// Calls `MR_StdExpected_CallExpFunc()`.
+pub fn call_exp_func(f: &crate::mr::cs::std_function_expected_int32_t_std_string_from_int32_t, x: i32) -> crate::Owned<crate::mr::cs::std_string>
+{
+    let __ret = unsafe {crate::ffi::MR_StdExpected_CallExpFunc(crate::ffi::MR_C_PassBy_Copy, f as *const crate::mr::cs::std_function_expected_int32_t_std_string_from_int32_t as *mut crate::ffi::MR_C_std_function_expected_int32_t_std_string_from_int32_t, x)};
+    unsafe {crate::Owned::from_raw(__ret as *mut crate::mr::cs::std_string)}
+}
+
+/// Generated from function `MR::StdExpected::CallExpVoidFunc`.
+///
+/// Calls `MR_StdExpected_CallExpVoidFunc()`.
+pub fn call_exp_void_func(f: &crate::mr::cs::std_function_expected_void_std_string) -> crate::Owned<crate::mr::cs::std_string>
+{
+    let __ret = unsafe {crate::ffi::MR_StdExpected_CallExpVoidFunc(crate::ffi::MR_C_PassBy_Copy, f as *const crate::mr::cs::std_function_expected_void_std_string as *mut crate::ffi::MR_C_std_function_expected_void_std_string)};
+    unsafe {crate::Owned::from_raw(__ret as *mut crate::mr::cs::std_string)}
+}
+

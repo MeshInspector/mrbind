@@ -49,6 +49,15 @@ impl expected_void_float
         __ret
     }
 
+    /// Constructs an instance representing an error, storing a copy of `error`.
+    ///
+    /// Calls `MR_C_expected_void_float_FromError()`.
+    pub fn from_error(error: f32) -> crate::Owned<crate::mr::cs::expected_void_float>
+    {
+        let __ret = unsafe {crate::ffi::MR_C_expected_void_float_FromError(error)};
+        unsafe {crate::Owned::from_raw(__ret as *mut crate::mr::cs::expected_void_float)}
+    }
+
     /// Returns true if this instance stores nothing (which represents success).
     ///
     /// Calls `MR_C_expected_void_float_value()`.

@@ -23,6 +23,7 @@ export { MR_C_std_expected_MR_CSharp_Trivial_float as std_expected_MR_CSharp_Tri
 export { MR_C_std_expected_int_float as std_expected_int_float } from "../../lib/_all.mjs";
 export { MR_C_std_expected_int_std_string as std_expected_int_std_string } from "../../lib/_all.mjs";
 export { MR_C_std_expected_void_float as std_expected_void_float } from "../../lib/_all.mjs";
+export { MR_C_std_expected_void_std_string as std_expected_void_std_string } from "../../lib/_all.mjs";
 export { MR_C_std_filesystem_path as std_filesystem_path } from "../../lib/_all.mjs";
 export { MR_C_std_function_MR_CSharp_E1_from_MR_CSharp_E1 as std_function_MR_CSharp_E1_from_MR_CSharp_E1 } from "../../lib/_all.mjs";
 export { MR_C_std_function_MR_CSharp_ExposedLayoutC_from_MR_CSharp_ExposedLayoutC as std_function_MR_CSharp_ExposedLayoutC_from_MR_CSharp_ExposedLayoutC } from "../../lib/_all.mjs";
@@ -33,6 +34,8 @@ export { MR_C_std_function_int_ref_from_int_ref_int_rvalue_ref as std_function_i
 export { MR_C_std_function_int_from_int_int as std_function_int_from_int_int } from "../../lib/_all.mjs";
 export { MR_C_std_function_int_from_std_string as std_function_int_from_std_string } from "../../lib/_all.mjs";
 export { MR_C_std_function_int as std_function_int } from "../../lib/_all.mjs";
+export { MR_C_std_function_std_expected_int_std_string_from_int as std_function_std_expected_int_std_string_from_int } from "../../lib/_all.mjs";
+export { MR_C_std_function_std_expected_void_std_string as std_function_std_expected_void_std_string } from "../../lib/_all.mjs";
 export { MR_C_std_function_std_string_from_int_float as std_function_std_string_from_int_float } from "../../lib/_all.mjs";
 export { MR_C_std_function_std_string_from_int_int as std_function_std_string_from_int_int } from "../../lib/_all.mjs";
 export { MR_C_std_function_void_from_MR_StdFunction_A as std_function_void_from_MR_StdFunction_A } from "../../lib/_all.mjs";

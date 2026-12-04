@@ -60,6 +60,19 @@ public static partial class MR
             }
 
             /// <summary>
+            /// Constructs an instance representing an error, storing a copy of `error`.
+            /// </summary>
+            public static unsafe MR.CS.Misc._Moved<MR.CS.Expected_Int32T_StdString> fromError(ReadOnlySpan<char> error)
+            {
+                byte[] __bytes_error = new byte[System.Text.Encoding.UTF8.GetMaxByteCount(error.Length)];
+                int __len_error = System.Text.Encoding.UTF8.GetBytes(error, __bytes_error);
+                fixed (byte *__ptr_error = __bytes_error)
+                {
+                    return MR.CS.Misc.Move(new MR.CS.Expected_Int32T_StdString(__MR_C_expected_int32_t_std_string_FromError(__ptr_error, __ptr_error + __len_error), is_owning: true));
+                }
+            }
+
+            /// <summary>
             /// If this instance represents success, returns the stored `int32_t`. Otherwise null.
             /// </summary>
             public unsafe int? value()
@@ -90,6 +103,9 @@ public static partial class MR
 
             [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_expected_int32_t_std_string_Destroy", ExactSpelling = true)]
             extern static unsafe void __MR_C_expected_int32_t_std_string_Destroy(_Underlying *_this);
+
+            [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_expected_int32_t_std_string_FromError", ExactSpelling = true)]
+            extern static unsafe MR.CS.Expected_Int32T_StdString._Underlying *__MR_C_expected_int32_t_std_string_FromError(byte *error, byte *error_end);
 
             [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_C_expected_int32_t_std_string_error", ExactSpelling = true)]
             extern static unsafe MR.CS.Std.Const_String._Underlying *__MR_C_expected_int32_t_std_string_error(_Underlying *_this);

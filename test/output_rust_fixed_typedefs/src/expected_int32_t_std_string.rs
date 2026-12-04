@@ -49,6 +49,15 @@ impl expected_int32_t_std_string
         __ret
     }
 
+    /// Constructs an instance representing an error, storing a copy of `error`.
+    ///
+    /// Calls `MR_C_expected_int32_t_std_string_FromError()`.
+    pub fn from_error(error: &str) -> crate::Owned<crate::mr::cs::expected_int32_t_std_string>
+    {
+        let __ret = unsafe {crate::ffi::MR_C_expected_int32_t_std_string_FromError(error.as_ptr() as *const core::ffi::c_char, error.as_ptr().wrapping_add(error.len()) as *const core::ffi::c_char)};
+        unsafe {crate::Owned::from_raw(__ret as *mut crate::mr::cs::expected_int32_t_std_string)}
+    }
+
     /// If this instance represents success, returns the stored `int32_t`. Otherwise null.
     ///
     /// Calls `MR_C_expected_int32_t_std_string_value()`.

@@ -203,3 +203,47 @@ export function MR_StdExpected_GetExpVec()
     }
 }
 
+export function MR_StdExpected_CallExpFunc(f, x)
+{
+    let __fn_f = null;
+    const __sp = ffi.stackSave();
+    try
+    {
+        __fn_f = typeof f === "function" ? L.MR_C_std_function_expected_int32_t_std_string_from_int32_t.of(f) : f;
+        const __ret = ffi.C.MR_StdExpected_CallExpFunc(ffi.PASS_BY_COPY, ffi.ptrNonNull(__fn_f, "f"), x);
+        ffi.check();
+        return ffi.takeString((__ret >>> 0));
+    }
+    catch (__e)
+    {
+        throw ffi.cppError(__e);
+    }
+    finally
+    {
+        ffi.stackRestore(__sp);
+        if (__fn_f !== null && __fn_f !== f) __fn_f.delete();
+    }
+}
+
+export function MR_StdExpected_CallExpVoidFunc(f)
+{
+    let __fn_f = null;
+    const __sp = ffi.stackSave();
+    try
+    {
+        __fn_f = typeof f === "function" ? L.MR_C_std_function_expected_void_std_string.of(f) : f;
+        const __ret = ffi.C.MR_StdExpected_CallExpVoidFunc(ffi.PASS_BY_COPY, ffi.ptrNonNull(__fn_f, "f"));
+        ffi.check();
+        return ffi.takeString((__ret >>> 0));
+    }
+    catch (__e)
+    {
+        throw ffi.cppError(__e);
+    }
+    finally
+    {
+        ffi.stackRestore(__sp);
+        if (__fn_f !== null && __fn_f !== f) __fn_f.delete();
+    }
+}
+

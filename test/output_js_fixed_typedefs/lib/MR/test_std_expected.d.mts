@@ -79,3 +79,18 @@ export declare function MR_StdExpected_SetExpVoidDef(_1?: L.MR_C_expected_void_f
  */
 export declare function MR_StdExpected_GetExpVec(): L.MR_C_std_vector_expected_int32_t_std_string;
 
+/**
+ * Callbacks returning `expected`.
+ * Generated from function `MR::StdExpected::CallExpFunc`.
+ *
+ * Calls `MR_StdExpected_CallExpFunc()`.
+ */
+export declare function MR_StdExpected_CallExpFunc(f: L.MR_C_std_function_expected_int32_t_std_string_from_int32_t | L.MR_C_std_function_expected_int32_t_std_string_from_int32_t.Fn, x: number): string;
+
+/**
+ * Generated from function `MR::StdExpected::CallExpVoidFunc`.
+ *
+ * Calls `MR_StdExpected_CallExpVoidFunc()`.
+ */
+export declare function MR_StdExpected_CallExpVoidFunc(f: L.MR_C_std_function_expected_void_std_string | L.MR_C_std_function_expected_void_std_string.Fn): string;
+

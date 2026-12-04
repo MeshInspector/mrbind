@@ -15,6 +15,18 @@ typedef struct MR_C_std_expected_int_std_string MR_C_std_expected_int_std_string
 #define MR_C_DETAIL_TYPEDEF_MR_C_std_expected_void_float
 typedef struct MR_C_std_expected_void_float MR_C_std_expected_void_float; // Defined in `#include <std_expected_void_float.h>`.
 #endif
+#ifndef MR_C_DETAIL_TYPEDEF_MR_C_std_function_std_expected_int_std_string_from_int
+#define MR_C_DETAIL_TYPEDEF_MR_C_std_function_std_expected_int_std_string_from_int
+typedef struct MR_C_std_function_std_expected_int_std_string_from_int MR_C_std_function_std_expected_int_std_string_from_int; // Defined in `#include <std_function_std_expected_int_std_string_from_int.h>`.
+#endif
+#ifndef MR_C_DETAIL_TYPEDEF_MR_C_std_function_std_expected_void_std_string
+#define MR_C_DETAIL_TYPEDEF_MR_C_std_function_std_expected_void_std_string
+typedef struct MR_C_std_function_std_expected_void_std_string MR_C_std_function_std_expected_void_std_string; // Defined in `#include <std_function_std_expected_void_std_string.h>`.
+#endif
+#ifndef MR_C_DETAIL_TYPEDEF_MR_C_std_string
+#define MR_C_DETAIL_TYPEDEF_MR_C_std_string
+typedef struct MR_C_std_string MR_C_std_string; // Defined in `#include <std_string.h>`.
+#endif
 #ifndef MR_C_DETAIL_TYPEDEF_MR_C_std_vector_std_expected_int_std_string
 #define MR_C_DETAIL_TYPEDEF_MR_C_std_vector_std_expected_int_std_string
 typedef struct MR_C_std_vector_std_expected_int_std_string MR_C_std_vector_std_expected_int_std_string; // Defined in `#include <std_vector_std_expected_int_std_string.h>`.
@@ -65,6 +77,15 @@ MR_C_API void MR_StdExpected_SetExpVoidDef(const MR_C_std_expected_void_float *_
 /// Generated from function `MR::StdExpected::GetExpVec`.
 /// Never returns null. Returns an instance allocated on the heap! Must call `MR_C_std_vector_std_expected_int_std_string_Destroy()` to free it when you're done using it.
 MR_C_API MR_C_std_vector_std_expected_int_std_string *MR_StdExpected_GetExpVec(void);
+
+// Callbacks returning `expected`.
+/// Generated from function `MR::StdExpected::CallExpFunc`.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_C_std_string_Destroy()` to free it when you're done using it.
+MR_C_API MR_C_std_string *MR_StdExpected_CallExpFunc(MR_C_PassBy f_pass_by, MR_C_std_function_std_expected_int_std_string_from_int *f, int x);
+
+/// Generated from function `MR::StdExpected::CallExpVoidFunc`.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_C_std_string_Destroy()` to free it when you're done using it.
+MR_C_API MR_C_std_string *MR_StdExpected_CallExpVoidFunc(MR_C_PassBy f_pass_by, MR_C_std_function_std_expected_void_std_string *f);
 
 #ifdef __cplusplus
 } // extern "C"

@@ -62,6 +62,11 @@ bool MR_C_expected_int32_t_std_string_success(const MR_C_expected_int32_t_std_st
     return bool(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const std::expected<int32_t, std::string> *)(_this)));
 }
 
+MR_C_expected_int32_t_std_string *MR_C_expected_int32_t_std_string_FromError(const char *error, const char *error_end)
+{
+    return (MR_C_expected_int32_t_std_string *)new std::expected<int32_t, std::string>(std::expected<int32_t, std::string>(std::unexpect, ((error ? void() : MRBINDC_THROW("Parameter `error` can not be null.", void)), (error_end ? std::string(error, std::size_t(error_end - error)) : std::string(error)))));
+}
+
 const int32_t *MR_C_expected_int32_t_std_string_value(const MR_C_expected_int32_t_std_string *_this)
 {
     auto &_self = ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const std::expected<int32_t, std::string> *)(_this));

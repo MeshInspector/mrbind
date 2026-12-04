@@ -13,6 +13,7 @@ export { MR_C_expected_MR_CSharp_Trivial_float as expected_MR_CSharp_Trivial_flo
 export { MR_C_expected_int32_t_float as expected_int32_t_float } from "../../lib/_all.mjs";
 export { MR_C_expected_int32_t_std_string as expected_int32_t_std_string } from "../../lib/_all.mjs";
 export { MR_C_expected_void_float as expected_void_float } from "../../lib/_all.mjs";
+export { MR_C_expected_void_std_string as expected_void_std_string } from "../../lib/_all.mjs";
 export { MR_C_std_array_MR_StdContainers_A_42 as std_array_MR_StdContainers_A_42 } from "../../lib/_all.mjs";
 export { MR_C_std_array_MR_StdContainers_NonAssignable_42 as std_array_MR_StdContainers_NonAssignable_42 } from "../../lib/_all.mjs";
 export { MR_C_std_array_int32_t_43 as std_array_int32_t_43 } from "../../lib/_all.mjs";
@@ -28,6 +29,8 @@ export { MR_C_std_function_MR_CSharp_E1_from_MR_CSharp_E1 as std_function_MR_CSh
 export { MR_C_std_function_MR_CSharp_ExposedLayoutC_from_MR_CSharp_ExposedLayoutC as std_function_MR_CSharp_ExposedLayoutC_from_MR_CSharp_ExposedLayoutC } from "../../lib/_all.mjs";
 export { MR_C_std_function_MR_StdFunction_A as std_function_MR_StdFunction_A } from "../../lib/_all.mjs";
 export { MR_C_std_function_MR_StdFunction_E_from_int32_t_MR_StdFunction_E as std_function_MR_StdFunction_E_from_int32_t_MR_StdFunction_E } from "../../lib/_all.mjs";
+export { MR_C_std_function_expected_int32_t_std_string_from_int32_t as std_function_expected_int32_t_std_string_from_int32_t } from "../../lib/_all.mjs";
+export { MR_C_std_function_expected_void_std_string as std_function_expected_void_std_string } from "../../lib/_all.mjs";
 export { MR_C_std_function_int32_t_rvalue_ref as std_function_int32_t_rvalue_ref } from "../../lib/_all.mjs";
 export { MR_C_std_function_int32_t_ref_from_int32_t_ref_int32_t_rvalue_ref as std_function_int32_t_ref_from_int32_t_ref_int32_t_rvalue_ref } from "../../lib/_all.mjs";
 export { MR_C_std_function_int32_t_from_int32_t_int32_t as std_function_int32_t_from_int32_t_int32_t } from "../../lib/_all.mjs";

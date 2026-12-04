@@ -238,4 +238,51 @@ public final class Functions
             throw mrbind_test.Ffi.rethrow(__e);
         }
     }
+
+    /**
+     * Callbacks returning `expected`.
+     * Generated from function `MR::StdExpected::CallExpFunc`.
+     *
+     * Calls `MR_StdExpected_CallExpFunc()`.
+     */
+    public static mrbind_test.mr.cs.std_string CallExpFunc(mrbind_test.mr.cs.std_function_expected_int32_t_std_string_from_int32_t f, int x)
+    {
+        try
+        {
+            java.lang.foreign.MemorySegment __ret = (java.lang.foreign.MemorySegment)mrbind_test.ffi.MR.test_std_expected.H0.MR_StdExpected_CallExpFunc.invokeExact(mrbind_test.Ffi.PASS_BY_COPY, mrbind_test.Ffi.ptrNonNull(f, "f"), x);
+            mrbind_test.Ffi.checkException();
+            return new mrbind_test.mr.cs.std_string(__ret, true, null);
+        }
+        catch (java.lang.Throwable __e)
+        {
+            throw mrbind_test.Ffi.rethrow(__e);
+        }
+        finally
+        {
+            java.lang.ref.Reference.reachabilityFence(f);
+        }
+    }
+
+    /**
+     * Generated from function `MR::StdExpected::CallExpVoidFunc`.
+     *
+     * Calls `MR_StdExpected_CallExpVoidFunc()`.
+     */
+    public static mrbind_test.mr.cs.std_string CallExpVoidFunc(mrbind_test.mr.cs.std_function_expected_void_std_string f)
+    {
+        try
+        {
+            java.lang.foreign.MemorySegment __ret = (java.lang.foreign.MemorySegment)mrbind_test.ffi.MR.test_std_expected.H0.MR_StdExpected_CallExpVoidFunc.invokeExact(mrbind_test.Ffi.PASS_BY_COPY, mrbind_test.Ffi.ptrNonNull(f, "f"));
+            mrbind_test.Ffi.checkException();
+            return new mrbind_test.mr.cs.std_string(__ret, true, null);
+        }
+        catch (java.lang.Throwable __e)
+        {
+            throw mrbind_test.Ffi.rethrow(__e);
+        }
+        finally
+        {
+            java.lang.ref.Reference.reachabilityFence(f);
+        }
+    }
 }

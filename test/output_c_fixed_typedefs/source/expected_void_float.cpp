@@ -58,6 +58,11 @@ bool MR_C_expected_void_float_success(const MR_C_expected_void_float *_this)
     return bool(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const std::expected<void, float> *)(_this)));
 }
 
+MR_C_expected_void_float *MR_C_expected_void_float_FromError(float error)
+{
+    return (MR_C_expected_void_float *)new std::expected<void, float>(std::expected<void, float>(std::unexpect, error));
+}
+
 bool MR_C_expected_void_float_value(const MR_C_expected_void_float *_this)
 {
     return bool(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const std::expected<void, float> *)(_this)));

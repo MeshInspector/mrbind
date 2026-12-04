@@ -124,6 +124,25 @@ public final class expected_MR_CSharp_E1_float extends mrbind_test.CppObject
     }
 
     /**
+     * Constructs an instance representing an error, storing a copy of `error`.
+     *
+     * Calls `MR_C_expected_MR_CSharp_E1_float_FromError()`. The C++ function returns `expected<MR::CSharp::E1, float>`: the value is returned and an error is thrown as `UnexpectedResultException`.
+     */
+    public static mrbind_test.mr.csharp.E1 FromError(float error)
+    {
+        try
+        {
+            java.lang.foreign.MemorySegment __ret = (java.lang.foreign.MemorySegment)mrbind_test.ffi.expected_MR_CSharp_E1_float.H0.MR_C_expected_MR_CSharp_E1_float_FromError.invokeExact(error);
+            mrbind_test.Ffi.checkException();
+            return (new mrbind_test.mr.cs.expected_MR_CSharp_E1_float(__ret, true, null)).valueOrThrow();
+        }
+        catch (java.lang.Throwable __e)
+        {
+            throw mrbind_test.Ffi.rethrow(__e);
+        }
+    }
+
+    /**
      * If this instance represents success, returns the stored `MR::CSharp::E1`. Otherwise null.
      * The reference to this object might be preserved as the return value.
      *

@@ -71,3 +71,35 @@ export function MR_StdExpected_GetExpVec()
     return new L.MR_C_std_vector_std_expected_int_std_string(ffi.RAW, Number(__ret), true, null);
 }
 
+export function MR_StdExpected_CallExpFunc(f, x)
+{
+    let __fn_f = null;
+    try
+    {
+        __fn_f = typeof f === "function" ? L.MR_C_std_function_std_expected_int_std_string_from_int.of(f) : f;
+        const __ret = ffi.C.MR_StdExpected_CallExpFunc(ffi.PASS_BY_COPY, BigInt(ffi.ptrNonNull(__fn_f, "f")), x);
+        ffi.check();
+        return ffi.takeString(Number(__ret));
+    }
+    finally
+    {
+        if (__fn_f !== null && __fn_f !== f) __fn_f.delete();
+    }
+}
+
+export function MR_StdExpected_CallExpVoidFunc(f)
+{
+    let __fn_f = null;
+    try
+    {
+        __fn_f = typeof f === "function" ? L.MR_C_std_function_std_expected_void_std_string.of(f) : f;
+        const __ret = ffi.C.MR_StdExpected_CallExpVoidFunc(ffi.PASS_BY_COPY, BigInt(ffi.ptrNonNull(__fn_f, "f")));
+        ffi.check();
+        return ffi.takeString(Number(__ret));
+    }
+    finally
+    {
+        if (__fn_f !== null && __fn_f !== f) __fn_f.delete();
+    }
+}
+

@@ -75,6 +75,13 @@ bool MR_C_std_expected_int_float_success(const MR_C_std_expected_int_float *_thi
     ) // MRBINDC_TRY
 }
 
+MR_C_std_expected_int_float *MR_C_std_expected_int_float_FromError(float error)
+{
+    MRBINDC_TRY(
+    return (MR_C_std_expected_int_float *)new std::expected<int, float>(std::expected<int, float>(std::unexpect, error));
+    ) // MRBINDC_TRY
+}
+
 const int *MR_C_std_expected_int_float_value(const MR_C_std_expected_int_float *_this)
 {
     MRBINDC_TRY(

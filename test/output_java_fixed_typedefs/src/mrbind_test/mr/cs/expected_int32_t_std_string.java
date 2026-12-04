@@ -124,6 +124,26 @@ public final class expected_int32_t_std_string extends mrbind_test.CppObject
     }
 
     /**
+     * Constructs an instance representing an error, storing a copy of `error`.
+     *
+     * Calls `MR_C_expected_int32_t_std_string_FromError()`. The C++ function returns `expected<int32_t, std::string>`: the value is returned and an error is thrown as `UnexpectedResultException`.
+     */
+    public static int FromError(java.lang.String error)
+    {
+        try (java.lang.foreign.Arena __arena = java.lang.foreign.Arena.ofConfined())
+        {
+            java.lang.foreign.MemorySegment __str_error = mrbind_test.Ffi.utf8(__arena, java.util.Objects.requireNonNull(error, "error"));
+            java.lang.foreign.MemorySegment __ret = (java.lang.foreign.MemorySegment)mrbind_test.ffi.expected_int32_t_std_string.H0.MR_C_expected_int32_t_std_string_FromError.invokeExact(__str_error, mrbind_test.Ffi.end(__str_error));
+            mrbind_test.Ffi.checkException();
+            return (new mrbind_test.mr.cs.expected_int32_t_std_string(__ret, true, null)).valueOrThrow();
+        }
+        catch (java.lang.Throwable __e)
+        {
+            throw mrbind_test.Ffi.rethrow(__e);
+        }
+    }
+
+    /**
      * If this instance represents success, returns the stored `int32_t`. Otherwise null.
      * The reference to this object might be preserved as the return value.
      *
