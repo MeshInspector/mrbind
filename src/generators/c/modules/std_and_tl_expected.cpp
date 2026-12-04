@@ -57,6 +57,7 @@ namespace mrbind::C::Modules
             binder.traits->CombineCommonProperties(generator.FindTypeTraits(cpp_elem_type_error));
 
             const bool value_type_is_void = cpp_elem_type_value == cppdecl::Type::FromSingleWord("void");
+            const bool is_tl = type.simple_type.name.Equals(target_tl, cppdecl::QualifiedName::EqualsFlags::allow_missing_final_template_args_in_target);
 
 
             auto get_output_file = [
@@ -64,6 +65,7 @@ namespace mrbind::C::Modules
                 type_with_merged_std_and_tl,
                 type_str,
                 value_type_is_void,
+                is_tl,
                 cpp_elem_type_value,
                 cpp_elem_type_error,
                 binder
@@ -99,6 +101,22 @@ namespace mrbind::C::Modules
                         emit.cpp_return_type = cppdecl::Type::FromSingleWord("bool");
                         emit.AddThisParam(cppdecl::Type::FromQualifiedName(binder.cpp_type_name), true);
                         emit.cpp_called_func = "bool(@this@)";
+                        generator.EmitFunction(file, emit);
+                    }
+
+                    // `FromError(error)`, the only way to make one representing an error.
+                    // A static function, not a constructor, to not conflict with the constructors from the value in the other languages.
+                    {
+                        Generator::EmitFuncParams emit;
+                        emit.c_comment = "/// Constructs an instance representing an error, storing a copy of `error`.";
+                        emit.name = binder.MakeMemberFuncName(generator, "FromError");
+                        emit.cpp_return_type = cppdecl::Type::FromQualifiedName(binder.cpp_type_name);
+                        emit.AddThisParam(cppdecl::Type::FromQualifiedName(binder.cpp_type_name), Generator::EmitFuncParams::ThisParamKind::Static{});
+                        emit.params.push_back({
+                            .name = "error",
+                            .cpp_type = cpp_elem_type_error,
+                        });
+                        emit.cpp_called_func = is_tl ? "@this@(tl::unexpect, @1@)" : "@this@(std::unexpect, @1@)"; // `@this@` is the type here.
                         generator.EmitFunction(file, emit);
                     }
 
