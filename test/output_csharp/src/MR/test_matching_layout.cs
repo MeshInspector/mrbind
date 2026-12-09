@@ -126,28 +126,22 @@ public static partial class MR
 
             /// Generated from class `MR::MatchingLayout::A`.
             /// This is the by-value version of the struct.
-            [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Explicit, Size = 120)]
+            [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
             public struct A
             {
                 // first
-                [System.Runtime.InteropServices.FieldOffset(0)]
                 public int a;
 
                 // second
-                [System.Runtime.InteropServices.FieldOffset(4)]
                 public short b;
 
                 // third
-                [System.Runtime.InteropServices.FieldOffset(8)]
                 public float c;
 
-                [System.Runtime.InteropServices.FieldOffset(16)]
                 public long ll;
 
-                [System.Runtime.InteropServices.FieldOffset(24)]
                 public MR.CS.ArrayInt3 arr;
 
-                [System.Runtime.InteropServices.FieldOffset(36)]
                 public MR.CS.ArrayInt4_5 arr2d;
 
                 /// Copy contents from a wrapper class to this struct.
@@ -327,16 +321,13 @@ public static partial class MR
 
             /// Generated from class `MR::MatchingLayout::B`.
             /// This is the by-value version of the struct.
-            [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Explicit, Size = 136)]
+            [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
             public struct B
             {
-                [System.Runtime.InteropServices.FieldOffset(0)]
                 public short x;
 
-                [System.Runtime.InteropServices.FieldOffset(8)]
                 public MR.CS.MatchingLayout.A a;
 
-                [System.Runtime.InteropServices.FieldOffset(128)]
                 public byte y;
 
                 /// Copy contents from a wrapper class to this struct.
