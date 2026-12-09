@@ -16288,27 +16288,21 @@ public static partial class MR
             /// Generated from class `MR::CSharp::ExposedLayout`.
             /// This is the by-value version of the struct.
             /// </summary>
-            [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Explicit, Size = 56)]
+            [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
             public struct ExposedLayout : System.IEquatable<float>
             {
-                [System.Runtime.InteropServices.FieldOffset(0)]
                 public ushort x;
 
                 // This is field `y`!
-                [System.Runtime.InteropServices.FieldOffset(4)]
                 public int y;
 
-                [System.Runtime.InteropServices.FieldOffset(8)]
                 public double z;
 
-                [System.Runtime.InteropServices.FieldOffset(16)]
                 public MR.CS.ArrayInt3 arr;
 
                 public bool b {get => __storage_b != 0; set => __storage_b = value ? (byte)1 : (byte)0;}
-                [System.Runtime.InteropServices.FieldOffset(28)]
                 byte __storage_b;
 
-                [System.Runtime.InteropServices.FieldOffset(29)]
                 public MR.CS.ArrayBool4_5 ba;
 
                 /// <summary>
@@ -17074,27 +17068,21 @@ public static partial class MR
             /// Generated from class `MR::CSharp::ExposedLayoutSh`.
             /// This is the by-value version of the struct.
             /// </summary>
-            [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Explicit, Size = 56)]
+            [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
             public struct ExposedLayoutSh : System.IEquatable<float>, System.IEquatable<MR.CS.CSharp.ExposedLayout>, System.IEquatable<MR.CS.CSharp.ExposedLayoutSh>
             {
-                [System.Runtime.InteropServices.FieldOffset(0)]
                 public ushort x;
 
                 // This is field `y`!
-                [System.Runtime.InteropServices.FieldOffset(4)]
                 public int y;
 
-                [System.Runtime.InteropServices.FieldOffset(8)]
                 public double z;
 
-                [System.Runtime.InteropServices.FieldOffset(16)]
                 public MR.CS.ArrayInt3 arr;
 
                 public bool b {get => __storage_b != 0; set => __storage_b = value ? (byte)1 : (byte)0;}
-                [System.Runtime.InteropServices.FieldOffset(28)]
                 byte __storage_b;
 
-                [System.Runtime.InteropServices.FieldOffset(29)]
                 public MR.CS.ArrayBool4_5 ba;
 
                 /// <summary>
@@ -18790,13 +18778,11 @@ public static partial class MR
             /// Generated from class `MR::CSharp::NameConflictsExposed`.
             /// This is the by-value version of the struct.
             /// </summary>
-            [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Explicit, Size = 8)]
+            [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
             public struct NameConflictsExposed
             {
-                [System.Runtime.InteropServices.FieldOffset(0)]
                 public int nameConflictsExposed;
 
-                [System.Runtime.InteropServices.FieldOffset(4)]
                 public MR.CS.CSharp.NameConflictsExposed.A a;
 
                 /// <summary>

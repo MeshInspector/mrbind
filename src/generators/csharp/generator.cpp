@@ -5988,13 +5988,34 @@ namespace mrbind::CSharp
                     // This is to work around a bug in Unity's il2cpp. It generates C++ structs back from C# structs, and when using `LayoutKind.Explicit`, it adds some garbage to them that's ABI-breaking on Wasm.
                     // The original structs (when they have `sizeof <= 4` AND have exactly one field) can be passed in registers on Wasm (or whatever the Wasm equivalent of that is), while the reconstructed il2cpp structs
                     //   are sufficiently non-trivial to not be passable in registers. We reported this to Unity, but the bug links are not public, so can't share it here.
-                    // Their `LayoutKind.Sequential` isn't bugged though, so we use that. For simplicity we only use it for single fields, to make sure the layout doesn't get messed up somehow.
+                    // Their `LayoutKind.Sequential` isn't bugged though, so we use that.
                     // The difference is that `LayoutKind.Sequential` doesn't allow specifying field offsets and the total struct size.
-                    // We check field count `<= 1` instead of `== 1`, even though we don't support 0 fields in exposed structs at the moment (because C doesn't), but this seems slightly more future-proof to me,
+                    // So we use it only if placing the fields one after another, each at its natural alignment, gives the same offsets and the same total size as in C++.
+                    // This is always true for zero or one field. We don't support 0 fields in exposed structs at the moment (because C doesn't), but this seems slightly more future-proof,
                     //   in case we decide to give them dummy fields (if that's not an ABI break relative to C++).
-                    const bool exposed_struct_uses_layout_sequential =
-                        is_exposed_struct_by_value &&
-                        std::count_if(class_desc.fields.begin(), class_desc.fields.end(), [](const CInterop::ClassField &field){return !field.is_static;}) <= 1;
+                    // Another reason to prefer `LayoutKind.Sequential` is the .NET toolchain for Wasm (`wasm-tools`): it refuses to generate P/Invoke wrappers for functions
+                    //   that receive or return `LayoutKind.Explicit` structs by value ("Type ... is not blittable: LayoutKind is not Sequential"), so calling them fails at runtime.
+                    const bool exposed_struct_uses_layout_sequential = is_exposed_struct_by_value && [&]
+                    {
+                        auto AlignUp = [](std::size_t value, std::size_t alignment){return (value + alignment - 1) / alignment * alignment;};
+
+                        std::size_t num_fields = 0;
+                        std::size_t offset = 0;
+                        for (const CInterop::ClassField &field : class_desc.fields)
+                        {
+                            if (field.is_static)
+                                continue;
+                            num_fields++;
+                            const auto &layout = field.layout.value();
+                            offset = AlignUp(offset, layout.byte_alignment);
+                            if (offset != layout.byte_offset)
+                                return false;
+                            offset += layout.byte_size;
+                        }
+                        if (num_fields <= 1)
+                            return true;
+                        return AlignUp(offset, class_desc.size_and_alignment.value().alignment) == class_desc.size_and_alignment.value().size;
+                    }();
 
                     // Do we have bindings for `std::shared_ptr<T>`?
                     // The C name for `std::shared_ptr<T>`, if we have that.
