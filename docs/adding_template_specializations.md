@@ -52,3 +52,55 @@ MYLIB_BIND_TEMPLATE( float foo(float x, float y) )
 This should also work for class templates.
 
 Since we're using `extern template` for a non-intended purpose, this should only be seen by the parser, not during compilation. That's why we need the `#ifdef`.
+
+## More aggressive automatic instantiation
+
+By default, MRBind only instantiates templates as needed for the interface you bind (if the specializations in question are used as return types or parameter types, or typedef targets, etc).
+
+You can pass `--instantiate-more-templates` to instead instantiate any specialization that MRBind runs into.
+
+Usually this is not what you want. The flag is provided just in case, if the more complex default instantiation logic starts misbehaving.
+
+Enabling this flag can cause issues like this one:
+```cpp
+template <typename T>
+struct Matrix3
+{
+    static_assert(std::is_floating_point_v<T>);
+};
+
+template <typename T>
+struct Vec3
+{
+    T x, y, z;
+
+    Vec3 operator*(Matrix3<T>) requires std::is_floating_point_v<T> {return {};}
+};
+
+inline Vec3<std::string> v;
+```
+
+Here `operator*` is seemingly using the correct `requires`, yet with this flag, MRBind still tries to instantiate `Matrix3<std::string>` and proceeds to choke on it.
+
+There are several workarounds to this, if you want to keep using the flag:
+
+You could `--ignore` the offending specialization (`Matrix3<std::string>` in this example).
+
+You could use the following helper:
+```cpp
+template <typename T>
+struct Matrix3OrPlaceholderImpl {using type = std::nullptr_t;};
+template <typename T> requires std::is_floating_point_v<T>
+struct Matrix3OrPlaceholderImpl<T> {using type = Matrix3<T>;};
+
+template <typename T>
+using Matrix3OrPlaceholder = Matrix3OrPlaceholderImpl<T>::type;
+```
+And then use `Matrix3OrPlaceholder<T>` as the parameter type of the offending function (`operator*` in this example). It expands to `Matrix3<T>` if `T` matches the condition, or a placeholder type (`std::nullptr_t` in this example) otherwise. Note that a simple `std::conditional_t` doesn't work for this purpose, as it doesn't prevent the false branch from being instantiated.
+
+Another way to fix this that you might be more familiar with is:
+```cpp
+template <typename TT = T>
+Vec3 operator*(Matrix3<TT>) requires std::is_floating_point_v<T /*or TT*/> {return {};}
+```
+But this is worse, because now this function won't appear in the bindings unless you go out of your way to instantiate it.
