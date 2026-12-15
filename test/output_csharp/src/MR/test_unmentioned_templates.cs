@@ -4,181 +4,6 @@ public static partial class MR
     {
         public static partial class UnmentionedTemplates
         {
-            /// Generated from class `MR::UnmentionedTemplates::Inner<int>`.
-            /// This is the const half of the class.
-            public class Const_Inner_Int : MR.CS.Misc.Object<Const_Inner_Int>, System.IDisposable
-            {
-                internal struct _Underlying {} // Represents the underlying C++ type.
-
-                internal unsafe _Underlying *_UnderlyingPtr;
-
-                protected virtual unsafe void Dispose(bool disposing)
-                {
-                    if (_UnderlyingPtr is null || !_IsOwningVal)
-                        return;
-                    __MR_UnmentionedTemplates_Inner_int_Destroy(_UnderlyingPtr);
-                    _UnderlyingPtr = null;
-                }
-                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
-                ~Const_Inner_Int() {Dispose(false);}
-
-                public unsafe int value
-                {
-                    get
-                    {
-                        return *__MR_UnmentionedTemplates_Inner_int_Get_value(_UnderlyingPtr);
-                    }
-                }
-
-                internal unsafe Const_Inner_Int(_Underlying *ptr, bool is_owning) : base(is_owning) {_UnderlyingPtr = ptr;}
-
-                /// Constructs an empty (default-constructed) instance.
-                public unsafe Const_Inner_Int() : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_int_DefaultConstruct();
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Constructs `MR::UnmentionedTemplates::Inner<int>` elementwise.
-                public unsafe Const_Inner_Int(int value) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_int_ConstructFrom(value);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Inner<int>::Inner`.
-                public unsafe Const_Inner_Int(MR.CS.UnmentionedTemplates.Const_Inner_Int _other) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_int_ConstructFromAnother(_other._UnderlyingPtr);
-                    _KeepAlive(_other);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Inner<int>::Inner`.
-                public Const_Inner_Int(Inner_Int _other) : this((Const_Inner_Int)_other) {}
-
-                // DllImport:
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_int_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_Int._Underlying *__MR_UnmentionedTemplates_Inner_int_ConstructFrom(int value);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_int_ConstructFromAnother", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_Int._Underlying *__MR_UnmentionedTemplates_Inner_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.Inner_Int._Underlying *_other);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_int_DefaultConstruct", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_Int._Underlying *__MR_UnmentionedTemplates_Inner_int_DefaultConstruct();
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_int_Destroy", ExactSpelling = true)]
-                extern static unsafe void __MR_UnmentionedTemplates_Inner_int_Destroy(_Underlying *_this);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_int_Get_value", ExactSpelling = true)]
-                extern static unsafe int *__MR_UnmentionedTemplates_Inner_int_Get_value(_Underlying *_this);
-            }
-
-            /// Generated from class `MR::UnmentionedTemplates::Inner<int>`.
-            /// This is the non-const half of the class.
-            public class Inner_Int : Const_Inner_Int
-            {
-                public new unsafe ref int value
-                {
-                    get
-                    {
-                        return ref *__MR_UnmentionedTemplates_Inner_int_GetMutable_value(_UnderlyingPtr);
-                    }
-                }
-
-                internal unsafe Inner_Int(_Underlying *ptr, bool is_owning) : base(ptr, is_owning) {}
-
-                /// Constructs an empty (default-constructed) instance.
-                public unsafe Inner_Int() : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_int_DefaultConstruct();
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Constructs `MR::UnmentionedTemplates::Inner<int>` elementwise.
-                public unsafe Inner_Int(int value) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_int_ConstructFrom(value);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Inner<int>::Inner`.
-                public unsafe Inner_Int(MR.CS.UnmentionedTemplates.Const_Inner_Int _other) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_int_ConstructFromAnother(_other._UnderlyingPtr);
-                    _KeepAlive(_other);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Inner<int>::Inner`.
-                public Inner_Int(Inner_Int _other) : this((Const_Inner_Int)_other) {}
-
-                /// Generated from method `MR::UnmentionedTemplates::Inner<int>::operator=`.
-                public unsafe MR.CS.UnmentionedTemplates.Inner_Int Assign(MR.CS.UnmentionedTemplates.Const_Inner_Int _other)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    var __c_ret = __MR_UnmentionedTemplates_Inner_int_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr);
-                    _DiscardKeepAlive();
-                    _KeepAlive(_other);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                    return new(__c_ret, is_owning: false);
-                }
-
-                // DllImport:
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_int_AssignFromAnother", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_Int._Underlying *__MR_UnmentionedTemplates_Inner_int_AssignFromAnother(_Underlying *_this, MR.CS.UnmentionedTemplates.Inner_Int._Underlying *_other);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_int_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_Int._Underlying *__MR_UnmentionedTemplates_Inner_int_ConstructFrom(int value);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_int_ConstructFromAnother", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_Int._Underlying *__MR_UnmentionedTemplates_Inner_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.Inner_Int._Underlying *_other);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_int_DefaultConstruct", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_Int._Underlying *__MR_UnmentionedTemplates_Inner_int_DefaultConstruct();
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_int_GetMutable_value", ExactSpelling = true)]
-                extern static unsafe int *__MR_UnmentionedTemplates_Inner_int_GetMutable_value(_Underlying *_this);
-            }
-
-            /// This is used for optional parameters of class `Inner_Int` with default arguments.
-            /// This is only used mutable parameters. For const ones we have `_InOptConst_Inner_Int`.
-            /// Usage:
-            /// * Pass `null` to use the default argument.
-            /// * Pass `new()` to pass no object.
-            /// * Pass an instance of `Inner_Int`/`Const_Inner_Int` directly.
-            public class _InOptMut_Inner_Int
-            {
-                public Inner_Int? Opt;
-
-                public _InOptMut_Inner_Int() {}
-                public _InOptMut_Inner_Int(Inner_Int value) {Opt = value;}
-                public static implicit operator _InOptMut_Inner_Int(Inner_Int value) {return new(value);}
-            }
-
-            /// This is used for optional parameters of class `Inner_Int` with default arguments.
-            /// This is only used const parameters. For non-const ones we have `_InOptMut_Inner_Int`.
-            /// Usage:
-            /// * Pass `null` to use the default argument.
-            /// * Pass `new()` to pass no object.
-            /// * Pass an instance of `Inner_Int`/`Const_Inner_Int` to pass it to the function.
-            public class _InOptConst_Inner_Int
-            {
-                public Const_Inner_Int? Opt;
-
-                public _InOptConst_Inner_Int() {}
-                public _InOptConst_Inner_Int(Const_Inner_Int value) {Opt = value;}
-                public static implicit operator _InOptConst_Inner_Int(Const_Inner_Int value) {return new(value);}
-            }
-
             /// Generated from class `MR::UnmentionedTemplates::Inner<float>`.
             /// This is the const half of the class.
             public class Const_Inner_Float : MR.CS.Misc.Object<Const_Inner_Float>, System.IDisposable
@@ -704,181 +529,6 @@ public static partial class MR
                 public static implicit operator _InOptConst_Inner_Short(Const_Inner_Short value) {return new(value);}
             }
 
-            /// Generated from class `MR::UnmentionedTemplates::Inner<unsigned char>`.
-            /// This is the const half of the class.
-            public class Const_Inner_UnsignedChar : MR.CS.Misc.Object<Const_Inner_UnsignedChar>, System.IDisposable
-            {
-                internal struct _Underlying {} // Represents the underlying C++ type.
-
-                internal unsafe _Underlying *_UnderlyingPtr;
-
-                protected virtual unsafe void Dispose(bool disposing)
-                {
-                    if (_UnderlyingPtr is null || !_IsOwningVal)
-                        return;
-                    __MR_UnmentionedTemplates_Inner_unsigned_char_Destroy(_UnderlyingPtr);
-                    _UnderlyingPtr = null;
-                }
-                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
-                ~Const_Inner_UnsignedChar() {Dispose(false);}
-
-                public unsafe byte value
-                {
-                    get
-                    {
-                        return *__MR_UnmentionedTemplates_Inner_unsigned_char_Get_value(_UnderlyingPtr);
-                    }
-                }
-
-                internal unsafe Const_Inner_UnsignedChar(_Underlying *ptr, bool is_owning) : base(is_owning) {_UnderlyingPtr = ptr;}
-
-                /// Constructs an empty (default-constructed) instance.
-                public unsafe Const_Inner_UnsignedChar() : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_unsigned_char_DefaultConstruct();
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Constructs `MR::UnmentionedTemplates::Inner<unsigned char>` elementwise.
-                public unsafe Const_Inner_UnsignedChar(byte value) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFrom(value);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Inner<unsigned char>::Inner`.
-                public unsafe Const_Inner_UnsignedChar(MR.CS.UnmentionedTemplates.Const_Inner_UnsignedChar _other) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFromAnother(_other._UnderlyingPtr);
-                    _KeepAlive(_other);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Inner<unsigned char>::Inner`.
-                public Const_Inner_UnsignedChar(Inner_UnsignedChar _other) : this((Const_Inner_UnsignedChar)_other) {}
-
-                // DllImport:
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_UnsignedChar._Underlying *__MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFrom(byte value);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFromAnother", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_UnsignedChar._Underlying *__MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFromAnother(MR.CS.UnmentionedTemplates.Inner_UnsignedChar._Underlying *_other);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_unsigned_char_DefaultConstruct", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_UnsignedChar._Underlying *__MR_UnmentionedTemplates_Inner_unsigned_char_DefaultConstruct();
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_unsigned_char_Destroy", ExactSpelling = true)]
-                extern static unsafe void __MR_UnmentionedTemplates_Inner_unsigned_char_Destroy(_Underlying *_this);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_unsigned_char_Get_value", ExactSpelling = true)]
-                extern static unsafe byte *__MR_UnmentionedTemplates_Inner_unsigned_char_Get_value(_Underlying *_this);
-            }
-
-            /// Generated from class `MR::UnmentionedTemplates::Inner<unsigned char>`.
-            /// This is the non-const half of the class.
-            public class Inner_UnsignedChar : Const_Inner_UnsignedChar
-            {
-                public new unsafe ref byte value
-                {
-                    get
-                    {
-                        return ref *__MR_UnmentionedTemplates_Inner_unsigned_char_GetMutable_value(_UnderlyingPtr);
-                    }
-                }
-
-                internal unsafe Inner_UnsignedChar(_Underlying *ptr, bool is_owning) : base(ptr, is_owning) {}
-
-                /// Constructs an empty (default-constructed) instance.
-                public unsafe Inner_UnsignedChar() : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_unsigned_char_DefaultConstruct();
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Constructs `MR::UnmentionedTemplates::Inner<unsigned char>` elementwise.
-                public unsafe Inner_UnsignedChar(byte value) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFrom(value);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Inner<unsigned char>::Inner`.
-                public unsafe Inner_UnsignedChar(MR.CS.UnmentionedTemplates.Const_Inner_UnsignedChar _other) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFromAnother(_other._UnderlyingPtr);
-                    _KeepAlive(_other);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Inner<unsigned char>::Inner`.
-                public Inner_UnsignedChar(Inner_UnsignedChar _other) : this((Const_Inner_UnsignedChar)_other) {}
-
-                /// Generated from method `MR::UnmentionedTemplates::Inner<unsigned char>::operator=`.
-                public unsafe MR.CS.UnmentionedTemplates.Inner_UnsignedChar Assign(MR.CS.UnmentionedTemplates.Const_Inner_UnsignedChar _other)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    var __c_ret = __MR_UnmentionedTemplates_Inner_unsigned_char_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr);
-                    _DiscardKeepAlive();
-                    _KeepAlive(_other);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                    return new(__c_ret, is_owning: false);
-                }
-
-                // DllImport:
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_unsigned_char_AssignFromAnother", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_UnsignedChar._Underlying *__MR_UnmentionedTemplates_Inner_unsigned_char_AssignFromAnother(_Underlying *_this, MR.CS.UnmentionedTemplates.Inner_UnsignedChar._Underlying *_other);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_UnsignedChar._Underlying *__MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFrom(byte value);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFromAnother", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_UnsignedChar._Underlying *__MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFromAnother(MR.CS.UnmentionedTemplates.Inner_UnsignedChar._Underlying *_other);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_unsigned_char_DefaultConstruct", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_UnsignedChar._Underlying *__MR_UnmentionedTemplates_Inner_unsigned_char_DefaultConstruct();
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_unsigned_char_GetMutable_value", ExactSpelling = true)]
-                extern static unsafe byte *__MR_UnmentionedTemplates_Inner_unsigned_char_GetMutable_value(_Underlying *_this);
-            }
-
-            /// This is used for optional parameters of class `Inner_UnsignedChar` with default arguments.
-            /// This is only used mutable parameters. For const ones we have `_InOptConst_Inner_UnsignedChar`.
-            /// Usage:
-            /// * Pass `null` to use the default argument.
-            /// * Pass `new()` to pass no object.
-            /// * Pass an instance of `Inner_UnsignedChar`/`Const_Inner_UnsignedChar` directly.
-            public class _InOptMut_Inner_UnsignedChar
-            {
-                public Inner_UnsignedChar? Opt;
-
-                public _InOptMut_Inner_UnsignedChar() {}
-                public _InOptMut_Inner_UnsignedChar(Inner_UnsignedChar value) {Opt = value;}
-                public static implicit operator _InOptMut_Inner_UnsignedChar(Inner_UnsignedChar value) {return new(value);}
-            }
-
-            /// This is used for optional parameters of class `Inner_UnsignedChar` with default arguments.
-            /// This is only used const parameters. For non-const ones we have `_InOptMut_Inner_UnsignedChar`.
-            /// Usage:
-            /// * Pass `null` to use the default argument.
-            /// * Pass `new()` to pass no object.
-            /// * Pass an instance of `Inner_UnsignedChar`/`Const_Inner_UnsignedChar` to pass it to the function.
-            public class _InOptConst_Inner_UnsignedChar
-            {
-                public Const_Inner_UnsignedChar? Opt;
-
-                public _InOptConst_Inner_UnsignedChar() {}
-                public _InOptConst_Inner_UnsignedChar(Const_Inner_UnsignedChar value) {Opt = value;}
-                public static implicit operator _InOptConst_Inner_UnsignedChar(Const_Inner_UnsignedChar value) {return new(value);}
-            }
-
             /// Generated from class `MR::UnmentionedTemplates::Inner<double>`.
             /// This is the const half of the class.
             public class Const_Inner_Double : MR.CS.Misc.Object<Const_Inner_Double>, System.IDisposable
@@ -1241,187 +891,6 @@ public static partial class MR
                 public _InOptConst_Inner_MRUnmentionedTemplatesInnerCharPtr() {}
                 public _InOptConst_Inner_MRUnmentionedTemplatesInnerCharPtr(Const_Inner_MRUnmentionedTemplatesInnerCharPtr value) {Opt = value;}
                 public static implicit operator _InOptConst_Inner_MRUnmentionedTemplatesInnerCharPtr(Const_Inner_MRUnmentionedTemplatesInnerCharPtr value) {return new(value);}
-            }
-
-            /// Generated from class `MR::UnmentionedTemplates::Base<int>`.
-            /// Derived classes:
-            ///   Direct: (non-virtual)
-            ///     `MR::UnmentionedTemplates::Box<int>`
-            /// This is the const half of the class.
-            public class Const_Base_Int : MR.CS.Misc.Object<Const_Base_Int>, System.IDisposable
-            {
-                internal struct _Underlying {} // Represents the underlying C++ type.
-
-                internal unsafe _Underlying *_UnderlyingPtr;
-
-                protected virtual unsafe void Dispose(bool disposing)
-                {
-                    if (_UnderlyingPtr is null || !_IsOwningVal)
-                        return;
-                    __MR_UnmentionedTemplates_Base_int_Destroy(_UnderlyingPtr);
-                    _UnderlyingPtr = null;
-                }
-                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
-                ~Const_Base_Int() {Dispose(false);}
-
-                public unsafe int baseValue
-                {
-                    get
-                    {
-                        return *__MR_UnmentionedTemplates_Base_int_Get_base_value(_UnderlyingPtr);
-                    }
-                }
-
-                internal unsafe Const_Base_Int(_Underlying *ptr, bool is_owning) : base(is_owning) {_UnderlyingPtr = ptr;}
-
-                /// Constructs an empty (default-constructed) instance.
-                public unsafe Const_Base_Int() : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Base_int_DefaultConstruct();
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Constructs `MR::UnmentionedTemplates::Base<int>` elementwise.
-                public unsafe Const_Base_Int(int base_value) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Base_int_ConstructFrom(base_value);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Base<int>::Base`.
-                public unsafe Const_Base_Int(MR.CS.UnmentionedTemplates.Const_Base_Int _other) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Base_int_ConstructFromAnother(_other._UnderlyingPtr);
-                    _KeepAlive(_other);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Base<int>::Base`.
-                public Const_Base_Int(Base_Int _other) : this((Const_Base_Int)_other) {}
-
-                // DllImport:
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_int_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Base_Int._Underlying *__MR_UnmentionedTemplates_Base_int_ConstructFrom(int base_value);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_int_ConstructFromAnother", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Base_Int._Underlying *__MR_UnmentionedTemplates_Base_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.Base_Int._Underlying *_other);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_int_DefaultConstruct", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Base_Int._Underlying *__MR_UnmentionedTemplates_Base_int_DefaultConstruct();
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_int_Destroy", ExactSpelling = true)]
-                extern static unsafe void __MR_UnmentionedTemplates_Base_int_Destroy(_Underlying *_this);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_int_Get_base_value", ExactSpelling = true)]
-                extern static unsafe int *__MR_UnmentionedTemplates_Base_int_Get_base_value(_Underlying *_this);
-            }
-
-            /// Generated from class `MR::UnmentionedTemplates::Base<int>`.
-            /// Derived classes:
-            ///   Direct: (non-virtual)
-            ///     `MR::UnmentionedTemplates::Box<int>`
-            /// This is the non-const half of the class.
-            public class Base_Int : Const_Base_Int
-            {
-                public new unsafe ref int baseValue
-                {
-                    get
-                    {
-                        return ref *__MR_UnmentionedTemplates_Base_int_GetMutable_base_value(_UnderlyingPtr);
-                    }
-                }
-
-                internal unsafe Base_Int(_Underlying *ptr, bool is_owning) : base(ptr, is_owning) {}
-
-                /// Constructs an empty (default-constructed) instance.
-                public unsafe Base_Int() : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Base_int_DefaultConstruct();
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Constructs `MR::UnmentionedTemplates::Base<int>` elementwise.
-                public unsafe Base_Int(int base_value) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Base_int_ConstructFrom(base_value);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Base<int>::Base`.
-                public unsafe Base_Int(MR.CS.UnmentionedTemplates.Const_Base_Int _other) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Base_int_ConstructFromAnother(_other._UnderlyingPtr);
-                    _KeepAlive(_other);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Base<int>::Base`.
-                public Base_Int(Base_Int _other) : this((Const_Base_Int)_other) {}
-
-                /// Generated from method `MR::UnmentionedTemplates::Base<int>::operator=`.
-                public unsafe MR.CS.UnmentionedTemplates.Base_Int Assign(MR.CS.UnmentionedTemplates.Const_Base_Int _other)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    var __c_ret = __MR_UnmentionedTemplates_Base_int_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr);
-                    _DiscardKeepAlive();
-                    _KeepAlive(_other);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                    return new(__c_ret, is_owning: false);
-                }
-
-                // DllImport:
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_int_AssignFromAnother", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Base_Int._Underlying *__MR_UnmentionedTemplates_Base_int_AssignFromAnother(_Underlying *_this, MR.CS.UnmentionedTemplates.Base_Int._Underlying *_other);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_int_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Base_Int._Underlying *__MR_UnmentionedTemplates_Base_int_ConstructFrom(int base_value);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_int_ConstructFromAnother", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Base_Int._Underlying *__MR_UnmentionedTemplates_Base_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.Base_Int._Underlying *_other);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_int_DefaultConstruct", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Base_Int._Underlying *__MR_UnmentionedTemplates_Base_int_DefaultConstruct();
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_int_GetMutable_base_value", ExactSpelling = true)]
-                extern static unsafe int *__MR_UnmentionedTemplates_Base_int_GetMutable_base_value(_Underlying *_this);
-            }
-
-            /// This is used for optional parameters of class `Base_Int` with default arguments.
-            /// This is only used mutable parameters. For const ones we have `_InOptConst_Base_Int`.
-            /// Usage:
-            /// * Pass `null` to use the default argument.
-            /// * Pass `new()` to pass no object.
-            /// * Pass an instance of `Base_Int`/`Const_Base_Int` directly.
-            public class _InOptMut_Base_Int
-            {
-                public Base_Int? Opt;
-
-                public _InOptMut_Base_Int() {}
-                public _InOptMut_Base_Int(Base_Int value) {Opt = value;}
-                public static implicit operator _InOptMut_Base_Int(Base_Int value) {return new(value);}
-            }
-
-            /// This is used for optional parameters of class `Base_Int` with default arguments.
-            /// This is only used const parameters. For non-const ones we have `_InOptMut_Base_Int`.
-            /// Usage:
-            /// * Pass `null` to use the default argument.
-            /// * Pass `new()` to pass no object.
-            /// * Pass an instance of `Base_Int`/`Const_Base_Int` to pass it to the function.
-            public class _InOptConst_Base_Int
-            {
-                public Const_Base_Int? Opt;
-
-                public _InOptConst_Base_Int() {}
-                public _InOptConst_Base_Int(Const_Base_Int value) {Opt = value;}
-                public static implicit operator _InOptConst_Base_Int(Const_Base_Int value) {return new(value);}
             }
 
             /// Generated from class `MR::UnmentionedTemplates::Base<float>`.
@@ -1798,199 +1267,6 @@ public static partial class MR
                 public _InOptConst_Base_MRUnmentionedTemplatesInnerCharPtr() {}
                 public _InOptConst_Base_MRUnmentionedTemplatesInnerCharPtr(Const_Base_MRUnmentionedTemplatesInnerCharPtr value) {Opt = value;}
                 public static implicit operator _InOptConst_Base_MRUnmentionedTemplatesInnerCharPtr(Const_Base_MRUnmentionedTemplatesInnerCharPtr value) {return new(value);}
-            }
-
-            /// Generated from class `MR::UnmentionedTemplates::Box<int>`.
-            /// Base classes:
-            ///   Direct: (non-virtual)
-            ///     `MR::UnmentionedTemplates::Base<int>`
-            /// This is the const half of the class.
-            public class Const_Box_Int : MR.CS.Misc.Object<Const_Box_Int>, System.IDisposable
-            {
-                internal struct _Underlying {} // Represents the underlying C++ type.
-
-                internal unsafe _Underlying *_UnderlyingPtr;
-
-                protected virtual unsafe void Dispose(bool disposing)
-                {
-                    if (_UnderlyingPtr is null || !_IsOwningVal)
-                        return;
-                    __MR_UnmentionedTemplates_Box_int_Destroy(_UnderlyingPtr);
-                    _UnderlyingPtr = null;
-                }
-                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
-                ~Const_Box_Int() {Dispose(false);}
-
-                // Upcasts:
-                public static unsafe implicit operator MR.CS.UnmentionedTemplates.Const_Base_Int(Const_Box_Int self)
-                {
-                    MR.CS.UnmentionedTemplates.Const_Base_Int ret = new(__MR_UnmentionedTemplates_Box_int_UpcastTo_MR_UnmentionedTemplates_Base_int(self._UnderlyingPtr), is_owning: false);
-                    ret._KeepAliveEnclosingObject = self;
-                    return ret;
-                }
-
-                public unsafe int baseValue
-                {
-                    get
-                    {
-                        return *__MR_UnmentionedTemplates_Box_int_Get_base_value(_UnderlyingPtr);
-                    }
-                }
-
-                internal unsafe Const_Box_Int(_Underlying *ptr, bool is_owning) : base(is_owning) {_UnderlyingPtr = ptr;}
-
-                /// Constructs an empty (default-constructed) instance.
-                public unsafe Const_Box_Int() : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Box_int_DefaultConstruct();
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Box<int>::Box`.
-                public unsafe Const_Box_Int(MR.CS.UnmentionedTemplates.Const_Box_Int _other) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Box_int_ConstructFromAnother(_other._UnderlyingPtr);
-                    _KeepAlive(_other);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Box<int>::Box`.
-                public Const_Box_Int(Box_Int _other) : this((Const_Box_Int)_other) {}
-
-                // DllImport:
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Box_int_ConstructFromAnother", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Box_Int._Underlying *__MR_UnmentionedTemplates_Box_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.Box_Int._Underlying *_other);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Box_int_DefaultConstruct", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Box_Int._Underlying *__MR_UnmentionedTemplates_Box_int_DefaultConstruct();
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Box_int_Destroy", ExactSpelling = true)]
-                extern static unsafe void __MR_UnmentionedTemplates_Box_int_Destroy(_Underlying *_this);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Box_int_Get_base_value", ExactSpelling = true)]
-                extern static unsafe int *__MR_UnmentionedTemplates_Box_int_Get_base_value(_Underlying *_this);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Box_int_UpcastTo_MR_UnmentionedTemplates_Base_int", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Const_Base_Int._Underlying *__MR_UnmentionedTemplates_Box_int_UpcastTo_MR_UnmentionedTemplates_Base_int(_Underlying *_this);
-            }
-
-            /// Generated from class `MR::UnmentionedTemplates::Box<int>`.
-            /// Base classes:
-            ///   Direct: (non-virtual)
-            ///     `MR::UnmentionedTemplates::Base<int>`
-            /// This is the non-const half of the class.
-            public class Box_Int : Const_Box_Int
-            {
-                // Upcasts:
-                public static unsafe implicit operator MR.CS.UnmentionedTemplates.Base_Int(Box_Int self)
-                {
-                    MR.CS.UnmentionedTemplates.Base_Int ret = new(__MR_UnmentionedTemplates_Box_int_UpcastTo_MR_UnmentionedTemplates_Base_int(self._UnderlyingPtr), is_owning: false);
-                    ret._KeepAliveEnclosingObject = self;
-                    return ret;
-                }
-
-                public new unsafe ref int baseValue
-                {
-                    get
-                    {
-                        return ref *__MR_UnmentionedTemplates_Box_int_GetMutable_base_value(_UnderlyingPtr);
-                    }
-                }
-
-                internal unsafe Box_Int(_Underlying *ptr, bool is_owning) : base(ptr, is_owning) {}
-
-                /// Constructs an empty (default-constructed) instance.
-                public unsafe Box_Int() : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Box_int_DefaultConstruct();
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Box<int>::Box`.
-                public unsafe Box_Int(MR.CS.UnmentionedTemplates.Const_Box_Int _other) : this(null, is_owning: true)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Box_int_ConstructFromAnother(_other._UnderlyingPtr);
-                    _KeepAlive(_other);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                }
-
-                /// Generated from constructor `MR::UnmentionedTemplates::Box<int>::Box`.
-                public Box_Int(Box_Int _other) : this((Const_Box_Int)_other) {}
-
-                /// Generated from method `MR::UnmentionedTemplates::Box<int>::operator=`.
-                public unsafe MR.CS.UnmentionedTemplates.Box_Int Assign(MR.CS.UnmentionedTemplates.Const_Box_Int _other)
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    var __c_ret = __MR_UnmentionedTemplates_Box_int_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr);
-                    _DiscardKeepAlive();
-                    _KeepAlive(_other);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                    return new(__c_ret, is_owning: false);
-                }
-
-                /// Generated from method `MR::UnmentionedTemplates::Box<int>::inner`.
-                public unsafe MR.CS.UnmentionedTemplates.Inner_Int? Inner()
-                {
-                    MR.CS.Misc._Exceptions.Prepare();
-                    var __c_ret = __MR_UnmentionedTemplates_Box_int_inner(_UnderlyingPtr);
-                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
-                    return __c_ret is not null ? new MR.CS.UnmentionedTemplates.Inner_Int(__c_ret, is_owning: false) : null;
-                }
-
-                // DllImport:
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Box_int_AssignFromAnother", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Box_Int._Underlying *__MR_UnmentionedTemplates_Box_int_AssignFromAnother(_Underlying *_this, MR.CS.UnmentionedTemplates.Box_Int._Underlying *_other);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Box_int_ConstructFromAnother", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Box_Int._Underlying *__MR_UnmentionedTemplates_Box_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.Box_Int._Underlying *_other);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Box_int_DefaultConstruct", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Box_Int._Underlying *__MR_UnmentionedTemplates_Box_int_DefaultConstruct();
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Box_int_GetMutable_base_value", ExactSpelling = true)]
-                extern static unsafe int *__MR_UnmentionedTemplates_Box_int_GetMutable_base_value(_Underlying *_this);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Box_int_UpcastTo_MR_UnmentionedTemplates_Base_int", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Base_Int._Underlying *__MR_UnmentionedTemplates_Box_int_UpcastTo_MR_UnmentionedTemplates_Base_int(_Underlying *_this);
-
-                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Box_int_inner", ExactSpelling = true)]
-                extern static unsafe MR.CS.UnmentionedTemplates.Inner_Int._Underlying *__MR_UnmentionedTemplates_Box_int_inner(_Underlying *_this);
-            }
-
-            /// This is used for optional parameters of class `Box_Int` with default arguments.
-            /// This is only used mutable parameters. For const ones we have `_InOptConst_Box_Int`.
-            /// Usage:
-            /// * Pass `null` to use the default argument.
-            /// * Pass `new()` to pass no object.
-            /// * Pass an instance of `Box_Int`/`Const_Box_Int` directly.
-            public class _InOptMut_Box_Int
-            {
-                public Box_Int? Opt;
-
-                public _InOptMut_Box_Int() {}
-                public _InOptMut_Box_Int(Box_Int value) {Opt = value;}
-                public static implicit operator _InOptMut_Box_Int(Box_Int value) {return new(value);}
-            }
-
-            /// This is used for optional parameters of class `Box_Int` with default arguments.
-            /// This is only used const parameters. For non-const ones we have `_InOptMut_Box_Int`.
-            /// Usage:
-            /// * Pass `null` to use the default argument.
-            /// * Pass `new()` to pass no object.
-            /// * Pass an instance of `Box_Int`/`Const_Box_Int` to pass it to the function.
-            public class _InOptConst_Box_Int
-            {
-                public Const_Box_Int? Opt;
-
-                public _InOptConst_Box_Int() {}
-                public _InOptConst_Box_Int(Const_Box_Int value) {Opt = value;}
-                public static implicit operator _InOptConst_Box_Int(Const_Box_Int value) {return new(value);}
             }
 
             /// Generated from class `MR::UnmentionedTemplates::Box<float>`.
@@ -2548,6 +1824,1218 @@ public static partial class MR
                 public _InOptConst_WithPrivateField() {}
                 public _InOptConst_WithPrivateField(Const_WithPrivateField value) {Opt = value;}
                 public static implicit operator _InOptConst_WithPrivateField(Const_WithPrivateField value) {return new(value);}
+            }
+
+            // This is only mentioned as the class type of a member pointer. Using a typedef because the C backend can't bind functions with member pointers.
+            /// Generated from class `MR::UnmentionedTemplates::InMemberPointer<int>`.
+            /// This is the const half of the class.
+            public class Const_InMemberPointer_Int : MR.CS.Misc.Object<Const_InMemberPointer_Int>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    __MR_UnmentionedTemplates_InMemberPointer_int_Destroy(_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~Const_InMemberPointer_Int() {Dispose(false);}
+
+                public unsafe int value
+                {
+                    get
+                    {
+                        return *__MR_UnmentionedTemplates_InMemberPointer_int_Get_value(_UnderlyingPtr);
+                    }
+                }
+
+                internal unsafe Const_InMemberPointer_Int(_Underlying *ptr, bool is_owning) : base(is_owning) {_UnderlyingPtr = ptr;}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe Const_InMemberPointer_Int() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InMemberPointer_int_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Constructs `MR::UnmentionedTemplates::InMemberPointer<int>` elementwise.
+                public unsafe Const_InMemberPointer_Int(int value) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(value);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InMemberPointer<int>::InMemberPointer`.
+                public unsafe Const_InMemberPointer_Int(MR.CS.UnmentionedTemplates.Const_InMemberPointer_Int _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InMemberPointer_int_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InMemberPointer<int>::InMemberPointer`.
+                public Const_InMemberPointer_Int(InMemberPointer_Int _other) : this((Const_InMemberPointer_Int)_other) {}
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *__MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(int value);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InMemberPointer_int_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *__MR_UnmentionedTemplates_InMemberPointer_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InMemberPointer_int_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *__MR_UnmentionedTemplates_InMemberPointer_int_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InMemberPointer_int_Destroy", ExactSpelling = true)]
+                extern static unsafe void __MR_UnmentionedTemplates_InMemberPointer_int_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InMemberPointer_int_Get_value", ExactSpelling = true)]
+                extern static unsafe int *__MR_UnmentionedTemplates_InMemberPointer_int_Get_value(_Underlying *_this);
+            }
+
+            // This is only mentioned as the class type of a member pointer. Using a typedef because the C backend can't bind functions with member pointers.
+            /// Generated from class `MR::UnmentionedTemplates::InMemberPointer<int>`.
+            /// This is the non-const half of the class.
+            public class InMemberPointer_Int : Const_InMemberPointer_Int
+            {
+                public new unsafe ref int value
+                {
+                    get
+                    {
+                        return ref *__MR_UnmentionedTemplates_InMemberPointer_int_GetMutable_value(_UnderlyingPtr);
+                    }
+                }
+
+                internal unsafe InMemberPointer_Int(_Underlying *ptr, bool is_owning) : base(ptr, is_owning) {}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe InMemberPointer_Int() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InMemberPointer_int_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Constructs `MR::UnmentionedTemplates::InMemberPointer<int>` elementwise.
+                public unsafe InMemberPointer_Int(int value) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(value);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InMemberPointer<int>::InMemberPointer`.
+                public unsafe InMemberPointer_Int(MR.CS.UnmentionedTemplates.Const_InMemberPointer_Int _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InMemberPointer_int_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InMemberPointer<int>::InMemberPointer`.
+                public InMemberPointer_Int(InMemberPointer_Int _other) : this((Const_InMemberPointer_Int)_other) {}
+
+                /// Generated from method `MR::UnmentionedTemplates::InMemberPointer<int>::operator=`.
+                public unsafe MR.CS.UnmentionedTemplates.InMemberPointer_Int Assign(MR.CS.UnmentionedTemplates.Const_InMemberPointer_Int _other)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    var __c_ret = __MR_UnmentionedTemplates_InMemberPointer_int_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr);
+                    _DiscardKeepAlive();
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                    return new(__c_ret, is_owning: false);
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InMemberPointer_int_AssignFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *__MR_UnmentionedTemplates_InMemberPointer_int_AssignFromAnother(_Underlying *_this, MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *__MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(int value);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InMemberPointer_int_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *__MR_UnmentionedTemplates_InMemberPointer_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InMemberPointer_int_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *__MR_UnmentionedTemplates_InMemberPointer_int_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InMemberPointer_int_GetMutable_value", ExactSpelling = true)]
+                extern static unsafe int *__MR_UnmentionedTemplates_InMemberPointer_int_GetMutable_value(_Underlying *_this);
+            }
+
+            /// This is used for optional parameters of class `InMemberPointer_Int` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_InMemberPointer_Int`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `InMemberPointer_Int`/`Const_InMemberPointer_Int` directly.
+            public class _InOptMut_InMemberPointer_Int
+            {
+                public InMemberPointer_Int? Opt;
+
+                public _InOptMut_InMemberPointer_Int() {}
+                public _InOptMut_InMemberPointer_Int(InMemberPointer_Int value) {Opt = value;}
+                public static implicit operator _InOptMut_InMemberPointer_Int(InMemberPointer_Int value) {return new(value);}
+            }
+
+            /// This is used for optional parameters of class `InMemberPointer_Int` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_InMemberPointer_Int`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `InMemberPointer_Int`/`Const_InMemberPointer_Int` to pass it to the function.
+            public class _InOptConst_InMemberPointer_Int
+            {
+                public Const_InMemberPointer_Int? Opt;
+
+                public _InOptConst_InMemberPointer_Int() {}
+                public _InOptConst_InMemberPointer_Int(Const_InMemberPointer_Int value) {Opt = value;}
+                public static implicit operator _InOptConst_InMemberPointer_Int(Const_InMemberPointer_Int value) {return new(value);}
+            }
+
+            // Those are only mentioned in the members imported from a private base. The base itself should be skipped.
+            /// Generated from class `MR::UnmentionedTemplates::InUsingCtor<int>`.
+            /// This is the const half of the class.
+            public class Const_InUsingCtor_Int : MR.CS.Misc.Object<Const_InUsingCtor_Int>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    __MR_UnmentionedTemplates_InUsingCtor_int_Destroy(_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~Const_InUsingCtor_Int() {Dispose(false);}
+
+                public unsafe int value
+                {
+                    get
+                    {
+                        return *__MR_UnmentionedTemplates_InUsingCtor_int_Get_value(_UnderlyingPtr);
+                    }
+                }
+
+                internal unsafe Const_InUsingCtor_Int(_Underlying *ptr, bool is_owning) : base(is_owning) {_UnderlyingPtr = ptr;}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe Const_InUsingCtor_Int() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingCtor_int_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Constructs `MR::UnmentionedTemplates::InUsingCtor<int>` elementwise.
+                public unsafe Const_InUsingCtor_Int(int value) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(value);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingCtor<int>::InUsingCtor`.
+                public unsafe Const_InUsingCtor_Int(MR.CS.UnmentionedTemplates.Const_InUsingCtor_Int _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingCtor_int_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingCtor<int>::InUsingCtor`.
+                public Const_InUsingCtor_Int(InUsingCtor_Int _other) : this((Const_InUsingCtor_Int)_other) {}
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *__MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(int value);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingCtor_int_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *__MR_UnmentionedTemplates_InUsingCtor_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingCtor_int_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *__MR_UnmentionedTemplates_InUsingCtor_int_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingCtor_int_Destroy", ExactSpelling = true)]
+                extern static unsafe void __MR_UnmentionedTemplates_InUsingCtor_int_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingCtor_int_Get_value", ExactSpelling = true)]
+                extern static unsafe int *__MR_UnmentionedTemplates_InUsingCtor_int_Get_value(_Underlying *_this);
+            }
+
+            // Those are only mentioned in the members imported from a private base. The base itself should be skipped.
+            /// Generated from class `MR::UnmentionedTemplates::InUsingCtor<int>`.
+            /// This is the non-const half of the class.
+            public class InUsingCtor_Int : Const_InUsingCtor_Int
+            {
+                public new unsafe ref int value
+                {
+                    get
+                    {
+                        return ref *__MR_UnmentionedTemplates_InUsingCtor_int_GetMutable_value(_UnderlyingPtr);
+                    }
+                }
+
+                internal unsafe InUsingCtor_Int(_Underlying *ptr, bool is_owning) : base(ptr, is_owning) {}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe InUsingCtor_Int() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingCtor_int_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Constructs `MR::UnmentionedTemplates::InUsingCtor<int>` elementwise.
+                public unsafe InUsingCtor_Int(int value) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(value);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingCtor<int>::InUsingCtor`.
+                public unsafe InUsingCtor_Int(MR.CS.UnmentionedTemplates.Const_InUsingCtor_Int _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingCtor_int_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingCtor<int>::InUsingCtor`.
+                public InUsingCtor_Int(InUsingCtor_Int _other) : this((Const_InUsingCtor_Int)_other) {}
+
+                /// Generated from method `MR::UnmentionedTemplates::InUsingCtor<int>::operator=`.
+                public unsafe MR.CS.UnmentionedTemplates.InUsingCtor_Int Assign(MR.CS.UnmentionedTemplates.Const_InUsingCtor_Int _other)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    var __c_ret = __MR_UnmentionedTemplates_InUsingCtor_int_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr);
+                    _DiscardKeepAlive();
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                    return new(__c_ret, is_owning: false);
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingCtor_int_AssignFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *__MR_UnmentionedTemplates_InUsingCtor_int_AssignFromAnother(_Underlying *_this, MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *__MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(int value);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingCtor_int_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *__MR_UnmentionedTemplates_InUsingCtor_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingCtor_int_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *__MR_UnmentionedTemplates_InUsingCtor_int_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingCtor_int_GetMutable_value", ExactSpelling = true)]
+                extern static unsafe int *__MR_UnmentionedTemplates_InUsingCtor_int_GetMutable_value(_Underlying *_this);
+            }
+
+            /// This is used for optional parameters of class `InUsingCtor_Int` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_InUsingCtor_Int`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `InUsingCtor_Int`/`Const_InUsingCtor_Int` directly.
+            public class _InOptMut_InUsingCtor_Int
+            {
+                public InUsingCtor_Int? Opt;
+
+                public _InOptMut_InUsingCtor_Int() {}
+                public _InOptMut_InUsingCtor_Int(InUsingCtor_Int value) {Opt = value;}
+                public static implicit operator _InOptMut_InUsingCtor_Int(InUsingCtor_Int value) {return new(value);}
+            }
+
+            /// This is used for optional parameters of class `InUsingCtor_Int` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_InUsingCtor_Int`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `InUsingCtor_Int`/`Const_InUsingCtor_Int` to pass it to the function.
+            public class _InOptConst_InUsingCtor_Int
+            {
+                public Const_InUsingCtor_Int? Opt;
+
+                public _InOptConst_InUsingCtor_Int() {}
+                public _InOptConst_InUsingCtor_Int(Const_InUsingCtor_Int value) {Opt = value;}
+                public static implicit operator _InOptConst_InUsingCtor_Int(Const_InUsingCtor_Int value) {return new(value);}
+            }
+
+            /// Generated from class `MR::UnmentionedTemplates::InUsingMethod<int>`.
+            /// This is the const half of the class.
+            public class Const_InUsingMethod_Int : MR.CS.Misc.Object<Const_InUsingMethod_Int>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    __MR_UnmentionedTemplates_InUsingMethod_int_Destroy(_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~Const_InUsingMethod_Int() {Dispose(false);}
+
+                public unsafe int value
+                {
+                    get
+                    {
+                        return *__MR_UnmentionedTemplates_InUsingMethod_int_Get_value(_UnderlyingPtr);
+                    }
+                }
+
+                internal unsafe Const_InUsingMethod_Int(_Underlying *ptr, bool is_owning) : base(is_owning) {_UnderlyingPtr = ptr;}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe Const_InUsingMethod_Int() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingMethod_int_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Constructs `MR::UnmentionedTemplates::InUsingMethod<int>` elementwise.
+                public unsafe Const_InUsingMethod_Int(int value) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(value);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingMethod<int>::InUsingMethod`.
+                public unsafe Const_InUsingMethod_Int(MR.CS.UnmentionedTemplates.Const_InUsingMethod_Int _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingMethod_int_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingMethod<int>::InUsingMethod`.
+                public Const_InUsingMethod_Int(InUsingMethod_Int _other) : this((Const_InUsingMethod_Int)_other) {}
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *__MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(int value);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingMethod_int_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *__MR_UnmentionedTemplates_InUsingMethod_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingMethod_int_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *__MR_UnmentionedTemplates_InUsingMethod_int_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingMethod_int_Destroy", ExactSpelling = true)]
+                extern static unsafe void __MR_UnmentionedTemplates_InUsingMethod_int_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingMethod_int_Get_value", ExactSpelling = true)]
+                extern static unsafe int *__MR_UnmentionedTemplates_InUsingMethod_int_Get_value(_Underlying *_this);
+            }
+
+            /// Generated from class `MR::UnmentionedTemplates::InUsingMethod<int>`.
+            /// This is the non-const half of the class.
+            public class InUsingMethod_Int : Const_InUsingMethod_Int
+            {
+                public new unsafe ref int value
+                {
+                    get
+                    {
+                        return ref *__MR_UnmentionedTemplates_InUsingMethod_int_GetMutable_value(_UnderlyingPtr);
+                    }
+                }
+
+                internal unsafe InUsingMethod_Int(_Underlying *ptr, bool is_owning) : base(ptr, is_owning) {}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe InUsingMethod_Int() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingMethod_int_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Constructs `MR::UnmentionedTemplates::InUsingMethod<int>` elementwise.
+                public unsafe InUsingMethod_Int(int value) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(value);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingMethod<int>::InUsingMethod`.
+                public unsafe InUsingMethod_Int(MR.CS.UnmentionedTemplates.Const_InUsingMethod_Int _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingMethod_int_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingMethod<int>::InUsingMethod`.
+                public InUsingMethod_Int(InUsingMethod_Int _other) : this((Const_InUsingMethod_Int)_other) {}
+
+                /// Generated from method `MR::UnmentionedTemplates::InUsingMethod<int>::operator=`.
+                public unsafe MR.CS.UnmentionedTemplates.InUsingMethod_Int Assign(MR.CS.UnmentionedTemplates.Const_InUsingMethod_Int _other)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    var __c_ret = __MR_UnmentionedTemplates_InUsingMethod_int_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr);
+                    _DiscardKeepAlive();
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                    return new(__c_ret, is_owning: false);
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingMethod_int_AssignFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *__MR_UnmentionedTemplates_InUsingMethod_int_AssignFromAnother(_Underlying *_this, MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *__MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(int value);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingMethod_int_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *__MR_UnmentionedTemplates_InUsingMethod_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingMethod_int_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *__MR_UnmentionedTemplates_InUsingMethod_int_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingMethod_int_GetMutable_value", ExactSpelling = true)]
+                extern static unsafe int *__MR_UnmentionedTemplates_InUsingMethod_int_GetMutable_value(_Underlying *_this);
+            }
+
+            /// This is used for optional parameters of class `InUsingMethod_Int` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_InUsingMethod_Int`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `InUsingMethod_Int`/`Const_InUsingMethod_Int` directly.
+            public class _InOptMut_InUsingMethod_Int
+            {
+                public InUsingMethod_Int? Opt;
+
+                public _InOptMut_InUsingMethod_Int() {}
+                public _InOptMut_InUsingMethod_Int(InUsingMethod_Int value) {Opt = value;}
+                public static implicit operator _InOptMut_InUsingMethod_Int(InUsingMethod_Int value) {return new(value);}
+            }
+
+            /// This is used for optional parameters of class `InUsingMethod_Int` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_InUsingMethod_Int`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `InUsingMethod_Int`/`Const_InUsingMethod_Int` to pass it to the function.
+            public class _InOptConst_InUsingMethod_Int
+            {
+                public Const_InUsingMethod_Int? Opt;
+
+                public _InOptConst_InUsingMethod_Int() {}
+                public _InOptConst_InUsingMethod_Int(Const_InUsingMethod_Int value) {Opt = value;}
+                public static implicit operator _InOptConst_InUsingMethod_Int(Const_InUsingMethod_Int value) {return new(value);}
+            }
+
+            /// Generated from class `MR::UnmentionedTemplates::InUsingField<int>`.
+            /// This is the const half of the class.
+            public class Const_InUsingField_Int : MR.CS.Misc.Object<Const_InUsingField_Int>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    __MR_UnmentionedTemplates_InUsingField_int_Destroy(_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~Const_InUsingField_Int() {Dispose(false);}
+
+                public unsafe int value
+                {
+                    get
+                    {
+                        return *__MR_UnmentionedTemplates_InUsingField_int_Get_value(_UnderlyingPtr);
+                    }
+                }
+
+                internal unsafe Const_InUsingField_Int(_Underlying *ptr, bool is_owning) : base(is_owning) {_UnderlyingPtr = ptr;}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe Const_InUsingField_Int() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingField_int_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Constructs `MR::UnmentionedTemplates::InUsingField<int>` elementwise.
+                public unsafe Const_InUsingField_Int(int value) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(value);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingField<int>::InUsingField`.
+                public unsafe Const_InUsingField_Int(MR.CS.UnmentionedTemplates.Const_InUsingField_Int _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingField_int_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingField<int>::InUsingField`.
+                public Const_InUsingField_Int(InUsingField_Int _other) : this((Const_InUsingField_Int)_other) {}
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingField_int_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *__MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(int value);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingField_int_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *__MR_UnmentionedTemplates_InUsingField_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingField_int_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *__MR_UnmentionedTemplates_InUsingField_int_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingField_int_Destroy", ExactSpelling = true)]
+                extern static unsafe void __MR_UnmentionedTemplates_InUsingField_int_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingField_int_Get_value", ExactSpelling = true)]
+                extern static unsafe int *__MR_UnmentionedTemplates_InUsingField_int_Get_value(_Underlying *_this);
+            }
+
+            /// Generated from class `MR::UnmentionedTemplates::InUsingField<int>`.
+            /// This is the non-const half of the class.
+            public class InUsingField_Int : Const_InUsingField_Int
+            {
+                public new unsafe ref int value
+                {
+                    get
+                    {
+                        return ref *__MR_UnmentionedTemplates_InUsingField_int_GetMutable_value(_UnderlyingPtr);
+                    }
+                }
+
+                internal unsafe InUsingField_Int(_Underlying *ptr, bool is_owning) : base(ptr, is_owning) {}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe InUsingField_Int() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingField_int_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Constructs `MR::UnmentionedTemplates::InUsingField<int>` elementwise.
+                public unsafe InUsingField_Int(int value) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(value);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingField<int>::InUsingField`.
+                public unsafe InUsingField_Int(MR.CS.UnmentionedTemplates.Const_InUsingField_Int _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingField_int_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingField<int>::InUsingField`.
+                public InUsingField_Int(InUsingField_Int _other) : this((Const_InUsingField_Int)_other) {}
+
+                /// Generated from method `MR::UnmentionedTemplates::InUsingField<int>::operator=`.
+                public unsafe MR.CS.UnmentionedTemplates.InUsingField_Int Assign(MR.CS.UnmentionedTemplates.Const_InUsingField_Int _other)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    var __c_ret = __MR_UnmentionedTemplates_InUsingField_int_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr);
+                    _DiscardKeepAlive();
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                    return new(__c_ret, is_owning: false);
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingField_int_AssignFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *__MR_UnmentionedTemplates_InUsingField_int_AssignFromAnother(_Underlying *_this, MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingField_int_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *__MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(int value);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingField_int_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *__MR_UnmentionedTemplates_InUsingField_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingField_int_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *__MR_UnmentionedTemplates_InUsingField_int_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingField_int_GetMutable_value", ExactSpelling = true)]
+                extern static unsafe int *__MR_UnmentionedTemplates_InUsingField_int_GetMutable_value(_Underlying *_this);
+            }
+
+            /// This is used for optional parameters of class `InUsingField_Int` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_InUsingField_Int`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `InUsingField_Int`/`Const_InUsingField_Int` directly.
+            public class _InOptMut_InUsingField_Int
+            {
+                public InUsingField_Int? Opt;
+
+                public _InOptMut_InUsingField_Int() {}
+                public _InOptMut_InUsingField_Int(InUsingField_Int value) {Opt = value;}
+                public static implicit operator _InOptMut_InUsingField_Int(InUsingField_Int value) {return new(value);}
+            }
+
+            /// This is used for optional parameters of class `InUsingField_Int` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_InUsingField_Int`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `InUsingField_Int`/`Const_InUsingField_Int` to pass it to the function.
+            public class _InOptConst_InUsingField_Int
+            {
+                public Const_InUsingField_Int? Opt;
+
+                public _InOptConst_InUsingField_Int() {}
+                public _InOptConst_InUsingField_Int(Const_InUsingField_Int value) {Opt = value;}
+                public static implicit operator _InOptConst_InUsingField_Int(Const_InUsingField_Int value) {return new(value);}
+            }
+
+            /// Generated from class `MR::UnmentionedTemplates::InUsingStaticVar<int>`.
+            /// This is the const half of the class.
+            public class Const_InUsingStaticVar_Int : MR.CS.Misc.Object<Const_InUsingStaticVar_Int>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    __MR_UnmentionedTemplates_InUsingStaticVar_int_Destroy(_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~Const_InUsingStaticVar_Int() {Dispose(false);}
+
+                public unsafe int value
+                {
+                    get
+                    {
+                        return *__MR_UnmentionedTemplates_InUsingStaticVar_int_Get_value(_UnderlyingPtr);
+                    }
+                }
+
+                internal unsafe Const_InUsingStaticVar_Int(_Underlying *ptr, bool is_owning) : base(is_owning) {_UnderlyingPtr = ptr;}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe Const_InUsingStaticVar_Int() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingStaticVar_int_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Constructs `MR::UnmentionedTemplates::InUsingStaticVar<int>` elementwise.
+                public unsafe Const_InUsingStaticVar_Int(int value) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(value);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingStaticVar<int>::InUsingStaticVar`.
+                public unsafe Const_InUsingStaticVar_Int(MR.CS.UnmentionedTemplates.Const_InUsingStaticVar_Int _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingStaticVar<int>::InUsingStaticVar`.
+                public Const_InUsingStaticVar_Int(InUsingStaticVar_Int _other) : this((Const_InUsingStaticVar_Int)_other) {}
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *__MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(int value);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *__MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingStaticVar_int_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *__MR_UnmentionedTemplates_InUsingStaticVar_int_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingStaticVar_int_Destroy", ExactSpelling = true)]
+                extern static unsafe void __MR_UnmentionedTemplates_InUsingStaticVar_int_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingStaticVar_int_Get_value", ExactSpelling = true)]
+                extern static unsafe int *__MR_UnmentionedTemplates_InUsingStaticVar_int_Get_value(_Underlying *_this);
+            }
+
+            /// Generated from class `MR::UnmentionedTemplates::InUsingStaticVar<int>`.
+            /// This is the non-const half of the class.
+            public class InUsingStaticVar_Int : Const_InUsingStaticVar_Int
+            {
+                public new unsafe ref int value
+                {
+                    get
+                    {
+                        return ref *__MR_UnmentionedTemplates_InUsingStaticVar_int_GetMutable_value(_UnderlyingPtr);
+                    }
+                }
+
+                internal unsafe InUsingStaticVar_Int(_Underlying *ptr, bool is_owning) : base(ptr, is_owning) {}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe InUsingStaticVar_Int() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingStaticVar_int_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Constructs `MR::UnmentionedTemplates::InUsingStaticVar<int>` elementwise.
+                public unsafe InUsingStaticVar_Int(int value) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(value);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingStaticVar<int>::InUsingStaticVar`.
+                public unsafe InUsingStaticVar_Int(MR.CS.UnmentionedTemplates.Const_InUsingStaticVar_Int _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::InUsingStaticVar<int>::InUsingStaticVar`.
+                public InUsingStaticVar_Int(InUsingStaticVar_Int _other) : this((Const_InUsingStaticVar_Int)_other) {}
+
+                /// Generated from method `MR::UnmentionedTemplates::InUsingStaticVar<int>::operator=`.
+                public unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int Assign(MR.CS.UnmentionedTemplates.Const_InUsingStaticVar_Int _other)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    var __c_ret = __MR_UnmentionedTemplates_InUsingStaticVar_int_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr);
+                    _DiscardKeepAlive();
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                    return new(__c_ret, is_owning: false);
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingStaticVar_int_AssignFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *__MR_UnmentionedTemplates_InUsingStaticVar_int_AssignFromAnother(_Underlying *_this, MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *__MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(int value);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *__MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFromAnother(MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingStaticVar_int_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *__MR_UnmentionedTemplates_InUsingStaticVar_int_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingStaticVar_int_GetMutable_value", ExactSpelling = true)]
+                extern static unsafe int *__MR_UnmentionedTemplates_InUsingStaticVar_int_GetMutable_value(_Underlying *_this);
+            }
+
+            /// This is used for optional parameters of class `InUsingStaticVar_Int` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_InUsingStaticVar_Int`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `InUsingStaticVar_Int`/`Const_InUsingStaticVar_Int` directly.
+            public class _InOptMut_InUsingStaticVar_Int
+            {
+                public InUsingStaticVar_Int? Opt;
+
+                public _InOptMut_InUsingStaticVar_Int() {}
+                public _InOptMut_InUsingStaticVar_Int(InUsingStaticVar_Int value) {Opt = value;}
+                public static implicit operator _InOptMut_InUsingStaticVar_Int(InUsingStaticVar_Int value) {return new(value);}
+            }
+
+            /// This is used for optional parameters of class `InUsingStaticVar_Int` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_InUsingStaticVar_Int`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `InUsingStaticVar_Int`/`Const_InUsingStaticVar_Int` to pass it to the function.
+            public class _InOptConst_InUsingStaticVar_Int
+            {
+                public Const_InUsingStaticVar_Int? Opt;
+
+                public _InOptConst_InUsingStaticVar_Int() {}
+                public _InOptConst_InUsingStaticVar_Int(Const_InUsingStaticVar_Int value) {Opt = value;}
+                public static implicit operator _InOptConst_InUsingStaticVar_Int(Const_InUsingStaticVar_Int value) {return new(value);}
+            }
+
+            /// Generated from class `MR::UnmentionedTemplates::WithUsingDecls`.
+            /// This is the const half of the class.
+            public class Const_WithUsingDecls : MR.CS.Misc.Object<Const_WithUsingDecls>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    __MR_UnmentionedTemplates_WithUsingDecls_Destroy(_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~Const_WithUsingDecls() {Dispose(false);}
+
+                public unsafe MR.CS.UnmentionedTemplates.InUsingField_Int? field
+                {
+                    get
+                    {
+                        var ptr = __MR_UnmentionedTemplates_WithUsingDecls_Get_field(_UnderlyingPtr);
+                        MR.CS.UnmentionedTemplates.InUsingField_Int? value = null;
+                        if (*ptr is not null)
+                        {
+                            value = new(*ptr, is_owning: false);
+                            value._KeepAliveEnclosingObject = this;
+                        }
+                        return value;
+                    }
+                }
+
+                public static unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int? StaticVar
+                {
+                    get
+                    {
+                        var ptr = __MR_UnmentionedTemplates_WithUsingDecls_Get_static_var();
+                        MR.CS.UnmentionedTemplates.InUsingStaticVar_Int? value = null;
+                        if (*ptr is not null)
+                            value = new(*ptr, is_owning: false);
+                        return value;
+                    }
+                }
+
+                internal unsafe Const_WithUsingDecls(_Underlying *ptr, bool is_owning) : base(is_owning) {_UnderlyingPtr = ptr;}
+
+                /// Generated from constructor `MR::UnmentionedTemplates::WithUsingDecls::WithUsingDecls`.
+                public unsafe Const_WithUsingDecls(MR.CS.UnmentionedTemplates.Const_WithUsingDecls _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_WithUsingDecls_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::WithUsingDecls::WithUsingDecls`.
+                public Const_WithUsingDecls(WithUsingDecls _other) : this((Const_WithUsingDecls)_other) {}
+
+                /// Generated from constructor `MR::UnmentionedTemplates::WithUsingDecls::WithUsingDecls`.
+                public unsafe Const_WithUsingDecls(MR.CS.UnmentionedTemplates.InUsingCtor_Int? _1) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_WithUsingDecls_Construct(_1 is not null ? _1._UnderlyingPtr : null);
+                    if (_1 is not null) _KeepAlive(_1);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::WithUsingDecls::WithUsingDecls`.
+                public static unsafe implicit operator Const_WithUsingDecls(MR.CS.UnmentionedTemplates.InUsingCtor_Int? _1) {return new(_1);}
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithUsingDecls_Construct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.WithUsingDecls._Underlying *__MR_UnmentionedTemplates_WithUsingDecls_Construct(MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *_1);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithUsingDecls_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.WithUsingDecls._Underlying *__MR_UnmentionedTemplates_WithUsingDecls_ConstructFromAnother(MR.CS.UnmentionedTemplates.WithUsingDecls._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithUsingDecls_Destroy", ExactSpelling = true)]
+                extern static unsafe void __MR_UnmentionedTemplates_WithUsingDecls_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithUsingDecls_Get_field", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying **__MR_UnmentionedTemplates_WithUsingDecls_Get_field(Const_WithUsingDecls._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithUsingDecls_Get_static_var", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying **__MR_UnmentionedTemplates_WithUsingDecls_Get_static_var();
+            }
+
+            /// Generated from class `MR::UnmentionedTemplates::WithUsingDecls`.
+            /// This is the non-const half of the class.
+            public class WithUsingDecls : Const_WithUsingDecls
+            {
+                public new unsafe MR.CS.UnmentionedTemplates.InUsingField_Int? field
+                {
+                    get => base.field;
+                    set
+                    {
+                        var ptr = __MR_UnmentionedTemplates_WithUsingDecls_GetMutable_field(_UnderlyingPtr);
+                        _DiscardKeepAlive("field");
+                        if (value is not null)
+                            _KeepAlive(value, "field");
+                        *ptr = (value is not null ? value._UnderlyingPtr : null);
+                    }
+                }
+
+                internal unsafe WithUsingDecls(_Underlying *ptr, bool is_owning) : base(ptr, is_owning) {}
+
+                /// Generated from constructor `MR::UnmentionedTemplates::WithUsingDecls::WithUsingDecls`.
+                public unsafe WithUsingDecls(MR.CS.UnmentionedTemplates.Const_WithUsingDecls _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_WithUsingDecls_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::WithUsingDecls::WithUsingDecls`.
+                public WithUsingDecls(WithUsingDecls _other) : this((Const_WithUsingDecls)_other) {}
+
+                /// Generated from constructor `MR::UnmentionedTemplates::WithUsingDecls::WithUsingDecls`.
+                public unsafe WithUsingDecls(MR.CS.UnmentionedTemplates.InUsingCtor_Int? _1) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_WithUsingDecls_Construct(_1 is not null ? _1._UnderlyingPtr : null);
+                    if (_1 is not null) _KeepAlive(_1);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::WithUsingDecls::WithUsingDecls`.
+                public static unsafe implicit operator WithUsingDecls(MR.CS.UnmentionedTemplates.InUsingCtor_Int? _1) {return new(_1);}
+
+                /// Generated from method `MR::UnmentionedTemplates::WithUsingDecls::operator=`.
+                public unsafe MR.CS.UnmentionedTemplates.WithUsingDecls Assign(MR.CS.UnmentionedTemplates.Const_WithUsingDecls _other)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    var __c_ret = __MR_UnmentionedTemplates_WithUsingDecls_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr);
+                    _DiscardKeepAlive();
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                    return new(__c_ret, is_owning: false);
+                }
+
+                /// Generated from method `MR::UnmentionedTemplates::WithUsingDecls::imported`.
+                public unsafe void Imported(MR.CS.UnmentionedTemplates.InUsingMethod_Int? _1)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                    __MR_UnmentionedTemplates_WithUsingDecls_imported(_UnderlyingPtr, _1 is not null ? _1._UnderlyingPtr : null);
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithUsingDecls_AssignFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.WithUsingDecls._Underlying *__MR_UnmentionedTemplates_WithUsingDecls_AssignFromAnother(_Underlying *_this, MR.CS.UnmentionedTemplates.WithUsingDecls._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithUsingDecls_Construct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.WithUsingDecls._Underlying *__MR_UnmentionedTemplates_WithUsingDecls_Construct(MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *_1);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithUsingDecls_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.WithUsingDecls._Underlying *__MR_UnmentionedTemplates_WithUsingDecls_ConstructFromAnother(MR.CS.UnmentionedTemplates.WithUsingDecls._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithUsingDecls_GetMutable_field", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying **__MR_UnmentionedTemplates_WithUsingDecls_GetMutable_field(WithUsingDecls._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithUsingDecls_imported", ExactSpelling = true)]
+                extern static unsafe void __MR_UnmentionedTemplates_WithUsingDecls_imported(_Underlying *_this, MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *_1);
+            }
+
+            /// This is used for optional parameters of class `WithUsingDecls` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_WithUsingDecls`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `WithUsingDecls`/`Const_WithUsingDecls` directly.
+            public class _InOptMut_WithUsingDecls
+            {
+                public WithUsingDecls? Opt;
+
+                public _InOptMut_WithUsingDecls() {}
+                public _InOptMut_WithUsingDecls(WithUsingDecls value) {Opt = value;}
+                public static implicit operator _InOptMut_WithUsingDecls(WithUsingDecls value) {return new(value);}
+            }
+
+            /// This is used for optional parameters of class `WithUsingDecls` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_WithUsingDecls`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `WithUsingDecls`/`Const_WithUsingDecls` to pass it to the function.
+            public class _InOptConst_WithUsingDecls
+            {
+                public Const_WithUsingDecls? Opt;
+
+                public _InOptConst_WithUsingDecls() {}
+                public _InOptConst_WithUsingDecls(Const_WithUsingDecls value) {Opt = value;}
+                public static implicit operator _InOptConst_WithUsingDecls(Const_WithUsingDecls value) {return new(value);}
+
+                /// Generated from constructor `MR::UnmentionedTemplates::WithUsingDecls::WithUsingDecls`.
+                public static unsafe implicit operator _InOptConst_WithUsingDecls(MR.CS.UnmentionedTemplates.InUsingCtor_Int? _1) {return new Const_WithUsingDecls(_1);}
+            }
+
+            /// Generated from class `MR::UnmentionedTemplates::WithSkippedBase`.
+            /// This is the const half of the class.
+            public class Const_WithSkippedBase : MR.CS.Misc.Object<Const_WithSkippedBase>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    __MR_UnmentionedTemplates_WithSkippedBase_Destroy(_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~Const_WithSkippedBase() {Dispose(false);}
+
+                internal unsafe Const_WithSkippedBase(_Underlying *ptr, bool is_owning) : base(is_owning) {_UnderlyingPtr = ptr;}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe Const_WithSkippedBase() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_WithSkippedBase_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::WithSkippedBase::WithSkippedBase`.
+                public unsafe Const_WithSkippedBase(MR.CS.UnmentionedTemplates.Const_WithSkippedBase _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_WithSkippedBase_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::WithSkippedBase::WithSkippedBase`.
+                public Const_WithSkippedBase(WithSkippedBase _other) : this((Const_WithSkippedBase)_other) {}
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithSkippedBase_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.WithSkippedBase._Underlying *__MR_UnmentionedTemplates_WithSkippedBase_ConstructFromAnother(MR.CS.UnmentionedTemplates.WithSkippedBase._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithSkippedBase_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.WithSkippedBase._Underlying *__MR_UnmentionedTemplates_WithSkippedBase_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithSkippedBase_Destroy", ExactSpelling = true)]
+                extern static unsafe void __MR_UnmentionedTemplates_WithSkippedBase_Destroy(_Underlying *_this);
+            }
+
+            /// Generated from class `MR::UnmentionedTemplates::WithSkippedBase`.
+            /// This is the non-const half of the class.
+            public class WithSkippedBase : Const_WithSkippedBase
+            {
+                internal unsafe WithSkippedBase(_Underlying *ptr, bool is_owning) : base(ptr, is_owning) {}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe WithSkippedBase() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_WithSkippedBase_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::WithSkippedBase::WithSkippedBase`.
+                public unsafe WithSkippedBase(MR.CS.UnmentionedTemplates.Const_WithSkippedBase _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_WithSkippedBase_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::UnmentionedTemplates::WithSkippedBase::WithSkippedBase`.
+                public WithSkippedBase(WithSkippedBase _other) : this((Const_WithSkippedBase)_other) {}
+
+                /// Generated from method `MR::UnmentionedTemplates::WithSkippedBase::operator=`.
+                public unsafe MR.CS.UnmentionedTemplates.WithSkippedBase Assign(MR.CS.UnmentionedTemplates.Const_WithSkippedBase _other)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    var __c_ret = __MR_UnmentionedTemplates_WithSkippedBase_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr);
+                    _DiscardKeepAlive();
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                    return new(__c_ret, is_owning: false);
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithSkippedBase_AssignFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.WithSkippedBase._Underlying *__MR_UnmentionedTemplates_WithSkippedBase_AssignFromAnother(_Underlying *_this, MR.CS.UnmentionedTemplates.WithSkippedBase._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithSkippedBase_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.WithSkippedBase._Underlying *__MR_UnmentionedTemplates_WithSkippedBase_ConstructFromAnother(MR.CS.UnmentionedTemplates.WithSkippedBase._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_WithSkippedBase_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.UnmentionedTemplates.WithSkippedBase._Underlying *__MR_UnmentionedTemplates_WithSkippedBase_DefaultConstruct();
+            }
+
+            /// This is used for optional parameters of class `WithSkippedBase` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_WithSkippedBase`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `WithSkippedBase`/`Const_WithSkippedBase` directly.
+            public class _InOptMut_WithSkippedBase
+            {
+                public WithSkippedBase? Opt;
+
+                public _InOptMut_WithSkippedBase() {}
+                public _InOptMut_WithSkippedBase(WithSkippedBase value) {Opt = value;}
+                public static implicit operator _InOptMut_WithSkippedBase(WithSkippedBase value) {return new(value);}
+            }
+
+            /// This is used for optional parameters of class `WithSkippedBase` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_WithSkippedBase`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `WithSkippedBase`/`Const_WithSkippedBase` to pass it to the function.
+            public class _InOptConst_WithSkippedBase
+            {
+                public Const_WithSkippedBase? Opt;
+
+                public _InOptConst_WithSkippedBase() {}
+                public _InOptConst_WithSkippedBase(Const_WithSkippedBase value) {Opt = value;}
+                public static implicit operator _InOptConst_WithSkippedBase(Const_WithSkippedBase value) {return new(value);}
             }
 
             // `Box<int>`, and transitively `Base<int>` and `Inner<int>` are only used in function bodies, so should be skipped.

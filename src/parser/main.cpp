@@ -176,9 +176,9 @@ namespace mrbind
         // We set this to true once we're done filling the map. Then it starts to affect `GetCanonicalTypeName()`.
         mutable bool canonincalization_respects_custom_preferred_names = false;
 
-        // Don't emit implicitly instantiated class templates that aren't mentioned in the interface, e.g. are only used in function bodies.
-        bool ignore_unmentioned_templates = false;
-        // If `ignore_unmentioned_templates` is set, those are the specializations (canonical declarations) that ARE mentioned. See `IsUnmentionedSpecialization()`.
+        // Also emit the implicitly instantiated class templates that aren't mentioned in the interface, e.g. are only used in function bodies.
+        bool instantiate_more_templates = false;
+        // Unless `instantiate_more_templates` is set, those are the specializations (canonical declarations) that ARE mentioned. See `IsUnmentionedSpecialization()`.
         mutable std::unordered_set<const clang::Decl *> mentioned_specializations;
 
         OutputFormat output_format = OutputFormat::json;
@@ -1404,14 +1404,14 @@ namespace mrbind
     }
 
     // Returns true if this is an implicit instantiation of a class template that isn't a part of the interface, so it shouldn't be emitted.
-    // Always returns false if this check isn't enabled.
+    // Always returns false if this check is disabled with `--instantiate-more-templates`.
     // Clang doesn't tell us why something was instantiated, so instead we check that nothing we bind mentions this type.
     // This can only be trusted after the instantiation pass is finished.
     [[nodiscard]] bool IsUnmentionedSpecialization(const clang::RecordDecl &decl, const VisitorParams &params)
     {
         auto templ = llvm::dyn_cast<clang::ClassTemplateSpecializationDecl>(&decl);
         return
-            params.ignore_unmentioned_templates &&
+            !params.instantiate_more_templates &&
             templ &&
             !templ->isExplicitInstantiationOrSpecialization() &&
             !params.mentioned_specializations.contains(templ->getCanonicalDecl());
@@ -1421,14 +1421,12 @@ namespace mrbind
     // Returns true if found any new ones.
     bool MarkMentionedSpecializations(const VisitorParams &params, clang::QualType type)
     {
-        if (!params.ignore_unmentioned_templates || type.isNull())
+        if (params.instantiate_more_templates || type.isNull())
             return false;
         type = type.getCanonicalType();
 
         if (type->isPointerType() || type->isReferenceType())
             return MarkMentionedSpecializations(params, type->getPointeeType());
-        if (auto memptr = type->getAs<clang::MemberPointerType>())
-            return MarkMentionedSpecializations(params, memptr->getPointeeType());
         if (auto array = llvm::dyn_cast<clang::ArrayType>(type))
             return MarkMentionedSpecializations(params, array->getElementType());
 
@@ -1442,8 +1440,22 @@ namespace mrbind
             return ret;
         }
 
+        const clang::Decl *decl = type->getAsTagDecl();
+
+        if (auto memptr = type->getAs<clang::MemberPointerType>())
+        {
+            ret |= MarkMentionedSpecializations(params, memptr->getPointeeType());
+
+            // Continue with the class that this points into.
+            #if CLANG_VERSION_MAJOR >= 21
+            decl = memptr->getMostRecentCXXRecordDecl();
+            #else
+            decl = memptr->getClass()->getAsCXXRecordDecl();
+            #endif
+        }
+
         // Visit the enclosing classes too, because a member class is only emitted along with them.
-        for (const clang::Decl *decl = type->getAsTagDecl(); decl; decl = llvm::dyn_cast<clang::CXXRecordDecl>(decl->getDeclContext()))
+        for (; decl; decl = llvm::dyn_cast<clang::CXXRecordDecl>(decl->getDeclContext()))
         {
             auto templ = llvm::dyn_cast<clang::ClassTemplateSpecializationDecl>(decl);
             if (!templ || !params.mentioned_specializations.insert(templ->getCanonicalDecl()).second)
@@ -3126,17 +3138,21 @@ namespace mrbind
             {
                 for (const clang::CXXBaseSpecifier &base : cxxdecl->bases())
                 {
-                    if (base.getAccessSpecifier() == clang::AS_public && MarkMentionedSpecializations(*params, base.getType()))
+                    if (base.getAccessSpecifier() != clang::AS_public)
+                        continue; // Reject non-public bases.
+
+                    if (ShouldRejectMentionsOfType(base.getType(), *ci, *params, printing_policies))
+                        continue; // In the base skip list.
+
+                    if (MarkMentionedSpecializations(*params, base.getType()))
                         need_another_iteration = true;
                 }
             }
 
-            // Mark non-static data members as needing instantiation.
-            // Normally they get instantiated automatically, but not if they are e.g. pointers.
-            for (const clang::FieldDecl *field : decl->fields())
+            auto TryMarkField = [&](const clang::FieldDecl *field)
             {
                 if (ShouldRejectRecordField(*field, *ci, *params, printing_policies))
-                    continue;
+                    return;
 
                 if (MarkMentionedSpecializations(*params, field->getType()))
                     need_another_iteration = true;
@@ -3148,14 +3164,12 @@ namespace mrbind
                         need_another_iteration = true;
                     }
                 });
-            }
+            };
 
-            // Same for static data members.
-            clang::DeclContext::specific_decl_iterator<clang::VarDecl> iter(decl->decls_begin());
-            for (const clang::VarDecl *var : llvm::iterator_range(iter, decltype(iter){}))
+            auto TryMarkStaticVariable = [&](const clang::VarDecl *var)
             {
                 if (ShouldRejectRecordStaticDataMember(*var, *ci, *params, printing_policies))
-                    continue;
+                    return;
 
                 if (MarkMentionedSpecializations(*params, var->getType()))
                     need_another_iteration = true;
@@ -3167,6 +3181,62 @@ namespace mrbind
                         need_another_iteration = true;
                     }
                 });
+            };
+
+            // Mark non-static data members as needing instantiation.
+            // Normally they get instantiated automatically, but not if they are e.g. pointers.
+            for (const clang::FieldDecl *field : decl->fields())
+                TryMarkField(field);
+
+            { // Same for static data members.
+                clang::DeclContext::specific_decl_iterator<clang::VarDecl> iter(decl->decls_begin());
+                for (const clang::VarDecl *var : llvm::iterator_range(iter, decltype(iter){}))
+                    TryMarkStaticVariable(var);
+            }
+
+            { // Same for the members imported with `using`. We can't rely on visiting the base class itself, because it can be e.g. private.
+                // This should accept the same things as the similar loop in `ClangAstVisitor_Final`.
+                clang::DeclContext::specific_decl_iterator<clang::UsingShadowDecl> iter(decl->decls_begin());
+                for (const clang::UsingShadowDecl *shadow : llvm::iterator_range(iter, decltype(iter){}))
+                {
+                    auto target = shadow->getTargetDecl();
+
+                    if (auto base_record = llvm::dyn_cast<clang::RecordDecl>(target->getDeclContext()))
+                    {
+                        #if CLANG_VERSION_MAJOR >= 22
+                        if (ShouldRejectMentionsOfType(ctx->getCanonicalTagType(base_record), *ci, *params, printing_policies))
+                            continue;
+                        #else
+                        if (ShouldRejectMentionsOfType(ctx->getRecordType(base_record), *ci, *params, printing_policies))
+                            continue;
+                        #endif
+                    }
+
+                    if (auto *elem = llvm::dyn_cast<clang::CXXConstructorDecl>(target))
+                    {
+                        if (!elem->isCopyOrMoveConstructor())
+                            VisitFunctionDecl(elem);
+                        continue;
+                    }
+
+                    // Everything other than constructors is hidden behind a flag.
+                    if (!params->copy_inherited_members)
+                        continue;
+
+                    if (auto *elem = llvm::dyn_cast<clang::CXXMethodDecl>(target))
+                    {
+                        if (!elem->isCopyAssignmentOperator() && !elem->isMoveAssignmentOperator())
+                            VisitFunctionDecl(elem);
+                    }
+                    else if (auto *elem = llvm::dyn_cast<clang::VarDecl>(target))
+                    {
+                        TryMarkStaticVariable(elem);
+                    }
+                    else if (auto *elem = llvm::dyn_cast<clang::FieldDecl>(target))
+                    {
+                        TryMarkField(elem);
+                    }
+                }
             }
 
             return true;
@@ -3842,11 +3912,11 @@ int main(int raw_argc, char **raw_argv)
                 },
             });
 
-            args_parser.AddFlag("--ignore-unmentioned-templates", {
-                .desc = "Don't emit implicitly instantiated class templates that aren't mentioned in the parsed interface: in function parameters and return types, public fields and bases, and typedefs. For example, those that are only used in function bodies or in private fields.",
+            args_parser.AddFlag("--instantiate-more-templates", {
+                .desc = "Don't limit template instantiation to the types used in the interface we're binding.",
                 .func = [&](mrbind::CommandLineParser::ArgSpan)
                 {
-                    params.ignore_unmentioned_templates = true;
+                    params.instantiate_more_templates = true;
                 },
             });
 

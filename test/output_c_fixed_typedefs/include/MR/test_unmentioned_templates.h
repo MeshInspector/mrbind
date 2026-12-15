@@ -88,6 +88,49 @@ typedef struct MR_UnmentionedTemplates_Box_MR_UnmentionedTemplates_Inner_char_pt
 // Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct`, `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
 typedef struct MR_UnmentionedTemplates_WithPrivateField MR_UnmentionedTemplates_WithPrivateField;
 
+// This is only mentioned as the class type of a member pointer. Using a typedef because the C backend can't bind functions with member pointers.
+// Generated from class `MR::UnmentionedTemplates::InMemberPointer<int32_t>`.
+// Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct`, `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_UnmentionedTemplates_InMemberPointer_int32_t MR_UnmentionedTemplates_InMemberPointer_int32_t;
+
+// Those are only mentioned in the members imported from a private base. The base itself should be skipped.
+// Generated from class `MR::UnmentionedTemplates::InUsingCtor<int32_t>`.
+// Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct`, `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_UnmentionedTemplates_InUsingCtor_int32_t MR_UnmentionedTemplates_InUsingCtor_int32_t;
+
+// Generated from class `MR::UnmentionedTemplates::InUsingMethod<int32_t>`.
+// Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct`, `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_UnmentionedTemplates_InUsingMethod_int32_t MR_UnmentionedTemplates_InUsingMethod_int32_t;
+
+// Generated from class `MR::UnmentionedTemplates::InUsingField<int32_t>`.
+// Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct`, `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_UnmentionedTemplates_InUsingField_int32_t MR_UnmentionedTemplates_InUsingField_int32_t;
+
+// Generated from class `MR::UnmentionedTemplates::InUsingStaticVar<int32_t>`.
+// Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct`, `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_UnmentionedTemplates_InUsingStaticVar_int32_t MR_UnmentionedTemplates_InUsingStaticVar_int32_t;
+
+// Generated from class `MR::UnmentionedTemplates::InNotImportedMethod<int32_t>`.
+// Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct`, `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_UnmentionedTemplates_InNotImportedMethod_int32_t MR_UnmentionedTemplates_InNotImportedMethod_int32_t;
+
+// Generated from class `MR::UnmentionedTemplates::PrivateBase<int32_t>`.
+// Supported `MR_C_PassBy` modes: `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_UnmentionedTemplates_PrivateBase_int32_t MR_UnmentionedTemplates_PrivateBase_int32_t;
+
+// Generated from class `MR::UnmentionedTemplates::WithUsingDecls`.
+// Supported `MR_C_PassBy` modes: `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_UnmentionedTemplates_WithUsingDecls MR_UnmentionedTemplates_WithUsingDecls;
+
+// We pass `--skip-mentions-of` for this base, so it should be skipped.
+// Generated from class `MR::UnmentionedTemplates::SkippedBase<int32_t>`.
+// Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_UnmentionedTemplates_SkippedBase_int32_t MR_UnmentionedTemplates_SkippedBase_int32_t;
+
+// Generated from class `MR::UnmentionedTemplates::WithSkippedBase`.
+// Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct`, `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_UnmentionedTemplates_WithSkippedBase MR_UnmentionedTemplates_WithSkippedBase;
+
 // Returns a pointer to a member variable of class `MR::UnmentionedTemplates::Inner<int32_t>` named `value`.
 // Parameter `_this` can not be null. It is a single object.
 // The returned pointer will never be null. It is non-owning, do NOT destroy it.
@@ -944,6 +987,562 @@ MR_C_API void MR_UnmentionedTemplates_WithPrivateField_DestroyArray(const MR_Unm
 // The returned pointer will never be null. It is non-owning, do NOT destroy it.
 // When this function is called, this object will drop any object references it held previously.
 MR_C_API MR_UnmentionedTemplates_WithPrivateField *MR_UnmentionedTemplates_WithPrivateField_AssignFromAnother(MR_UnmentionedTemplates_WithPrivateField *_this, const MR_UnmentionedTemplates_WithPrivateField *_other);
+
+// Returns a pointer to a member variable of class `MR::UnmentionedTemplates::InMemberPointer<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API const int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_Get_value(const MR_UnmentionedTemplates_InMemberPointer_int32_t *_this);
+
+// Modifies a member variable of class `MR::UnmentionedTemplates::InMemberPointer<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The reference to the parameter `value` might be preserved in this object in element `value`.
+// When this function is called, this object will drop object references it held previously in `value`.
+MR_C_API void MR_UnmentionedTemplates_InMemberPointer_int32_t_Set_value(MR_UnmentionedTemplates_InMemberPointer_int32_t *_this, int32_t value);
+
+// Returns a mutable pointer to a member variable of class `MR::UnmentionedTemplates::InMemberPointer<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_GetMutable_value(MR_UnmentionedTemplates_InMemberPointer_int32_t *_this);
+
+// Constructs an empty (default-constructed) instance.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InMemberPointer_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_DefaultConstruct(void);
+
+// Constructs an array of empty (default-constructed) instances, of the specified size. Will never return null.
+// The array must be destroyed using `MR_UnmentionedTemplates_InMemberPointer_int32_t_DestroyArray()`.
+// Use `MR_UnmentionedTemplates_InMemberPointer_int32_t_OffsetMutablePtr()` and `MR_UnmentionedTemplates_InMemberPointer_int32_t_OffsetPtr()` to access the array elements.
+MR_C_API MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_DefaultConstructArray(size_t num_elems);
+
+// Constructs `MR::UnmentionedTemplates::InMemberPointer<int32_t>` elementwise.
+// The reference to the parameter `value` might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InMemberPointer_int32_t_Destroy()` to free it when you're done using it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_ConstructFrom(int32_t value);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_OffsetPtr(const MR_UnmentionedTemplates_InMemberPointer_int32_t *ptr, ptrdiff_t i);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_OffsetMutablePtr(MR_UnmentionedTemplates_InMemberPointer_int32_t *ptr, ptrdiff_t i);
+
+// Generated from constructor `MR::UnmentionedTemplates::InMemberPointer<int32_t>::InMemberPointer`.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InMemberPointer_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_ConstructFromAnother(const MR_UnmentionedTemplates_InMemberPointer_int32_t *_other);
+
+// Destroys a heap-allocated instance of `MR_UnmentionedTemplates_InMemberPointer_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_InMemberPointer_int32_t_Destroy(const MR_UnmentionedTemplates_InMemberPointer_int32_t *_this);
+
+// Destroys a heap-allocated array of `MR_UnmentionedTemplates_InMemberPointer_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_InMemberPointer_int32_t_DestroyArray(const MR_UnmentionedTemplates_InMemberPointer_int32_t *_this);
+
+// Generated from method `MR::UnmentionedTemplates::InMemberPointer<int32_t>::operator=`.
+// Parameter `_this` can not be null. It is a single object.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_AssignFromAnother(MR_UnmentionedTemplates_InMemberPointer_int32_t *_this, const MR_UnmentionedTemplates_InMemberPointer_int32_t *_other);
+
+// Returns a pointer to a member variable of class `MR::UnmentionedTemplates::InUsingCtor<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API const int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_Get_value(const MR_UnmentionedTemplates_InUsingCtor_int32_t *_this);
+
+// Modifies a member variable of class `MR::UnmentionedTemplates::InUsingCtor<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The reference to the parameter `value` might be preserved in this object in element `value`.
+// When this function is called, this object will drop object references it held previously in `value`.
+MR_C_API void MR_UnmentionedTemplates_InUsingCtor_int32_t_Set_value(MR_UnmentionedTemplates_InUsingCtor_int32_t *_this, int32_t value);
+
+// Returns a mutable pointer to a member variable of class `MR::UnmentionedTemplates::InUsingCtor<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_GetMutable_value(MR_UnmentionedTemplates_InUsingCtor_int32_t *_this);
+
+// Constructs an empty (default-constructed) instance.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingCtor_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_DefaultConstruct(void);
+
+// Constructs an array of empty (default-constructed) instances, of the specified size. Will never return null.
+// The array must be destroyed using `MR_UnmentionedTemplates_InUsingCtor_int32_t_DestroyArray()`.
+// Use `MR_UnmentionedTemplates_InUsingCtor_int32_t_OffsetMutablePtr()` and `MR_UnmentionedTemplates_InUsingCtor_int32_t_OffsetPtr()` to access the array elements.
+MR_C_API MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_DefaultConstructArray(size_t num_elems);
+
+// Constructs `MR::UnmentionedTemplates::InUsingCtor<int32_t>` elementwise.
+// The reference to the parameter `value` might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingCtor_int32_t_Destroy()` to free it when you're done using it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_ConstructFrom(int32_t value);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_OffsetPtr(const MR_UnmentionedTemplates_InUsingCtor_int32_t *ptr, ptrdiff_t i);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_OffsetMutablePtr(MR_UnmentionedTemplates_InUsingCtor_int32_t *ptr, ptrdiff_t i);
+
+// Generated from constructor `MR::UnmentionedTemplates::InUsingCtor<int32_t>::InUsingCtor`.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingCtor_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_ConstructFromAnother(const MR_UnmentionedTemplates_InUsingCtor_int32_t *_other);
+
+// Destroys a heap-allocated instance of `MR_UnmentionedTemplates_InUsingCtor_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_InUsingCtor_int32_t_Destroy(const MR_UnmentionedTemplates_InUsingCtor_int32_t *_this);
+
+// Destroys a heap-allocated array of `MR_UnmentionedTemplates_InUsingCtor_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_InUsingCtor_int32_t_DestroyArray(const MR_UnmentionedTemplates_InUsingCtor_int32_t *_this);
+
+// Generated from method `MR::UnmentionedTemplates::InUsingCtor<int32_t>::operator=`.
+// Parameter `_this` can not be null. It is a single object.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_AssignFromAnother(MR_UnmentionedTemplates_InUsingCtor_int32_t *_this, const MR_UnmentionedTemplates_InUsingCtor_int32_t *_other);
+
+// Returns a pointer to a member variable of class `MR::UnmentionedTemplates::InUsingMethod<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API const int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_Get_value(const MR_UnmentionedTemplates_InUsingMethod_int32_t *_this);
+
+// Modifies a member variable of class `MR::UnmentionedTemplates::InUsingMethod<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The reference to the parameter `value` might be preserved in this object in element `value`.
+// When this function is called, this object will drop object references it held previously in `value`.
+MR_C_API void MR_UnmentionedTemplates_InUsingMethod_int32_t_Set_value(MR_UnmentionedTemplates_InUsingMethod_int32_t *_this, int32_t value);
+
+// Returns a mutable pointer to a member variable of class `MR::UnmentionedTemplates::InUsingMethod<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_GetMutable_value(MR_UnmentionedTemplates_InUsingMethod_int32_t *_this);
+
+// Constructs an empty (default-constructed) instance.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingMethod_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_DefaultConstruct(void);
+
+// Constructs an array of empty (default-constructed) instances, of the specified size. Will never return null.
+// The array must be destroyed using `MR_UnmentionedTemplates_InUsingMethod_int32_t_DestroyArray()`.
+// Use `MR_UnmentionedTemplates_InUsingMethod_int32_t_OffsetMutablePtr()` and `MR_UnmentionedTemplates_InUsingMethod_int32_t_OffsetPtr()` to access the array elements.
+MR_C_API MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_DefaultConstructArray(size_t num_elems);
+
+// Constructs `MR::UnmentionedTemplates::InUsingMethod<int32_t>` elementwise.
+// The reference to the parameter `value` might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingMethod_int32_t_Destroy()` to free it when you're done using it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_ConstructFrom(int32_t value);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_OffsetPtr(const MR_UnmentionedTemplates_InUsingMethod_int32_t *ptr, ptrdiff_t i);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_OffsetMutablePtr(MR_UnmentionedTemplates_InUsingMethod_int32_t *ptr, ptrdiff_t i);
+
+// Generated from constructor `MR::UnmentionedTemplates::InUsingMethod<int32_t>::InUsingMethod`.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingMethod_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_ConstructFromAnother(const MR_UnmentionedTemplates_InUsingMethod_int32_t *_other);
+
+// Destroys a heap-allocated instance of `MR_UnmentionedTemplates_InUsingMethod_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_InUsingMethod_int32_t_Destroy(const MR_UnmentionedTemplates_InUsingMethod_int32_t *_this);
+
+// Destroys a heap-allocated array of `MR_UnmentionedTemplates_InUsingMethod_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_InUsingMethod_int32_t_DestroyArray(const MR_UnmentionedTemplates_InUsingMethod_int32_t *_this);
+
+// Generated from method `MR::UnmentionedTemplates::InUsingMethod<int32_t>::operator=`.
+// Parameter `_this` can not be null. It is a single object.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_AssignFromAnother(MR_UnmentionedTemplates_InUsingMethod_int32_t *_this, const MR_UnmentionedTemplates_InUsingMethod_int32_t *_other);
+
+// Returns a pointer to a member variable of class `MR::UnmentionedTemplates::InUsingField<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API const int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_Get_value(const MR_UnmentionedTemplates_InUsingField_int32_t *_this);
+
+// Modifies a member variable of class `MR::UnmentionedTemplates::InUsingField<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The reference to the parameter `value` might be preserved in this object in element `value`.
+// When this function is called, this object will drop object references it held previously in `value`.
+MR_C_API void MR_UnmentionedTemplates_InUsingField_int32_t_Set_value(MR_UnmentionedTemplates_InUsingField_int32_t *_this, int32_t value);
+
+// Returns a mutable pointer to a member variable of class `MR::UnmentionedTemplates::InUsingField<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_GetMutable_value(MR_UnmentionedTemplates_InUsingField_int32_t *_this);
+
+// Constructs an empty (default-constructed) instance.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingField_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_DefaultConstruct(void);
+
+// Constructs an array of empty (default-constructed) instances, of the specified size. Will never return null.
+// The array must be destroyed using `MR_UnmentionedTemplates_InUsingField_int32_t_DestroyArray()`.
+// Use `MR_UnmentionedTemplates_InUsingField_int32_t_OffsetMutablePtr()` and `MR_UnmentionedTemplates_InUsingField_int32_t_OffsetPtr()` to access the array elements.
+MR_C_API MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_DefaultConstructArray(size_t num_elems);
+
+// Constructs `MR::UnmentionedTemplates::InUsingField<int32_t>` elementwise.
+// The reference to the parameter `value` might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingField_int32_t_Destroy()` to free it when you're done using it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_ConstructFrom(int32_t value);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_OffsetPtr(const MR_UnmentionedTemplates_InUsingField_int32_t *ptr, ptrdiff_t i);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_OffsetMutablePtr(MR_UnmentionedTemplates_InUsingField_int32_t *ptr, ptrdiff_t i);
+
+// Generated from constructor `MR::UnmentionedTemplates::InUsingField<int32_t>::InUsingField`.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingField_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_ConstructFromAnother(const MR_UnmentionedTemplates_InUsingField_int32_t *_other);
+
+// Destroys a heap-allocated instance of `MR_UnmentionedTemplates_InUsingField_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_InUsingField_int32_t_Destroy(const MR_UnmentionedTemplates_InUsingField_int32_t *_this);
+
+// Destroys a heap-allocated array of `MR_UnmentionedTemplates_InUsingField_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_InUsingField_int32_t_DestroyArray(const MR_UnmentionedTemplates_InUsingField_int32_t *_this);
+
+// Generated from method `MR::UnmentionedTemplates::InUsingField<int32_t>::operator=`.
+// Parameter `_this` can not be null. It is a single object.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_AssignFromAnother(MR_UnmentionedTemplates_InUsingField_int32_t *_this, const MR_UnmentionedTemplates_InUsingField_int32_t *_other);
+
+// Returns a pointer to a member variable of class `MR::UnmentionedTemplates::InUsingStaticVar<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API const int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_Get_value(const MR_UnmentionedTemplates_InUsingStaticVar_int32_t *_this);
+
+// Modifies a member variable of class `MR::UnmentionedTemplates::InUsingStaticVar<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The reference to the parameter `value` might be preserved in this object in element `value`.
+// When this function is called, this object will drop object references it held previously in `value`.
+MR_C_API void MR_UnmentionedTemplates_InUsingStaticVar_int32_t_Set_value(MR_UnmentionedTemplates_InUsingStaticVar_int32_t *_this, int32_t value);
+
+// Returns a mutable pointer to a member variable of class `MR::UnmentionedTemplates::InUsingStaticVar<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_GetMutable_value(MR_UnmentionedTemplates_InUsingStaticVar_int32_t *_this);
+
+// Constructs an empty (default-constructed) instance.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingStaticVar_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_DefaultConstruct(void);
+
+// Constructs an array of empty (default-constructed) instances, of the specified size. Will never return null.
+// The array must be destroyed using `MR_UnmentionedTemplates_InUsingStaticVar_int32_t_DestroyArray()`.
+// Use `MR_UnmentionedTemplates_InUsingStaticVar_int32_t_OffsetMutablePtr()` and `MR_UnmentionedTemplates_InUsingStaticVar_int32_t_OffsetPtr()` to access the array elements.
+MR_C_API MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_DefaultConstructArray(size_t num_elems);
+
+// Constructs `MR::UnmentionedTemplates::InUsingStaticVar<int32_t>` elementwise.
+// The reference to the parameter `value` might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingStaticVar_int32_t_Destroy()` to free it when you're done using it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_ConstructFrom(int32_t value);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_OffsetPtr(const MR_UnmentionedTemplates_InUsingStaticVar_int32_t *ptr, ptrdiff_t i);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_OffsetMutablePtr(MR_UnmentionedTemplates_InUsingStaticVar_int32_t *ptr, ptrdiff_t i);
+
+// Generated from constructor `MR::UnmentionedTemplates::InUsingStaticVar<int32_t>::InUsingStaticVar`.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingStaticVar_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_ConstructFromAnother(const MR_UnmentionedTemplates_InUsingStaticVar_int32_t *_other);
+
+// Destroys a heap-allocated instance of `MR_UnmentionedTemplates_InUsingStaticVar_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_InUsingStaticVar_int32_t_Destroy(const MR_UnmentionedTemplates_InUsingStaticVar_int32_t *_this);
+
+// Destroys a heap-allocated array of `MR_UnmentionedTemplates_InUsingStaticVar_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_InUsingStaticVar_int32_t_DestroyArray(const MR_UnmentionedTemplates_InUsingStaticVar_int32_t *_this);
+
+// Generated from method `MR::UnmentionedTemplates::InUsingStaticVar<int32_t>::operator=`.
+// Parameter `_this` can not be null. It is a single object.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_AssignFromAnother(MR_UnmentionedTemplates_InUsingStaticVar_int32_t *_this, const MR_UnmentionedTemplates_InUsingStaticVar_int32_t *_other);
+
+// Should be skipped.
+// Returns a pointer to a member variable of class `MR::UnmentionedTemplates::InNotImportedMethod<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API const int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_Get_value(const MR_UnmentionedTemplates_InNotImportedMethod_int32_t *_this);
+
+// Should be skipped.
+// Modifies a member variable of class `MR::UnmentionedTemplates::InNotImportedMethod<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The reference to the parameter `value` might be preserved in this object in element `value`.
+// When this function is called, this object will drop object references it held previously in `value`.
+MR_C_API void MR_UnmentionedTemplates_InNotImportedMethod_int32_t_Set_value(MR_UnmentionedTemplates_InNotImportedMethod_int32_t *_this, int32_t value);
+
+// Should be skipped.
+// Returns a mutable pointer to a member variable of class `MR::UnmentionedTemplates::InNotImportedMethod<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_GetMutable_value(MR_UnmentionedTemplates_InNotImportedMethod_int32_t *_this);
+
+// Constructs an empty (default-constructed) instance.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InNotImportedMethod_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_DefaultConstruct(void);
+
+// Constructs an array of empty (default-constructed) instances, of the specified size. Will never return null.
+// The array must be destroyed using `MR_UnmentionedTemplates_InNotImportedMethod_int32_t_DestroyArray()`.
+// Use `MR_UnmentionedTemplates_InNotImportedMethod_int32_t_OffsetMutablePtr()` and `MR_UnmentionedTemplates_InNotImportedMethod_int32_t_OffsetPtr()` to access the array elements.
+MR_C_API MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_DefaultConstructArray(size_t num_elems);
+
+// Constructs `MR::UnmentionedTemplates::InNotImportedMethod<int32_t>` elementwise.
+// The reference to the parameter `value` might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InNotImportedMethod_int32_t_Destroy()` to free it when you're done using it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_ConstructFrom(int32_t value);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_OffsetPtr(const MR_UnmentionedTemplates_InNotImportedMethod_int32_t *ptr, ptrdiff_t i);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_OffsetMutablePtr(MR_UnmentionedTemplates_InNotImportedMethod_int32_t *ptr, ptrdiff_t i);
+
+// Generated from constructor `MR::UnmentionedTemplates::InNotImportedMethod<int32_t>::InNotImportedMethod`.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InNotImportedMethod_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_ConstructFromAnother(const MR_UnmentionedTemplates_InNotImportedMethod_int32_t *_other);
+
+// Destroys a heap-allocated instance of `MR_UnmentionedTemplates_InNotImportedMethod_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_InNotImportedMethod_int32_t_Destroy(const MR_UnmentionedTemplates_InNotImportedMethod_int32_t *_this);
+
+// Destroys a heap-allocated array of `MR_UnmentionedTemplates_InNotImportedMethod_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_InNotImportedMethod_int32_t_DestroyArray(const MR_UnmentionedTemplates_InNotImportedMethod_int32_t *_this);
+
+// Generated from method `MR::UnmentionedTemplates::InNotImportedMethod<int32_t>::operator=`.
+// Parameter `_this` can not be null. It is a single object.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_AssignFromAnother(MR_UnmentionedTemplates_InNotImportedMethod_int32_t *_this, const MR_UnmentionedTemplates_InNotImportedMethod_int32_t *_other);
+
+// Returns a pointer to a member variable of class `MR::UnmentionedTemplates::PrivateBase<int32_t>` named `static_var`.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+MR_C_API MR_UnmentionedTemplates_InUsingStaticVar_int32_t *const *MR_UnmentionedTemplates_PrivateBase_int32_t_Get_static_var(void);
+
+// Modifies a member variable of class `MR::UnmentionedTemplates::PrivateBase<int32_t>` named `static_var`.
+// The reference to the parameter `value` might be preserved in this object in element `static_var`.
+// When this function is called, this object will drop object references it held previously in `static_var`.
+MR_C_API void MR_UnmentionedTemplates_PrivateBase_int32_t_Set_static_var(MR_UnmentionedTemplates_InUsingStaticVar_int32_t *value);
+
+// Returns a mutable pointer to a member variable of class `MR::UnmentionedTemplates::PrivateBase<int32_t>` named `static_var`.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+MR_C_API MR_UnmentionedTemplates_InUsingStaticVar_int32_t **MR_UnmentionedTemplates_PrivateBase_int32_t_GetMutable_static_var(void);
+
+// Returns a pointer to a member variable of class `MR::UnmentionedTemplates::PrivateBase<int32_t>` named `field`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API MR_UnmentionedTemplates_InUsingField_int32_t *const *MR_UnmentionedTemplates_PrivateBase_int32_t_Get_field(const MR_UnmentionedTemplates_PrivateBase_int32_t *_this);
+
+// Modifies a member variable of class `MR::UnmentionedTemplates::PrivateBase<int32_t>` named `field`.
+// Parameter `_this` can not be null. It is a single object.
+// The reference to the parameter `value` might be preserved in this object in element `field`.
+// When this function is called, this object will drop object references it held previously in `field`.
+MR_C_API void MR_UnmentionedTemplates_PrivateBase_int32_t_Set_field(MR_UnmentionedTemplates_PrivateBase_int32_t *_this, MR_UnmentionedTemplates_InUsingField_int32_t *value);
+
+// Returns a mutable pointer to a member variable of class `MR::UnmentionedTemplates::PrivateBase<int32_t>` named `field`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API MR_UnmentionedTemplates_InUsingField_int32_t **MR_UnmentionedTemplates_PrivateBase_int32_t_GetMutable_field(MR_UnmentionedTemplates_PrivateBase_int32_t *_this);
+
+// Generated from constructor `MR::UnmentionedTemplates::PrivateBase<int32_t>::PrivateBase`.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_PrivateBase_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_PrivateBase_int32_t *MR_UnmentionedTemplates_PrivateBase_int32_t_ConstructFromAnother(const MR_UnmentionedTemplates_PrivateBase_int32_t *_other);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_UnmentionedTemplates_PrivateBase_int32_t *MR_UnmentionedTemplates_PrivateBase_int32_t_OffsetPtr(const MR_UnmentionedTemplates_PrivateBase_int32_t *ptr, ptrdiff_t i);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_UnmentionedTemplates_PrivateBase_int32_t *MR_UnmentionedTemplates_PrivateBase_int32_t_OffsetMutablePtr(MR_UnmentionedTemplates_PrivateBase_int32_t *ptr, ptrdiff_t i);
+
+// Generated from constructor `MR::UnmentionedTemplates::PrivateBase<int32_t>::PrivateBase`.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_PrivateBase_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_PrivateBase_int32_t *MR_UnmentionedTemplates_PrivateBase_int32_t_Construct(MR_UnmentionedTemplates_InUsingCtor_int32_t *_1);
+
+// Destroys a heap-allocated instance of `MR_UnmentionedTemplates_PrivateBase_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_PrivateBase_int32_t_Destroy(const MR_UnmentionedTemplates_PrivateBase_int32_t *_this);
+
+// Destroys a heap-allocated array of `MR_UnmentionedTemplates_PrivateBase_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_PrivateBase_int32_t_DestroyArray(const MR_UnmentionedTemplates_PrivateBase_int32_t *_this);
+
+// Generated from method `MR::UnmentionedTemplates::PrivateBase<int32_t>::operator=`.
+// Parameter `_this` can not be null. It is a single object.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_PrivateBase_int32_t *MR_UnmentionedTemplates_PrivateBase_int32_t_AssignFromAnother(MR_UnmentionedTemplates_PrivateBase_int32_t *_this, const MR_UnmentionedTemplates_PrivateBase_int32_t *_other);
+
+// Generated from method `MR::UnmentionedTemplates::PrivateBase<int32_t>::imported`.
+// Parameter `_this` can not be null. It is a single object.
+MR_C_API void MR_UnmentionedTemplates_PrivateBase_int32_t_imported(MR_UnmentionedTemplates_PrivateBase_int32_t *_this, MR_UnmentionedTemplates_InUsingMethod_int32_t *_1);
+
+// Generated from method `MR::UnmentionedTemplates::PrivateBase<int32_t>::not_imported`.
+// Parameter `_this` can not be null. It is a single object.
+MR_C_API void MR_UnmentionedTemplates_PrivateBase_int32_t_not_imported(MR_UnmentionedTemplates_PrivateBase_int32_t *_this, MR_UnmentionedTemplates_InNotImportedMethod_int32_t *_1);
+
+// Generated from constructor `MR::UnmentionedTemplates::WithUsingDecls::WithUsingDecls`.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_WithUsingDecls_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_WithUsingDecls *MR_UnmentionedTemplates_WithUsingDecls_ConstructFromAnother(const MR_UnmentionedTemplates_WithUsingDecls *_other);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_UnmentionedTemplates_WithUsingDecls *MR_UnmentionedTemplates_WithUsingDecls_OffsetPtr(const MR_UnmentionedTemplates_WithUsingDecls *ptr, ptrdiff_t i);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_UnmentionedTemplates_WithUsingDecls *MR_UnmentionedTemplates_WithUsingDecls_OffsetMutablePtr(MR_UnmentionedTemplates_WithUsingDecls *ptr, ptrdiff_t i);
+
+// Generated from constructor `MR::UnmentionedTemplates::WithUsingDecls::WithUsingDecls`.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_WithUsingDecls_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_WithUsingDecls *MR_UnmentionedTemplates_WithUsingDecls_Construct(MR_UnmentionedTemplates_InUsingCtor_int32_t *_1);
+
+// Destroys a heap-allocated instance of `MR_UnmentionedTemplates_WithUsingDecls`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_WithUsingDecls_Destroy(const MR_UnmentionedTemplates_WithUsingDecls *_this);
+
+// Destroys a heap-allocated array of `MR_UnmentionedTemplates_WithUsingDecls`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_WithUsingDecls_DestroyArray(const MR_UnmentionedTemplates_WithUsingDecls *_this);
+
+// Generated from method `MR::UnmentionedTemplates::WithUsingDecls::operator=`.
+// Parameter `_this` can not be null. It is a single object.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_WithUsingDecls *MR_UnmentionedTemplates_WithUsingDecls_AssignFromAnother(MR_UnmentionedTemplates_WithUsingDecls *_this, const MR_UnmentionedTemplates_WithUsingDecls *_other);
+
+// Returns a pointer to a member variable of class `MR::UnmentionedTemplates::SkippedBase<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API const int32_t *MR_UnmentionedTemplates_SkippedBase_int32_t_Get_value(const MR_UnmentionedTemplates_SkippedBase_int32_t *_this);
+
+// Modifies a member variable of class `MR::UnmentionedTemplates::SkippedBase<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The reference to the parameter `value` might be preserved in this object in element `value`.
+// When this function is called, this object will drop object references it held previously in `value`.
+MR_C_API void MR_UnmentionedTemplates_SkippedBase_int32_t_Set_value(MR_UnmentionedTemplates_SkippedBase_int32_t *_this, int32_t value);
+
+// Returns a mutable pointer to a member variable of class `MR::UnmentionedTemplates::SkippedBase<int32_t>` named `value`.
+// Parameter `_this` can not be null. It is a single object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// The reference to this object might be preserved as the return value.
+MR_C_API int32_t *MR_UnmentionedTemplates_SkippedBase_int32_t_GetMutable_value(MR_UnmentionedTemplates_SkippedBase_int32_t *_this);
+
+// Constructs an empty (default-constructed) instance.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_SkippedBase_int32_t_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_SkippedBase_int32_t *MR_UnmentionedTemplates_SkippedBase_int32_t_DefaultConstruct(void);
+
+// Constructs an array of empty (default-constructed) instances, of the specified size. Will never return null.
+// The array must be destroyed using `MR_UnmentionedTemplates_SkippedBase_int32_t_DestroyArray()`.
+// Use `MR_UnmentionedTemplates_SkippedBase_int32_t_OffsetMutablePtr()` and `MR_UnmentionedTemplates_SkippedBase_int32_t_OffsetPtr()` to access the array elements.
+MR_C_API MR_UnmentionedTemplates_SkippedBase_int32_t *MR_UnmentionedTemplates_SkippedBase_int32_t_DefaultConstructArray(size_t num_elems);
+
+// Constructs `MR::UnmentionedTemplates::SkippedBase<int32_t>` elementwise.
+// The reference to the parameter `value` might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_SkippedBase_int32_t_Destroy()` to free it when you're done using it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_SkippedBase_int32_t *MR_UnmentionedTemplates_SkippedBase_int32_t_ConstructFrom(int32_t value);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_UnmentionedTemplates_SkippedBase_int32_t *MR_UnmentionedTemplates_SkippedBase_int32_t_OffsetPtr(const MR_UnmentionedTemplates_SkippedBase_int32_t *ptr, ptrdiff_t i);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_UnmentionedTemplates_SkippedBase_int32_t *MR_UnmentionedTemplates_SkippedBase_int32_t_OffsetMutablePtr(MR_UnmentionedTemplates_SkippedBase_int32_t *ptr, ptrdiff_t i);
+
+// Destroys a heap-allocated instance of `MR_UnmentionedTemplates_SkippedBase_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_SkippedBase_int32_t_Destroy(const MR_UnmentionedTemplates_SkippedBase_int32_t *_this);
+
+// Destroys a heap-allocated array of `MR_UnmentionedTemplates_SkippedBase_int32_t`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_SkippedBase_int32_t_DestroyArray(const MR_UnmentionedTemplates_SkippedBase_int32_t *_this);
+
+// Constructs an empty (default-constructed) instance.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_WithSkippedBase_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_WithSkippedBase *MR_UnmentionedTemplates_WithSkippedBase_DefaultConstruct(void);
+
+// Constructs an array of empty (default-constructed) instances, of the specified size. Will never return null.
+// The array must be destroyed using `MR_UnmentionedTemplates_WithSkippedBase_DestroyArray()`.
+// Use `MR_UnmentionedTemplates_WithSkippedBase_OffsetMutablePtr()` and `MR_UnmentionedTemplates_WithSkippedBase_OffsetPtr()` to access the array elements.
+MR_C_API MR_UnmentionedTemplates_WithSkippedBase *MR_UnmentionedTemplates_WithSkippedBase_DefaultConstructArray(size_t num_elems);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_UnmentionedTemplates_WithSkippedBase *MR_UnmentionedTemplates_WithSkippedBase_OffsetPtr(const MR_UnmentionedTemplates_WithSkippedBase *ptr, ptrdiff_t i);
+
+// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_UnmentionedTemplates_WithSkippedBase *MR_UnmentionedTemplates_WithSkippedBase_OffsetMutablePtr(MR_UnmentionedTemplates_WithSkippedBase *ptr, ptrdiff_t i);
+
+// Generated from constructor `MR::UnmentionedTemplates::WithSkippedBase::WithSkippedBase`.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+// Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_WithSkippedBase_Destroy()` to free it when you're done using it.
+MR_C_API MR_UnmentionedTemplates_WithSkippedBase *MR_UnmentionedTemplates_WithSkippedBase_ConstructFromAnother(const MR_UnmentionedTemplates_WithSkippedBase *_other);
+
+// Destroys a heap-allocated instance of `MR_UnmentionedTemplates_WithSkippedBase`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_WithSkippedBase_Destroy(const MR_UnmentionedTemplates_WithSkippedBase *_this);
+
+// Destroys a heap-allocated array of `MR_UnmentionedTemplates_WithSkippedBase`. Does nothing if the pointer is null.
+MR_C_API void MR_UnmentionedTemplates_WithSkippedBase_DestroyArray(const MR_UnmentionedTemplates_WithSkippedBase *_this);
+
+// Generated from method `MR::UnmentionedTemplates::WithSkippedBase::operator=`.
+// Parameter `_this` can not be null. It is a single object.
+// Parameter `_other` can not be null. It is a single object.
+// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_UnmentionedTemplates_WithSkippedBase *MR_UnmentionedTemplates_WithSkippedBase_AssignFromAnother(MR_UnmentionedTemplates_WithSkippedBase *_this, const MR_UnmentionedTemplates_WithSkippedBase *_other);
 
 #ifdef __cplusplus
 } // extern "C"

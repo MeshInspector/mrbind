@@ -9,90 +9,6 @@
 #include <stdexcept>
 
 
-const int *MR_UnmentionedTemplates_Inner_int_Get_value(const MR_UnmentionedTemplates_Inner_int *_this)
-{
-    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::UnmentionedTemplates::Inner<int> *)(_this)).value);
-}
-
-void MR_UnmentionedTemplates_Inner_int_Set_value(MR_UnmentionedTemplates_Inner_int *_this, int value)
-{
-    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Inner<int> *)(_this)).value = value;
-}
-
-int *MR_UnmentionedTemplates_Inner_int_GetMutable_value(MR_UnmentionedTemplates_Inner_int *_this)
-{
-    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Inner<int> *)(_this)).value);
-}
-
-MR_UnmentionedTemplates_Inner_int *MR_UnmentionedTemplates_Inner_int_DefaultConstruct(void)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Inner_int *)new MR::UnmentionedTemplates::Inner<int>(MR::UnmentionedTemplates::Inner<int>());
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Inner_int *MR_UnmentionedTemplates_Inner_int_DefaultConstructArray(size_t num_elems)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Inner_int *)(new MR::UnmentionedTemplates::Inner<int>[num_elems]{});
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Inner_int *MR_UnmentionedTemplates_Inner_int_ConstructFrom(int value)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Inner_int *)new MR::UnmentionedTemplates::Inner<int>(MR::UnmentionedTemplates::Inner<int>{
-        value
-    });
-    ) // MRBINDC_TRY
-}
-
-const MR_UnmentionedTemplates_Inner_int *MR_UnmentionedTemplates_Inner_int_OffsetPtr(const MR_UnmentionedTemplates_Inner_int *ptr, ptrdiff_t i)
-{
-    MRBINDC_TRY(
-    return (const MR_UnmentionedTemplates_Inner_int *)(((const MR::UnmentionedTemplates::Inner<int> *)ptr) + i);
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Inner_int *MR_UnmentionedTemplates_Inner_int_OffsetMutablePtr(MR_UnmentionedTemplates_Inner_int *ptr, ptrdiff_t i)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Inner_int *)(((MR::UnmentionedTemplates::Inner<int> *)ptr) + i);
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Inner_int *MR_UnmentionedTemplates_Inner_int_ConstructFromAnother(const MR_UnmentionedTemplates_Inner_int *_other)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Inner_int *)new MR::UnmentionedTemplates::Inner<int>(MR::UnmentionedTemplates::Inner<int>(
-        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::Inner<int>(*(MR::UnmentionedTemplates::Inner<int> *)_other))
-    ));
-    ) // MRBINDC_TRY
-}
-
-void MR_UnmentionedTemplates_Inner_int_Destroy(const MR_UnmentionedTemplates_Inner_int *_this)
-{
-    MRBINDC_TRY(
-    delete ((const MR::UnmentionedTemplates::Inner<int> *)_this);
-    ) // MRBINDC_TRY
-}
-
-void MR_UnmentionedTemplates_Inner_int_DestroyArray(const MR_UnmentionedTemplates_Inner_int *_this)
-{
-    MRBINDC_TRY(
-    delete[] ((const MR::UnmentionedTemplates::Inner<int> *)_this);
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Inner_int *MR_UnmentionedTemplates_Inner_int_AssignFromAnother(MR_UnmentionedTemplates_Inner_int *_this, const MR_UnmentionedTemplates_Inner_int *_other)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Inner_int *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Inner<int> *)(_this)).operator=(
-        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::Inner<int>(*(MR::UnmentionedTemplates::Inner<int> *)_other))
-    ));
-    ) // MRBINDC_TRY
-}
-
 const float *MR_UnmentionedTemplates_Inner_float_Get_value(const MR_UnmentionedTemplates_Inner_float *_this)
 {
     return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::UnmentionedTemplates::Inner<float> *)(_this)).value);
@@ -345,90 +261,6 @@ MR_UnmentionedTemplates_Inner_short *MR_UnmentionedTemplates_Inner_short_AssignF
     ) // MRBINDC_TRY
 }
 
-const unsigned char *MR_UnmentionedTemplates_Inner_unsigned_char_Get_value(const MR_UnmentionedTemplates_Inner_unsigned_char *_this)
-{
-    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::UnmentionedTemplates::Inner<unsigned char> *)(_this)).value);
-}
-
-void MR_UnmentionedTemplates_Inner_unsigned_char_Set_value(MR_UnmentionedTemplates_Inner_unsigned_char *_this, unsigned char value)
-{
-    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Inner<unsigned char> *)(_this)).value = value;
-}
-
-unsigned char *MR_UnmentionedTemplates_Inner_unsigned_char_GetMutable_value(MR_UnmentionedTemplates_Inner_unsigned_char *_this)
-{
-    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Inner<unsigned char> *)(_this)).value);
-}
-
-MR_UnmentionedTemplates_Inner_unsigned_char *MR_UnmentionedTemplates_Inner_unsigned_char_DefaultConstruct(void)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Inner_unsigned_char *)new MR::UnmentionedTemplates::Inner<unsigned char>(MR::UnmentionedTemplates::Inner<unsigned char>());
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Inner_unsigned_char *MR_UnmentionedTemplates_Inner_unsigned_char_DefaultConstructArray(size_t num_elems)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Inner_unsigned_char *)(new MR::UnmentionedTemplates::Inner<unsigned char>[num_elems]{});
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Inner_unsigned_char *MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFrom(unsigned char value)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Inner_unsigned_char *)new MR::UnmentionedTemplates::Inner<unsigned char>(MR::UnmentionedTemplates::Inner<unsigned char>{
-        value
-    });
-    ) // MRBINDC_TRY
-}
-
-const MR_UnmentionedTemplates_Inner_unsigned_char *MR_UnmentionedTemplates_Inner_unsigned_char_OffsetPtr(const MR_UnmentionedTemplates_Inner_unsigned_char *ptr, ptrdiff_t i)
-{
-    MRBINDC_TRY(
-    return (const MR_UnmentionedTemplates_Inner_unsigned_char *)(((const MR::UnmentionedTemplates::Inner<unsigned char> *)ptr) + i);
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Inner_unsigned_char *MR_UnmentionedTemplates_Inner_unsigned_char_OffsetMutablePtr(MR_UnmentionedTemplates_Inner_unsigned_char *ptr, ptrdiff_t i)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Inner_unsigned_char *)(((MR::UnmentionedTemplates::Inner<unsigned char> *)ptr) + i);
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Inner_unsigned_char *MR_UnmentionedTemplates_Inner_unsigned_char_ConstructFromAnother(const MR_UnmentionedTemplates_Inner_unsigned_char *_other)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Inner_unsigned_char *)new MR::UnmentionedTemplates::Inner<unsigned char>(MR::UnmentionedTemplates::Inner<unsigned char>(
-        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::Inner<unsigned char>(*(MR::UnmentionedTemplates::Inner<unsigned char> *)_other))
-    ));
-    ) // MRBINDC_TRY
-}
-
-void MR_UnmentionedTemplates_Inner_unsigned_char_Destroy(const MR_UnmentionedTemplates_Inner_unsigned_char *_this)
-{
-    MRBINDC_TRY(
-    delete ((const MR::UnmentionedTemplates::Inner<unsigned char> *)_this);
-    ) // MRBINDC_TRY
-}
-
-void MR_UnmentionedTemplates_Inner_unsigned_char_DestroyArray(const MR_UnmentionedTemplates_Inner_unsigned_char *_this)
-{
-    MRBINDC_TRY(
-    delete[] ((const MR::UnmentionedTemplates::Inner<unsigned char> *)_this);
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Inner_unsigned_char *MR_UnmentionedTemplates_Inner_unsigned_char_AssignFromAnother(MR_UnmentionedTemplates_Inner_unsigned_char *_this, const MR_UnmentionedTemplates_Inner_unsigned_char *_other)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Inner_unsigned_char *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Inner<unsigned char> *)(_this)).operator=(
-        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::Inner<unsigned char>(*(MR::UnmentionedTemplates::Inner<unsigned char> *)_other))
-    ));
-    ) // MRBINDC_TRY
-}
-
 const double *MR_UnmentionedTemplates_Inner_double_Get_value(const MR_UnmentionedTemplates_Inner_double *_this)
 {
     return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::UnmentionedTemplates::Inner<double> *)(_this)).value);
@@ -593,90 +425,6 @@ MR_UnmentionedTemplates_Inner_MR_UnmentionedTemplates_Inner_char_ptr *MR_Unmenti
     MRBINDC_TRY(
     return (MR_UnmentionedTemplates_Inner_MR_UnmentionedTemplates_Inner_char_ptr *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Inner<MR::UnmentionedTemplates::Inner<char> *> *)(_this)).operator=(
         ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::Inner<MR::UnmentionedTemplates::Inner<char> *>(*(MR::UnmentionedTemplates::Inner<MR::UnmentionedTemplates::Inner<char> *> *)_other))
-    ));
-    ) // MRBINDC_TRY
-}
-
-const int *MR_UnmentionedTemplates_Base_int_Get_base_value(const MR_UnmentionedTemplates_Base_int *_this)
-{
-    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::UnmentionedTemplates::Base<int> *)(_this)).base_value);
-}
-
-void MR_UnmentionedTemplates_Base_int_Set_base_value(MR_UnmentionedTemplates_Base_int *_this, int value)
-{
-    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Base<int> *)(_this)).base_value = value;
-}
-
-int *MR_UnmentionedTemplates_Base_int_GetMutable_base_value(MR_UnmentionedTemplates_Base_int *_this)
-{
-    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Base<int> *)(_this)).base_value);
-}
-
-MR_UnmentionedTemplates_Base_int *MR_UnmentionedTemplates_Base_int_DefaultConstruct(void)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Base_int *)new MR::UnmentionedTemplates::Base<int>(MR::UnmentionedTemplates::Base<int>());
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Base_int *MR_UnmentionedTemplates_Base_int_DefaultConstructArray(size_t num_elems)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Base_int *)(new MR::UnmentionedTemplates::Base<int>[num_elems]{});
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Base_int *MR_UnmentionedTemplates_Base_int_ConstructFrom(int base_value)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Base_int *)new MR::UnmentionedTemplates::Base<int>(MR::UnmentionedTemplates::Base<int>{
-        base_value
-    });
-    ) // MRBINDC_TRY
-}
-
-const MR_UnmentionedTemplates_Base_int *MR_UnmentionedTemplates_Base_int_OffsetPtr(const MR_UnmentionedTemplates_Base_int *ptr, ptrdiff_t i)
-{
-    MRBINDC_TRY(
-    return (const MR_UnmentionedTemplates_Base_int *)(((const MR::UnmentionedTemplates::Base<int> *)ptr) + i);
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Base_int *MR_UnmentionedTemplates_Base_int_OffsetMutablePtr(MR_UnmentionedTemplates_Base_int *ptr, ptrdiff_t i)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Base_int *)(((MR::UnmentionedTemplates::Base<int> *)ptr) + i);
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Base_int *MR_UnmentionedTemplates_Base_int_ConstructFromAnother(const MR_UnmentionedTemplates_Base_int *_other)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Base_int *)new MR::UnmentionedTemplates::Base<int>(MR::UnmentionedTemplates::Base<int>(
-        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::Base<int>(*(MR::UnmentionedTemplates::Base<int> *)_other))
-    ));
-    ) // MRBINDC_TRY
-}
-
-void MR_UnmentionedTemplates_Base_int_Destroy(const MR_UnmentionedTemplates_Base_int *_this)
-{
-    MRBINDC_TRY(
-    delete ((const MR::UnmentionedTemplates::Base<int> *)_this);
-    ) // MRBINDC_TRY
-}
-
-void MR_UnmentionedTemplates_Base_int_DestroyArray(const MR_UnmentionedTemplates_Base_int *_this)
-{
-    MRBINDC_TRY(
-    delete[] ((const MR::UnmentionedTemplates::Base<int> *)_this);
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Base_int *MR_UnmentionedTemplates_Base_int_AssignFromAnother(MR_UnmentionedTemplates_Base_int *_this, const MR_UnmentionedTemplates_Base_int *_other)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Base_int *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Base<int> *)(_this)).operator=(
-        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::Base<int>(*(MR::UnmentionedTemplates::Base<int> *)_other))
     ));
     ) // MRBINDC_TRY
 }
@@ -846,116 +594,6 @@ MR_UnmentionedTemplates_Base_MR_UnmentionedTemplates_Inner_char_ptr *MR_Unmentio
     return (MR_UnmentionedTemplates_Base_MR_UnmentionedTemplates_Inner_char_ptr *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Base<MR::UnmentionedTemplates::Inner<char> *> *)(_this)).operator=(
         ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::Base<MR::UnmentionedTemplates::Inner<char> *>(*(MR::UnmentionedTemplates::Base<MR::UnmentionedTemplates::Inner<char> *> *)_other))
     ));
-    ) // MRBINDC_TRY
-}
-
-const int *MR_UnmentionedTemplates_Box_int_Get_base_value(const MR_UnmentionedTemplates_Box_int *_this)
-{
-    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::UnmentionedTemplates::Box<int> *)(_this)).base_value);
-}
-
-void MR_UnmentionedTemplates_Box_int_Set_base_value(MR_UnmentionedTemplates_Box_int *_this, int value)
-{
-    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Box<int> *)(_this)).base_value = value;
-}
-
-int *MR_UnmentionedTemplates_Box_int_GetMutable_base_value(MR_UnmentionedTemplates_Box_int *_this)
-{
-    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Box<int> *)(_this)).base_value);
-}
-
-MR_UnmentionedTemplates_Box_int *MR_UnmentionedTemplates_Box_int_DefaultConstruct(void)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Box_int *)new MR::UnmentionedTemplates::Box<int>(MR::UnmentionedTemplates::Box<int>());
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Box_int *MR_UnmentionedTemplates_Box_int_DefaultConstructArray(size_t num_elems)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Box_int *)(new MR::UnmentionedTemplates::Box<int>[num_elems]{});
-    ) // MRBINDC_TRY
-}
-
-const MR_UnmentionedTemplates_Box_int *MR_UnmentionedTemplates_Box_int_OffsetPtr(const MR_UnmentionedTemplates_Box_int *ptr, ptrdiff_t i)
-{
-    MRBINDC_TRY(
-    return (const MR_UnmentionedTemplates_Box_int *)(((const MR::UnmentionedTemplates::Box<int> *)ptr) + i);
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Box_int *MR_UnmentionedTemplates_Box_int_OffsetMutablePtr(MR_UnmentionedTemplates_Box_int *ptr, ptrdiff_t i)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Box_int *)(((MR::UnmentionedTemplates::Box<int> *)ptr) + i);
-    ) // MRBINDC_TRY
-}
-
-const MR_UnmentionedTemplates_Base_int *MR_UnmentionedTemplates_Box_int_UpcastTo_MR_UnmentionedTemplates_Base_int(const MR_UnmentionedTemplates_Box_int *object)
-{
-    return (const MR_UnmentionedTemplates_Base_int *)(static_cast<const MR::UnmentionedTemplates::Base<int> *>(
-        ((const MR::UnmentionedTemplates::Box<int> *)object)
-    ));
-}
-
-MR_UnmentionedTemplates_Base_int *MR_UnmentionedTemplates_Box_int_MutableUpcastTo_MR_UnmentionedTemplates_Base_int(MR_UnmentionedTemplates_Box_int *object)
-{
-    return (MR_UnmentionedTemplates_Base_int *)(static_cast<MR::UnmentionedTemplates::Base<int> *>(
-        ((MR::UnmentionedTemplates::Box<int> *)object)
-    ));
-}
-
-const MR_UnmentionedTemplates_Box_int *MR_UnmentionedTemplates_Box_int_StaticDowncastFrom_MR_UnmentionedTemplates_Base_int(const MR_UnmentionedTemplates_Base_int *object)
-{
-    return (const MR_UnmentionedTemplates_Box_int *)(static_cast<const MR::UnmentionedTemplates::Box<int> *>(
-        ((const MR::UnmentionedTemplates::Base<int> *)object)
-    ));
-}
-
-MR_UnmentionedTemplates_Box_int *MR_UnmentionedTemplates_Box_int_MutableStaticDowncastFrom_MR_UnmentionedTemplates_Base_int(MR_UnmentionedTemplates_Base_int *object)
-{
-    return (MR_UnmentionedTemplates_Box_int *)(static_cast<MR::UnmentionedTemplates::Box<int> *>(
-        ((MR::UnmentionedTemplates::Base<int> *)object)
-    ));
-}
-
-MR_UnmentionedTemplates_Box_int *MR_UnmentionedTemplates_Box_int_ConstructFromAnother(const MR_UnmentionedTemplates_Box_int *_other)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Box_int *)new MR::UnmentionedTemplates::Box<int>(MR::UnmentionedTemplates::Box<int>(
-        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::Box<int>(*(MR::UnmentionedTemplates::Box<int> *)_other))
-    ));
-    ) // MRBINDC_TRY
-}
-
-void MR_UnmentionedTemplates_Box_int_Destroy(const MR_UnmentionedTemplates_Box_int *_this)
-{
-    MRBINDC_TRY(
-    delete ((const MR::UnmentionedTemplates::Box<int> *)_this);
-    ) // MRBINDC_TRY
-}
-
-void MR_UnmentionedTemplates_Box_int_DestroyArray(const MR_UnmentionedTemplates_Box_int *_this)
-{
-    MRBINDC_TRY(
-    delete[] ((const MR::UnmentionedTemplates::Box<int> *)_this);
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Box_int *MR_UnmentionedTemplates_Box_int_AssignFromAnother(MR_UnmentionedTemplates_Box_int *_this, const MR_UnmentionedTemplates_Box_int *_other)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Box_int *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Box<int> *)(_this)).operator=(
-        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::Box<int>(*(MR::UnmentionedTemplates::Box<int> *)_other))
-    ));
-    ) // MRBINDC_TRY
-}
-
-MR_UnmentionedTemplates_Inner_int *MR_UnmentionedTemplates_Box_int_inner(MR_UnmentionedTemplates_Box_int *_this)
-{
-    MRBINDC_TRY(
-    return (MR_UnmentionedTemplates_Inner_int *)(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::Box<int> *)(_this)).inner());
     ) // MRBINDC_TRY
 }
 
@@ -1282,6 +920,580 @@ MR_UnmentionedTemplates_WithPrivateField *MR_UnmentionedTemplates_WithPrivateFie
     MRBINDC_TRY(
     return (MR_UnmentionedTemplates_WithPrivateField *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::WithPrivateField *)(_this)).operator=(
         ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::WithPrivateField(*(MR::UnmentionedTemplates::WithPrivateField *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+const int *MR_UnmentionedTemplates_InMemberPointer_int_Get_value(const MR_UnmentionedTemplates_InMemberPointer_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::UnmentionedTemplates::InMemberPointer<int> *)(_this)).value);
+}
+
+void MR_UnmentionedTemplates_InMemberPointer_int_Set_value(MR_UnmentionedTemplates_InMemberPointer_int *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InMemberPointer<int> *)(_this)).value = value;
+}
+
+int *MR_UnmentionedTemplates_InMemberPointer_int_GetMutable_value(MR_UnmentionedTemplates_InMemberPointer_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InMemberPointer<int> *)(_this)).value);
+}
+
+MR_UnmentionedTemplates_InMemberPointer_int *MR_UnmentionedTemplates_InMemberPointer_int_DefaultConstruct(void)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InMemberPointer_int *)new MR::UnmentionedTemplates::InMemberPointer<int>(MR::UnmentionedTemplates::InMemberPointer<int>());
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InMemberPointer_int *MR_UnmentionedTemplates_InMemberPointer_int_DefaultConstructArray(size_t num_elems)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InMemberPointer_int *)(new MR::UnmentionedTemplates::InMemberPointer<int>[num_elems]{});
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InMemberPointer_int *MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(int value)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InMemberPointer_int *)new MR::UnmentionedTemplates::InMemberPointer<int>(MR::UnmentionedTemplates::InMemberPointer<int>{
+        value
+    });
+    ) // MRBINDC_TRY
+}
+
+const MR_UnmentionedTemplates_InMemberPointer_int *MR_UnmentionedTemplates_InMemberPointer_int_OffsetPtr(const MR_UnmentionedTemplates_InMemberPointer_int *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (const MR_UnmentionedTemplates_InMemberPointer_int *)(((const MR::UnmentionedTemplates::InMemberPointer<int> *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InMemberPointer_int *MR_UnmentionedTemplates_InMemberPointer_int_OffsetMutablePtr(MR_UnmentionedTemplates_InMemberPointer_int *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InMemberPointer_int *)(((MR::UnmentionedTemplates::InMemberPointer<int> *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InMemberPointer_int *MR_UnmentionedTemplates_InMemberPointer_int_ConstructFromAnother(const MR_UnmentionedTemplates_InMemberPointer_int *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InMemberPointer_int *)new MR::UnmentionedTemplates::InMemberPointer<int>(MR::UnmentionedTemplates::InMemberPointer<int>(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::InMemberPointer<int>(*(MR::UnmentionedTemplates::InMemberPointer<int> *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_InMemberPointer_int_Destroy(const MR_UnmentionedTemplates_InMemberPointer_int *_this)
+{
+    MRBINDC_TRY(
+    delete ((const MR::UnmentionedTemplates::InMemberPointer<int> *)_this);
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_InMemberPointer_int_DestroyArray(const MR_UnmentionedTemplates_InMemberPointer_int *_this)
+{
+    MRBINDC_TRY(
+    delete[] ((const MR::UnmentionedTemplates::InMemberPointer<int> *)_this);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InMemberPointer_int *MR_UnmentionedTemplates_InMemberPointer_int_AssignFromAnother(MR_UnmentionedTemplates_InMemberPointer_int *_this, const MR_UnmentionedTemplates_InMemberPointer_int *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InMemberPointer_int *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InMemberPointer<int> *)(_this)).operator=(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::InMemberPointer<int>(*(MR::UnmentionedTemplates::InMemberPointer<int> *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+const int *MR_UnmentionedTemplates_InUsingCtor_int_Get_value(const MR_UnmentionedTemplates_InUsingCtor_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::UnmentionedTemplates::InUsingCtor<int> *)(_this)).value);
+}
+
+void MR_UnmentionedTemplates_InUsingCtor_int_Set_value(MR_UnmentionedTemplates_InUsingCtor_int *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InUsingCtor<int> *)(_this)).value = value;
+}
+
+int *MR_UnmentionedTemplates_InUsingCtor_int_GetMutable_value(MR_UnmentionedTemplates_InUsingCtor_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InUsingCtor<int> *)(_this)).value);
+}
+
+MR_UnmentionedTemplates_InUsingCtor_int *MR_UnmentionedTemplates_InUsingCtor_int_DefaultConstruct(void)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingCtor_int *)new MR::UnmentionedTemplates::InUsingCtor<int>(MR::UnmentionedTemplates::InUsingCtor<int>());
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingCtor_int *MR_UnmentionedTemplates_InUsingCtor_int_DefaultConstructArray(size_t num_elems)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingCtor_int *)(new MR::UnmentionedTemplates::InUsingCtor<int>[num_elems]{});
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingCtor_int *MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(int value)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingCtor_int *)new MR::UnmentionedTemplates::InUsingCtor<int>(MR::UnmentionedTemplates::InUsingCtor<int>{
+        value
+    });
+    ) // MRBINDC_TRY
+}
+
+const MR_UnmentionedTemplates_InUsingCtor_int *MR_UnmentionedTemplates_InUsingCtor_int_OffsetPtr(const MR_UnmentionedTemplates_InUsingCtor_int *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (const MR_UnmentionedTemplates_InUsingCtor_int *)(((const MR::UnmentionedTemplates::InUsingCtor<int> *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingCtor_int *MR_UnmentionedTemplates_InUsingCtor_int_OffsetMutablePtr(MR_UnmentionedTemplates_InUsingCtor_int *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingCtor_int *)(((MR::UnmentionedTemplates::InUsingCtor<int> *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingCtor_int *MR_UnmentionedTemplates_InUsingCtor_int_ConstructFromAnother(const MR_UnmentionedTemplates_InUsingCtor_int *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingCtor_int *)new MR::UnmentionedTemplates::InUsingCtor<int>(MR::UnmentionedTemplates::InUsingCtor<int>(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::InUsingCtor<int>(*(MR::UnmentionedTemplates::InUsingCtor<int> *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_InUsingCtor_int_Destroy(const MR_UnmentionedTemplates_InUsingCtor_int *_this)
+{
+    MRBINDC_TRY(
+    delete ((const MR::UnmentionedTemplates::InUsingCtor<int> *)_this);
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_InUsingCtor_int_DestroyArray(const MR_UnmentionedTemplates_InUsingCtor_int *_this)
+{
+    MRBINDC_TRY(
+    delete[] ((const MR::UnmentionedTemplates::InUsingCtor<int> *)_this);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingCtor_int *MR_UnmentionedTemplates_InUsingCtor_int_AssignFromAnother(MR_UnmentionedTemplates_InUsingCtor_int *_this, const MR_UnmentionedTemplates_InUsingCtor_int *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingCtor_int *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InUsingCtor<int> *)(_this)).operator=(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::InUsingCtor<int>(*(MR::UnmentionedTemplates::InUsingCtor<int> *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+const int *MR_UnmentionedTemplates_InUsingMethod_int_Get_value(const MR_UnmentionedTemplates_InUsingMethod_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::UnmentionedTemplates::InUsingMethod<int> *)(_this)).value);
+}
+
+void MR_UnmentionedTemplates_InUsingMethod_int_Set_value(MR_UnmentionedTemplates_InUsingMethod_int *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InUsingMethod<int> *)(_this)).value = value;
+}
+
+int *MR_UnmentionedTemplates_InUsingMethod_int_GetMutable_value(MR_UnmentionedTemplates_InUsingMethod_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InUsingMethod<int> *)(_this)).value);
+}
+
+MR_UnmentionedTemplates_InUsingMethod_int *MR_UnmentionedTemplates_InUsingMethod_int_DefaultConstruct(void)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingMethod_int *)new MR::UnmentionedTemplates::InUsingMethod<int>(MR::UnmentionedTemplates::InUsingMethod<int>());
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingMethod_int *MR_UnmentionedTemplates_InUsingMethod_int_DefaultConstructArray(size_t num_elems)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingMethod_int *)(new MR::UnmentionedTemplates::InUsingMethod<int>[num_elems]{});
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingMethod_int *MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(int value)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingMethod_int *)new MR::UnmentionedTemplates::InUsingMethod<int>(MR::UnmentionedTemplates::InUsingMethod<int>{
+        value
+    });
+    ) // MRBINDC_TRY
+}
+
+const MR_UnmentionedTemplates_InUsingMethod_int *MR_UnmentionedTemplates_InUsingMethod_int_OffsetPtr(const MR_UnmentionedTemplates_InUsingMethod_int *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (const MR_UnmentionedTemplates_InUsingMethod_int *)(((const MR::UnmentionedTemplates::InUsingMethod<int> *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingMethod_int *MR_UnmentionedTemplates_InUsingMethod_int_OffsetMutablePtr(MR_UnmentionedTemplates_InUsingMethod_int *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingMethod_int *)(((MR::UnmentionedTemplates::InUsingMethod<int> *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingMethod_int *MR_UnmentionedTemplates_InUsingMethod_int_ConstructFromAnother(const MR_UnmentionedTemplates_InUsingMethod_int *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingMethod_int *)new MR::UnmentionedTemplates::InUsingMethod<int>(MR::UnmentionedTemplates::InUsingMethod<int>(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::InUsingMethod<int>(*(MR::UnmentionedTemplates::InUsingMethod<int> *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_InUsingMethod_int_Destroy(const MR_UnmentionedTemplates_InUsingMethod_int *_this)
+{
+    MRBINDC_TRY(
+    delete ((const MR::UnmentionedTemplates::InUsingMethod<int> *)_this);
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_InUsingMethod_int_DestroyArray(const MR_UnmentionedTemplates_InUsingMethod_int *_this)
+{
+    MRBINDC_TRY(
+    delete[] ((const MR::UnmentionedTemplates::InUsingMethod<int> *)_this);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingMethod_int *MR_UnmentionedTemplates_InUsingMethod_int_AssignFromAnother(MR_UnmentionedTemplates_InUsingMethod_int *_this, const MR_UnmentionedTemplates_InUsingMethod_int *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingMethod_int *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InUsingMethod<int> *)(_this)).operator=(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::InUsingMethod<int>(*(MR::UnmentionedTemplates::InUsingMethod<int> *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+const int *MR_UnmentionedTemplates_InUsingField_int_Get_value(const MR_UnmentionedTemplates_InUsingField_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::UnmentionedTemplates::InUsingField<int> *)(_this)).value);
+}
+
+void MR_UnmentionedTemplates_InUsingField_int_Set_value(MR_UnmentionedTemplates_InUsingField_int *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InUsingField<int> *)(_this)).value = value;
+}
+
+int *MR_UnmentionedTemplates_InUsingField_int_GetMutable_value(MR_UnmentionedTemplates_InUsingField_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InUsingField<int> *)(_this)).value);
+}
+
+MR_UnmentionedTemplates_InUsingField_int *MR_UnmentionedTemplates_InUsingField_int_DefaultConstruct(void)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingField_int *)new MR::UnmentionedTemplates::InUsingField<int>(MR::UnmentionedTemplates::InUsingField<int>());
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingField_int *MR_UnmentionedTemplates_InUsingField_int_DefaultConstructArray(size_t num_elems)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingField_int *)(new MR::UnmentionedTemplates::InUsingField<int>[num_elems]{});
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingField_int *MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(int value)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingField_int *)new MR::UnmentionedTemplates::InUsingField<int>(MR::UnmentionedTemplates::InUsingField<int>{
+        value
+    });
+    ) // MRBINDC_TRY
+}
+
+const MR_UnmentionedTemplates_InUsingField_int *MR_UnmentionedTemplates_InUsingField_int_OffsetPtr(const MR_UnmentionedTemplates_InUsingField_int *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (const MR_UnmentionedTemplates_InUsingField_int *)(((const MR::UnmentionedTemplates::InUsingField<int> *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingField_int *MR_UnmentionedTemplates_InUsingField_int_OffsetMutablePtr(MR_UnmentionedTemplates_InUsingField_int *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingField_int *)(((MR::UnmentionedTemplates::InUsingField<int> *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingField_int *MR_UnmentionedTemplates_InUsingField_int_ConstructFromAnother(const MR_UnmentionedTemplates_InUsingField_int *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingField_int *)new MR::UnmentionedTemplates::InUsingField<int>(MR::UnmentionedTemplates::InUsingField<int>(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::InUsingField<int>(*(MR::UnmentionedTemplates::InUsingField<int> *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_InUsingField_int_Destroy(const MR_UnmentionedTemplates_InUsingField_int *_this)
+{
+    MRBINDC_TRY(
+    delete ((const MR::UnmentionedTemplates::InUsingField<int> *)_this);
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_InUsingField_int_DestroyArray(const MR_UnmentionedTemplates_InUsingField_int *_this)
+{
+    MRBINDC_TRY(
+    delete[] ((const MR::UnmentionedTemplates::InUsingField<int> *)_this);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingField_int *MR_UnmentionedTemplates_InUsingField_int_AssignFromAnother(MR_UnmentionedTemplates_InUsingField_int *_this, const MR_UnmentionedTemplates_InUsingField_int *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingField_int *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InUsingField<int> *)(_this)).operator=(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::InUsingField<int>(*(MR::UnmentionedTemplates::InUsingField<int> *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+const int *MR_UnmentionedTemplates_InUsingStaticVar_int_Get_value(const MR_UnmentionedTemplates_InUsingStaticVar_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::UnmentionedTemplates::InUsingStaticVar<int> *)(_this)).value);
+}
+
+void MR_UnmentionedTemplates_InUsingStaticVar_int_Set_value(MR_UnmentionedTemplates_InUsingStaticVar_int *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InUsingStaticVar<int> *)(_this)).value = value;
+}
+
+int *MR_UnmentionedTemplates_InUsingStaticVar_int_GetMutable_value(MR_UnmentionedTemplates_InUsingStaticVar_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InUsingStaticVar<int> *)(_this)).value);
+}
+
+MR_UnmentionedTemplates_InUsingStaticVar_int *MR_UnmentionedTemplates_InUsingStaticVar_int_DefaultConstruct(void)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingStaticVar_int *)new MR::UnmentionedTemplates::InUsingStaticVar<int>(MR::UnmentionedTemplates::InUsingStaticVar<int>());
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingStaticVar_int *MR_UnmentionedTemplates_InUsingStaticVar_int_DefaultConstructArray(size_t num_elems)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingStaticVar_int *)(new MR::UnmentionedTemplates::InUsingStaticVar<int>[num_elems]{});
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingStaticVar_int *MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(int value)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingStaticVar_int *)new MR::UnmentionedTemplates::InUsingStaticVar<int>(MR::UnmentionedTemplates::InUsingStaticVar<int>{
+        value
+    });
+    ) // MRBINDC_TRY
+}
+
+const MR_UnmentionedTemplates_InUsingStaticVar_int *MR_UnmentionedTemplates_InUsingStaticVar_int_OffsetPtr(const MR_UnmentionedTemplates_InUsingStaticVar_int *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (const MR_UnmentionedTemplates_InUsingStaticVar_int *)(((const MR::UnmentionedTemplates::InUsingStaticVar<int> *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingStaticVar_int *MR_UnmentionedTemplates_InUsingStaticVar_int_OffsetMutablePtr(MR_UnmentionedTemplates_InUsingStaticVar_int *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingStaticVar_int *)(((MR::UnmentionedTemplates::InUsingStaticVar<int> *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingStaticVar_int *MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFromAnother(const MR_UnmentionedTemplates_InUsingStaticVar_int *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingStaticVar_int *)new MR::UnmentionedTemplates::InUsingStaticVar<int>(MR::UnmentionedTemplates::InUsingStaticVar<int>(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::InUsingStaticVar<int>(*(MR::UnmentionedTemplates::InUsingStaticVar<int> *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_InUsingStaticVar_int_Destroy(const MR_UnmentionedTemplates_InUsingStaticVar_int *_this)
+{
+    MRBINDC_TRY(
+    delete ((const MR::UnmentionedTemplates::InUsingStaticVar<int> *)_this);
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_InUsingStaticVar_int_DestroyArray(const MR_UnmentionedTemplates_InUsingStaticVar_int *_this)
+{
+    MRBINDC_TRY(
+    delete[] ((const MR::UnmentionedTemplates::InUsingStaticVar<int> *)_this);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingStaticVar_int *MR_UnmentionedTemplates_InUsingStaticVar_int_AssignFromAnother(MR_UnmentionedTemplates_InUsingStaticVar_int *_this, const MR_UnmentionedTemplates_InUsingStaticVar_int *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_InUsingStaticVar_int *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::InUsingStaticVar<int> *)(_this)).operator=(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::InUsingStaticVar<int>(*(MR::UnmentionedTemplates::InUsingStaticVar<int> *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_InUsingField_int *const *MR_UnmentionedTemplates_WithUsingDecls_Get_field(const MR_UnmentionedTemplates_WithUsingDecls *_this)
+{
+    return (MR_UnmentionedTemplates_InUsingField_int *const *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::UnmentionedTemplates::WithUsingDecls *)(_this)).field);
+}
+
+void MR_UnmentionedTemplates_WithUsingDecls_Set_field(MR_UnmentionedTemplates_WithUsingDecls *_this, MR_UnmentionedTemplates_InUsingField_int *value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::WithUsingDecls *)(_this)).field = ((MR::UnmentionedTemplates::InUsingField<int> *)value);
+}
+
+MR_UnmentionedTemplates_InUsingField_int **MR_UnmentionedTemplates_WithUsingDecls_GetMutable_field(MR_UnmentionedTemplates_WithUsingDecls *_this)
+{
+    return (MR_UnmentionedTemplates_InUsingField_int **)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::WithUsingDecls *)(_this)).field);
+}
+
+MR_UnmentionedTemplates_InUsingStaticVar_int *const *MR_UnmentionedTemplates_WithUsingDecls_Get_static_var(void)
+{
+    return (MR_UnmentionedTemplates_InUsingStaticVar_int *const *)std::addressof(MR::UnmentionedTemplates::WithUsingDecls::static_var);
+}
+
+void MR_UnmentionedTemplates_WithUsingDecls_Set_static_var(MR_UnmentionedTemplates_InUsingStaticVar_int *value)
+{
+    MR::UnmentionedTemplates::WithUsingDecls::static_var = ((MR::UnmentionedTemplates::InUsingStaticVar<int> *)value);
+}
+
+MR_UnmentionedTemplates_InUsingStaticVar_int **MR_UnmentionedTemplates_WithUsingDecls_GetMutable_static_var(void)
+{
+    return (MR_UnmentionedTemplates_InUsingStaticVar_int **)std::addressof(MR::UnmentionedTemplates::WithUsingDecls::static_var);
+}
+
+MR_UnmentionedTemplates_WithUsingDecls *MR_UnmentionedTemplates_WithUsingDecls_ConstructFromAnother(const MR_UnmentionedTemplates_WithUsingDecls *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_WithUsingDecls *)new MR::UnmentionedTemplates::WithUsingDecls(MR::UnmentionedTemplates::WithUsingDecls(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::WithUsingDecls(*(MR::UnmentionedTemplates::WithUsingDecls *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+const MR_UnmentionedTemplates_WithUsingDecls *MR_UnmentionedTemplates_WithUsingDecls_OffsetPtr(const MR_UnmentionedTemplates_WithUsingDecls *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (const MR_UnmentionedTemplates_WithUsingDecls *)(((const MR::UnmentionedTemplates::WithUsingDecls *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_WithUsingDecls *MR_UnmentionedTemplates_WithUsingDecls_OffsetMutablePtr(MR_UnmentionedTemplates_WithUsingDecls *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_WithUsingDecls *)(((MR::UnmentionedTemplates::WithUsingDecls *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_WithUsingDecls *MR_UnmentionedTemplates_WithUsingDecls_Construct(MR_UnmentionedTemplates_InUsingCtor_int *_1)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_WithUsingDecls *)new MR::UnmentionedTemplates::WithUsingDecls(MR::UnmentionedTemplates::WithUsingDecls(
+        ((MR::UnmentionedTemplates::InUsingCtor<int> *)_1)
+    ));
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_WithUsingDecls_Destroy(const MR_UnmentionedTemplates_WithUsingDecls *_this)
+{
+    MRBINDC_TRY(
+    delete ((const MR::UnmentionedTemplates::WithUsingDecls *)_this);
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_WithUsingDecls_DestroyArray(const MR_UnmentionedTemplates_WithUsingDecls *_this)
+{
+    MRBINDC_TRY(
+    delete[] ((const MR::UnmentionedTemplates::WithUsingDecls *)_this);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_WithUsingDecls *MR_UnmentionedTemplates_WithUsingDecls_AssignFromAnother(MR_UnmentionedTemplates_WithUsingDecls *_this, const MR_UnmentionedTemplates_WithUsingDecls *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_WithUsingDecls *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::WithUsingDecls *)(_this)).operator=(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::WithUsingDecls(*(MR::UnmentionedTemplates::WithUsingDecls *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_WithUsingDecls_imported(MR_UnmentionedTemplates_WithUsingDecls *_this, MR_UnmentionedTemplates_InUsingMethod_int *_1)
+{
+    MRBINDC_TRY(
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::WithUsingDecls *)(_this)).imported(
+        ((MR::UnmentionedTemplates::InUsingMethod<int> *)_1)
+    );
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_WithSkippedBase *MR_UnmentionedTemplates_WithSkippedBase_DefaultConstruct(void)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_WithSkippedBase *)new MR::UnmentionedTemplates::WithSkippedBase(MR::UnmentionedTemplates::WithSkippedBase());
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_WithSkippedBase *MR_UnmentionedTemplates_WithSkippedBase_DefaultConstructArray(size_t num_elems)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_WithSkippedBase *)(new MR::UnmentionedTemplates::WithSkippedBase[num_elems]{});
+    ) // MRBINDC_TRY
+}
+
+const MR_UnmentionedTemplates_WithSkippedBase *MR_UnmentionedTemplates_WithSkippedBase_OffsetPtr(const MR_UnmentionedTemplates_WithSkippedBase *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (const MR_UnmentionedTemplates_WithSkippedBase *)(((const MR::UnmentionedTemplates::WithSkippedBase *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_WithSkippedBase *MR_UnmentionedTemplates_WithSkippedBase_OffsetMutablePtr(MR_UnmentionedTemplates_WithSkippedBase *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_WithSkippedBase *)(((MR::UnmentionedTemplates::WithSkippedBase *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_WithSkippedBase *MR_UnmentionedTemplates_WithSkippedBase_ConstructFromAnother(const MR_UnmentionedTemplates_WithSkippedBase *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_WithSkippedBase *)new MR::UnmentionedTemplates::WithSkippedBase(MR::UnmentionedTemplates::WithSkippedBase(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::WithSkippedBase(*(MR::UnmentionedTemplates::WithSkippedBase *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_WithSkippedBase_Destroy(const MR_UnmentionedTemplates_WithSkippedBase *_this)
+{
+    MRBINDC_TRY(
+    delete ((const MR::UnmentionedTemplates::WithSkippedBase *)_this);
+    ) // MRBINDC_TRY
+}
+
+void MR_UnmentionedTemplates_WithSkippedBase_DestroyArray(const MR_UnmentionedTemplates_WithSkippedBase *_this)
+{
+    MRBINDC_TRY(
+    delete[] ((const MR::UnmentionedTemplates::WithSkippedBase *)_this);
+    ) // MRBINDC_TRY
+}
+
+MR_UnmentionedTemplates_WithSkippedBase *MR_UnmentionedTemplates_WithSkippedBase_AssignFromAnother(MR_UnmentionedTemplates_WithSkippedBase *_this, const MR_UnmentionedTemplates_WithSkippedBase *_other)
+{
+    MRBINDC_TRY(
+    return (MR_UnmentionedTemplates_WithSkippedBase *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::UnmentionedTemplates::WithSkippedBase *)(_this)).operator=(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::UnmentionedTemplates::WithSkippedBase(*(MR::UnmentionedTemplates::WithSkippedBase *)_other))
     ));
     ) // MRBINDC_TRY
 }

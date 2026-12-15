@@ -1,6 +1,6 @@
 #pragma once
 
-// Tests `--ignore-unmentioned-templates`.
+// Tests skipping the class templates that aren't mentioned in the interface. `--instantiate-more-templates` disables that.
 
 namespace MR::UnmentionedTemplates
 {
@@ -50,4 +50,44 @@ namespace MR::UnmentionedTemplates
       public:
         Inner<double> public_field;
     };
+
+    // This is only mentioned as the class type of a member pointer. Using a typedef because the C backend can't bind functions with member pointers.
+    template <typename T>
+    struct InMemberPointer { T value{}; };
+    using MemberPointer = int InMemberPointer<int>::*;
+
+    // Those are only mentioned in the members imported from a private base. The base itself should be skipped.
+    template <typename T>
+    struct InUsingCtor { T value{}; };
+    template <typename T>
+    struct InUsingMethod { T value{}; };
+    template <typename T>
+    struct InUsingField { T value{}; };
+    template <typename T>
+    struct InUsingStaticVar { T value{}; };
+    template <typename T>
+    struct InNotImportedMethod { T value{}; }; // Should be skipped.
+
+    template <typename T>
+    struct PrivateBase
+    {
+        PrivateBase(InUsingCtor<T> *) {}
+        void imported(InUsingMethod<T> *) {}
+        void not_imported(InNotImportedMethod<T> *) {}
+        InUsingField<T> *field = nullptr;
+        inline static InUsingStaticVar<T> *static_var = nullptr;
+    };
+
+    struct WithUsingDecls : private PrivateBase<int>
+    {
+        using PrivateBase<int>::PrivateBase;
+        using PrivateBase<int>::imported;
+        using PrivateBase<int>::field;
+        using PrivateBase<int>::static_var;
+    };
+
+    // We pass `--skip-mentions-of` for this base, so it should be skipped.
+    template <typename T>
+    struct SkippedBase { T value{}; };
+    struct WithSkippedBase : SkippedBase<int> {};
 }

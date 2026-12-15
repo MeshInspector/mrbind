@@ -4,8 +4,8 @@
 #include <input/MR/test_abstract_classes.h>
 #include <input/MR/test_adjusting_names.h>
 #include <input/MR/test_aggregates.h>
-#include <input/MR/test_arrays_of_incomplete_types_2.h>
 #include <input/MR/test_arrays_of_incomplete_types.h>
+#include <input/MR/test_arrays_of_incomplete_types_2.h>
 #include <input/MR/test_bases.h>
 #include <input/MR/test_combined_a_b.h>
 #include <input/MR/test_conv_ops.h>
@@ -14,9 +14,9 @@
 #include <input/MR/test_custom_preferred_names.h>
 #include <input/MR/test_declaration_order.h>
 #include <input/MR/test_deprecation.h>
+#include <input/MR/test_includes_for_enum_constants.h>
 #include <input/MR/test_includes_for_enum_constants_2.h>
 #include <input/MR/test_includes_for_enum_constants_3.h>
-#include <input/MR/test_includes_for_enum_constants.h>
 #include <input/MR/test_instantiate_only.h>
 #include <input/MR/test_iostream.h>
 #include <input/MR/test_lifetime_inference.h>
@@ -26,9 +26,9 @@
 #include <input/MR/test_nested_class_template_inst.h>
 #include <input/MR/test_nested_types.h>
 #include <input/MR/test_omitting_template_args_and_quals.h>
+#include <input/MR/test_overload_suffix.h>
 #include <input/MR/test_overloaded_operators.h>
 #include <input/MR/test_overloads.h>
-#include <input/MR/test_overload_suffix.h>
 #include <input/MR/test_phmap.h>
 #include <input/MR/test_simple_types.h>
 #include <input/MR/test_size_t_ptrdiff_t.h>
