@@ -1,6 +1,9 @@
 set -euxo pipefail
 shopt -s nullglob
 
+# Make the order of globs not depend on the system locale.
+export LC_ALL=C
+
 if [[ "$(uname -o)" == Msys ]]; then
     EXT_SHARED=.dll
     CXX=clang++
@@ -24,6 +27,7 @@ MRBIND_FLAGS=(
     --ignore MR::SignatureFilters::B --skip-mentions-of MR::SignatureFilters::B
     --ignore MR::SignatureFilters::AA --skip-mentions-of '/MR::SignatureFilters::AA<.*>/'
     --skip-mentions-of UsingDecls_IgnoreMentionsOf
+    --skip-mentions-of '/MR::UnmentionedTemplates::SkippedBase<.*>/'
     --implicit-enum-underlying-type-is-always-int
     --
     -xc++-header
@@ -105,6 +109,7 @@ build/mrbind_gen_c \
 
 build/mrbind \
     -o test/output_c_fixed_typedefs/parsed.json \
+    --instantiate-more-templates \
     --canonicalize-to-fixed-size-typedefs \
     --canonicalize-size_t-to-uint64_t \
     "${MRBIND_FLAGS[@]}" \
