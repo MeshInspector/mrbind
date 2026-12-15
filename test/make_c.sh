@@ -136,6 +136,7 @@ build/mrbind \
     --canonicalize-64-to-fixed-size-typedefs \
     --canonicalize-size_t-to-uint64_t \
     --copy-inherited-members \
+    --ignore-unmentioned-templates \
     --no-infer-lifetime-iterators \
     --no-rewrite-comparisons \
     "${MRBIND_FLAGS[@]}" \

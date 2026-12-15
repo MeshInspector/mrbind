@@ -60,6 +60,7 @@
 #include <string_view>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 // Validate clang version vs the compiler version.
@@ -174,6 +175,11 @@ namespace mrbind
         mutable std::unordered_map<std::string, cppdecl::QualifiedName> custom_preferred_names;
         // We set this to true once we're done filling the map. Then it starts to affect `GetCanonicalTypeName()`.
         mutable bool canonincalization_respects_custom_preferred_names = false;
+
+        // Don't emit implicitly instantiated class templates that aren't mentioned in the interface, e.g. are only used in function bodies.
+        bool ignore_unmentioned_templates = false;
+        // If `ignore_unmentioned_templates` is set, those are the specializations (canonical declarations) that ARE mentioned. See `IsUnmentionedSpecialization()`.
+        mutable std::unordered_set<const clang::Decl *> mentioned_specializations;
 
         OutputFormat output_format = OutputFormat::json;
         std::vector<std::string> output_filenames;
@@ -1397,6 +1403,69 @@ namespace mrbind
         return false;
     }
 
+    // Returns true if this is an implicit instantiation of a class template that isn't a part of the interface, so it shouldn't be emitted.
+    // Always returns false if this check isn't enabled.
+    // Clang doesn't tell us why something was instantiated, so instead we check that nothing we bind mentions this type.
+    // This can only be trusted after the instantiation pass is finished.
+    [[nodiscard]] bool IsUnmentionedSpecialization(const clang::RecordDecl &decl, const VisitorParams &params)
+    {
+        auto templ = llvm::dyn_cast<clang::ClassTemplateSpecializationDecl>(&decl);
+        return
+            params.ignore_unmentioned_templates &&
+            templ &&
+            !templ->isExplicitInstantiationOrSpecialization() &&
+            !params.mentioned_specializations.contains(templ->getCanonicalDecl());
+    }
+
+    // Marks all class template specializations mentioned in this type, including in the template arguments and in the function types.
+    // Returns true if found any new ones.
+    bool MarkMentionedSpecializations(const VisitorParams &params, clang::QualType type)
+    {
+        if (!params.ignore_unmentioned_templates || type.isNull())
+            return false;
+        type = type.getCanonicalType();
+
+        if (type->isPointerType() || type->isReferenceType())
+            return MarkMentionedSpecializations(params, type->getPointeeType());
+        if (auto memptr = type->getAs<clang::MemberPointerType>())
+            return MarkMentionedSpecializations(params, memptr->getPointeeType());
+        if (auto array = llvm::dyn_cast<clang::ArrayType>(type))
+            return MarkMentionedSpecializations(params, array->getElementType());
+
+        bool ret = false;
+
+        if (auto func = type->getAs<clang::FunctionProtoType>())
+        {
+            ret |= MarkMentionedSpecializations(params, func->getReturnType());
+            for (clang::QualType param : func->param_types())
+                ret |= MarkMentionedSpecializations(params, param);
+            return ret;
+        }
+
+        // Visit the enclosing classes too, because a member class is only emitted along with them.
+        for (const clang::Decl *decl = type->getAsTagDecl(); decl; decl = llvm::dyn_cast<clang::CXXRecordDecl>(decl->getDeclContext()))
+        {
+            auto templ = llvm::dyn_cast<clang::ClassTemplateSpecializationDecl>(decl);
+            if (!templ || !params.mentioned_specializations.insert(templ->getCanonicalDecl()).second)
+                continue;
+            ret = true;
+
+            auto VisitArgs = [&](auto &self, llvm::ArrayRef<clang::TemplateArgument> args) -> void
+            {
+                for (const clang::TemplateArgument &arg : args)
+                {
+                    if (arg.getKind() == clang::TemplateArgument::Type)
+                        MarkMentionedSpecializations(params, arg.getAsType());
+                    else if (arg.getKind() == clang::TemplateArgument::Pack)
+                        self(self, arg.pack_elements());
+                }
+            };
+            VisitArgs(VisitArgs, templ->getTemplateArgs().asArray());
+        }
+
+        return ret;
+    }
+
     bool ShouldRejectRecord(const clang::RecordDecl &decl, const clang::ASTContext &ctx, const VisitorParams &params, const PrintingPolicies &printing_policies)
     {
         if (ShouldRejectDeclaration(decl, ctx, params, printing_policies))
@@ -2157,8 +2226,9 @@ namespace mrbind
 
             log.Update("Confirmed");
 
-            // Reject non-instantiated templates. This is here rather than in `ShouldRejectRecord()` because that is also used by the instantiating visitor.
-            if (!decl->isCompleteDefinition())
+            // Reject non-instantiated templates, and those that aren't a part of the interface.
+            // This is here rather than in `ShouldRejectRecord()` because that is also used by the instantiating visitor.
+            if (!decl->isCompleteDefinition() || IsUnmentionedSpecialization(*decl, *params))
             {
                 params->nonrejected_class_stack.push_back(nullptr);
                 return false;
@@ -2918,6 +2988,8 @@ namespace mrbind
                 }
 
                 // Mark the parameter type.
+                if (MarkMentionedSpecializations(*params, p->getType()))
+                    need_another_iteration = true;
                 GetUnderlyingClassOrEnumType(*ci, p->getType(), [&](clang::TagDecl *subdecl)
                 {
                     if (!subdecl->isCompleteDefinitionRequired())
@@ -2933,6 +3005,8 @@ namespace mrbind
                 need_another_iteration = true;
 
             // Mark the return type.
+            if (MarkMentionedSpecializations(*params, decl->getReturnType()))
+                need_another_iteration = true;
             GetUnderlyingClassOrEnumType(*ci, decl->getReturnType(), [&](clang::TagDecl *subdecl)
             {
                 if (!subdecl->isCompleteDefinitionRequired())
@@ -2958,6 +3032,8 @@ namespace mrbind
             log.Update("Confirmed");
 
             // Mark the target.
+            if (MarkMentionedSpecializations(*params, decl->getUnderlyingType()))
+                need_another_iteration = true;
             GetUnderlyingClassOrEnumType(*ci, decl->getUnderlyingType(), [&](clang::TagDecl *subdecl)
             {
                 if (!subdecl->isCompleteDefinitionRequired())
@@ -3013,6 +3089,13 @@ namespace mrbind
                 return false;
             }
 
+            // Nothing mentions this yet. If something does later, we'll do another iteration.
+            if (IsUnmentionedSpecialization(*decl, *params))
+            {
+                params->nonrejected_class_stack.push_back(nullptr);
+                return false;
+            }
+
             if (
                 // If nobody asked for this class to be instantiated, reject it. Unless...
                 !decl->isCompleteDefinitionRequired() &&
@@ -3038,6 +3121,16 @@ namespace mrbind
                     need_another_iteration = true;
             }
 
+            // Mark the bases.
+            if (auto cxxdecl = llvm::dyn_cast<clang::CXXRecordDecl>(decl); cxxdecl && cxxdecl->hasDefinition())
+            {
+                for (const clang::CXXBaseSpecifier &base : cxxdecl->bases())
+                {
+                    if (base.getAccessSpecifier() == clang::AS_public && MarkMentionedSpecializations(*params, base.getType()))
+                        need_another_iteration = true;
+                }
+            }
+
             // Mark non-static data members as needing instantiation.
             // Normally they get instantiated automatically, but not if they are e.g. pointers.
             for (const clang::FieldDecl *field : decl->fields())
@@ -3045,6 +3138,8 @@ namespace mrbind
                 if (ShouldRejectRecordField(*field, *ci, *params, printing_policies))
                     continue;
 
+                if (MarkMentionedSpecializations(*params, field->getType()))
+                    need_another_iteration = true;
                 GetUnderlyingClassOrEnumType(*ci, field->getType(), [&](clang::TagDecl *subdecl)
                 {
                     if (!subdecl->isCompleteDefinitionRequired())
@@ -3062,6 +3157,8 @@ namespace mrbind
                 if (ShouldRejectRecordStaticDataMember(*var, *ci, *params, printing_policies))
                     continue;
 
+                if (MarkMentionedSpecializations(*params, var->getType()))
+                    need_another_iteration = true;
                 GetUnderlyingClassOrEnumType(*ci, var->getType(), [&](clang::TagDecl *subdecl)
                 {
                     if (!subdecl->isCompleteDefinitionRequired())
@@ -3742,6 +3839,14 @@ int main(int raw_argc, char **raw_argv)
                 .func = [&](mrbind::CommandLineParser::ArgSpan)
                 {
                     params.copy_inherited_members = true;
+                },
+            });
+
+            args_parser.AddFlag("--ignore-unmentioned-templates", {
+                .desc = "Don't emit implicitly instantiated class templates that aren't mentioned in the parsed interface: in function parameters and return types, public fields and bases, and typedefs. For example, those that are only used in function bodies or in private fields.",
+                .func = [&](mrbind::CommandLineParser::ArgSpan)
+                {
+                    params.ignore_unmentioned_templates = true;
                 },
             });
 
