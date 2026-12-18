@@ -726,9 +726,10 @@ MR_C_API MR_OverloadedOps_E *MR_OverloadedOps_E_DefaultConstruct(void);
 MR_C_API MR_OverloadedOps_E *MR_OverloadedOps_E_DefaultConstructArray(size_t num_elems);
 
 /// Constructs `MR::OverloadedOps::E` elementwise.
+/// Parameter `x` has a default argument: `0`, pass a null pointer to use it.
 /// Never returns null. Returns an instance allocated on the heap! Must call `MR_OverloadedOps_E_Destroy()` to free it when you're done using it.
 /// When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_OverloadedOps_E *MR_OverloadedOps_E_ConstructFrom(int x);
+MR_C_API MR_OverloadedOps_E *MR_OverloadedOps_E_ConstructFrom(const int *x);
 
 /// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 /// The reference to the parameter `ptr` might be preserved in the return value.
@@ -792,9 +793,10 @@ MR_C_API MR_OverloadedOps_F *MR_OverloadedOps_F_DefaultConstruct(void);
 MR_C_API MR_OverloadedOps_F *MR_OverloadedOps_F_DefaultConstructArray(size_t num_elems);
 
 /// Constructs `MR::OverloadedOps::F` elementwise.
+/// Parameter `x` has a default argument: `0`, pass a null pointer to use it.
 /// Never returns null. Returns an instance allocated on the heap! Must call `MR_OverloadedOps_F_Destroy()` to free it when you're done using it.
 /// When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_OverloadedOps_F *MR_OverloadedOps_F_ConstructFrom(int x);
+MR_C_API MR_OverloadedOps_F *MR_OverloadedOps_F_ConstructFrom(const int *x);
 
 /// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 /// The reference to the parameter `ptr` might be preserved in the return value.
@@ -863,9 +865,10 @@ MR_C_API MR_OverloadedOps_G *MR_OverloadedOps_G_DefaultConstruct(void);
 MR_C_API MR_OverloadedOps_G *MR_OverloadedOps_G_DefaultConstructArray(size_t num_elems);
 
 /// Constructs `MR::OverloadedOps::G` elementwise.
+/// Parameter `x` has a default argument: `0`, pass a null pointer to use it.
 /// Never returns null. Returns an instance allocated on the heap! Must call `MR_OverloadedOps_G_Destroy()` to free it when you're done using it.
 /// When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_OverloadedOps_G *MR_OverloadedOps_G_ConstructFrom(int x);
+MR_C_API MR_OverloadedOps_G *MR_OverloadedOps_G_ConstructFrom(const int *x);
 
 /// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 /// The reference to the parameter `ptr` might be preserved in the return value.

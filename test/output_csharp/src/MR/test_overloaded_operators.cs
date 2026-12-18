@@ -1713,10 +1713,12 @@ public static partial class MR
                 }
 
                 /// Constructs `MR::OverloadedOps::E` elementwise.
-                public unsafe Const_E(int x) : this(null, is_owning: true)
+                /// Parameter `x` defaults to `0`.
+                public unsafe Const_E(int? x = null) : this(null, is_owning: true)
                 {
                     MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_OverloadedOps_E_ConstructFrom(x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_OverloadedOps_E_ConstructFrom(x.HasValue ? &__deref_x : null);
                     MR.CS.Misc._Exceptions.ThrowIfNeeded();
                 }
 
@@ -1748,7 +1750,7 @@ public static partial class MR
                 extern static unsafe int __MR_C_compare_three_way_MR_OverloadedOps_E(_Underlying *_this, MR.CS.OverloadedOps.Const_E._Underlying *_1);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_E_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.OverloadedOps.E._Underlying *__MR_OverloadedOps_E_ConstructFrom(int x);
+                extern static unsafe MR.CS.OverloadedOps.E._Underlying *__MR_OverloadedOps_E_ConstructFrom(int *x);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_E_ConstructFromAnother", ExactSpelling = true)]
                 extern static unsafe MR.CS.OverloadedOps.E._Underlying *__MR_OverloadedOps_E_ConstructFromAnother(MR.CS.OverloadedOps.E._Underlying *_other);
@@ -1786,10 +1788,12 @@ public static partial class MR
                 }
 
                 /// Constructs `MR::OverloadedOps::E` elementwise.
-                public unsafe E(int x) : this(null, is_owning: true)
+                /// Parameter `x` defaults to `0`.
+                public unsafe E(int? x = null) : this(null, is_owning: true)
                 {
                     MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_OverloadedOps_E_ConstructFrom(x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_OverloadedOps_E_ConstructFrom(x.HasValue ? &__deref_x : null);
                     MR.CS.Misc._Exceptions.ThrowIfNeeded();
                 }
 
@@ -1822,7 +1826,7 @@ public static partial class MR
                 extern static unsafe MR.CS.OverloadedOps.E._Underlying *__MR_OverloadedOps_E_AssignFromAnother(_Underlying *_this, MR.CS.OverloadedOps.E._Underlying *_other);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_E_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.OverloadedOps.E._Underlying *__MR_OverloadedOps_E_ConstructFrom(int x);
+                extern static unsafe MR.CS.OverloadedOps.E._Underlying *__MR_OverloadedOps_E_ConstructFrom(int *x);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_E_ConstructFromAnother", ExactSpelling = true)]
                 extern static unsafe MR.CS.OverloadedOps.E._Underlying *__MR_OverloadedOps_E_ConstructFromAnother(MR.CS.OverloadedOps.E._Underlying *_other);
@@ -1901,10 +1905,12 @@ public static partial class MR
                 }
 
                 /// Constructs `MR::OverloadedOps::F` elementwise.
-                public unsafe Const_F(int x) : this(null, is_owning: true)
+                /// Parameter `x` defaults to `0`.
+                public unsafe Const_F(int? x = null) : this(null, is_owning: true)
                 {
                     MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_OverloadedOps_F_ConstructFrom(x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_OverloadedOps_F_ConstructFrom(x.HasValue ? &__deref_x : null);
                     MR.CS.Misc._Exceptions.ThrowIfNeeded();
                 }
 
@@ -1963,7 +1969,7 @@ public static partial class MR
                 extern static unsafe byte __MR_C_less_MR_OverloadedOps_F(MR.CS.OverloadedOps.Const_F._Underlying *_this, MR.CS.OverloadedOps.Const_F._Underlying *_1);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_F_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.OverloadedOps.F._Underlying *__MR_OverloadedOps_F_ConstructFrom(int x);
+                extern static unsafe MR.CS.OverloadedOps.F._Underlying *__MR_OverloadedOps_F_ConstructFrom(int *x);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_F_ConstructFromAnother", ExactSpelling = true)]
                 extern static unsafe MR.CS.OverloadedOps.F._Underlying *__MR_OverloadedOps_F_ConstructFromAnother(MR.CS.OverloadedOps.F._Underlying *_other);
@@ -2001,10 +2007,12 @@ public static partial class MR
                 }
 
                 /// Constructs `MR::OverloadedOps::F` elementwise.
-                public unsafe F(int x) : this(null, is_owning: true)
+                /// Parameter `x` defaults to `0`.
+                public unsafe F(int? x = null) : this(null, is_owning: true)
                 {
                     MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_OverloadedOps_F_ConstructFrom(x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_OverloadedOps_F_ConstructFrom(x.HasValue ? &__deref_x : null);
                     MR.CS.Misc._Exceptions.ThrowIfNeeded();
                 }
 
@@ -2037,7 +2045,7 @@ public static partial class MR
                 extern static unsafe MR.CS.OverloadedOps.F._Underlying *__MR_OverloadedOps_F_AssignFromAnother(_Underlying *_this, MR.CS.OverloadedOps.F._Underlying *_other);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_F_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.OverloadedOps.F._Underlying *__MR_OverloadedOps_F_ConstructFrom(int x);
+                extern static unsafe MR.CS.OverloadedOps.F._Underlying *__MR_OverloadedOps_F_ConstructFrom(int *x);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_F_ConstructFromAnother", ExactSpelling = true)]
                 extern static unsafe MR.CS.OverloadedOps.F._Underlying *__MR_OverloadedOps_F_ConstructFromAnother(MR.CS.OverloadedOps.F._Underlying *_other);
@@ -2116,10 +2124,12 @@ public static partial class MR
                 }
 
                 /// Constructs `MR::OverloadedOps::G` elementwise.
-                public unsafe Const_G(int x) : this(null, is_owning: true)
+                /// Parameter `x` defaults to `0`.
+                public unsafe Const_G(int? x = null) : this(null, is_owning: true)
                 {
                     MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_OverloadedOps_G_ConstructFrom(x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_OverloadedOps_G_ConstructFrom(x.HasValue ? &__deref_x : null);
                     MR.CS.Misc._Exceptions.ThrowIfNeeded();
                 }
 
@@ -2151,7 +2161,7 @@ public static partial class MR
                 extern static unsafe int __MR_C_compare_three_way_MR_OverloadedOps_G(_Underlying *_this, MR.CS.OverloadedOps.Const_G._Underlying *_1);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_G_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.OverloadedOps.G._Underlying *__MR_OverloadedOps_G_ConstructFrom(int x);
+                extern static unsafe MR.CS.OverloadedOps.G._Underlying *__MR_OverloadedOps_G_ConstructFrom(int *x);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_G_ConstructFromAnother", ExactSpelling = true)]
                 extern static unsafe MR.CS.OverloadedOps.G._Underlying *__MR_OverloadedOps_G_ConstructFromAnother(MR.CS.OverloadedOps.G._Underlying *_other);
@@ -2189,10 +2199,12 @@ public static partial class MR
                 }
 
                 /// Constructs `MR::OverloadedOps::G` elementwise.
-                public unsafe G(int x) : this(null, is_owning: true)
+                /// Parameter `x` defaults to `0`.
+                public unsafe G(int? x = null) : this(null, is_owning: true)
                 {
                     MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_OverloadedOps_G_ConstructFrom(x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_OverloadedOps_G_ConstructFrom(x.HasValue ? &__deref_x : null);
                     MR.CS.Misc._Exceptions.ThrowIfNeeded();
                 }
 
@@ -2225,7 +2237,7 @@ public static partial class MR
                 extern static unsafe MR.CS.OverloadedOps.G._Underlying *__MR_OverloadedOps_G_AssignFromAnother(_Underlying *_this, MR.CS.OverloadedOps.G._Underlying *_other);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_G_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.OverloadedOps.G._Underlying *__MR_OverloadedOps_G_ConstructFrom(int x);
+                extern static unsafe MR.CS.OverloadedOps.G._Underlying *__MR_OverloadedOps_G_ConstructFrom(int *x);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_G_ConstructFromAnother", ExactSpelling = true)]
                 extern static unsafe MR.CS.OverloadedOps.G._Underlying *__MR_OverloadedOps_G_ConstructFromAnother(MR.CS.OverloadedOps.G._Underlying *_other);

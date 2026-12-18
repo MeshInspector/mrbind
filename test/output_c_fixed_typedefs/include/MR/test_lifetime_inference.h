@@ -54,10 +54,11 @@ MR_C_API MR_LifetimeInference_A *MR_LifetimeInference_A_DefaultConstruct(void);
 MR_C_API MR_LifetimeInference_A *MR_LifetimeInference_A_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::LifetimeInference::A` elementwise.
+// Parameter `x` has a default argument: `42`, pass a null pointer to use it.
 // The reference to the parameter `x` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_LifetimeInference_A_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_LifetimeInference_A *MR_LifetimeInference_A_ConstructFrom(int32_t x);
+MR_C_API MR_LifetimeInference_A *MR_LifetimeInference_A_ConstructFrom(const int32_t *x);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -135,10 +136,11 @@ MR_C_API MR_LifetimeInference_B *MR_LifetimeInference_B_DefaultConstruct(void);
 MR_C_API MR_LifetimeInference_B *MR_LifetimeInference_B_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::LifetimeInference::B` elementwise.
+// Parameter `x` has a default argument: `42`, pass a null pointer to use it.
 // The reference to the parameter `x` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_LifetimeInference_B_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_LifetimeInference_B *MR_LifetimeInference_B_ConstructFrom(int32_t x);
+MR_C_API MR_LifetimeInference_B *MR_LifetimeInference_B_ConstructFrom(const int32_t *x);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.

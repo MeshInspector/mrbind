@@ -38,11 +38,13 @@ MR_UnmentionedTemplates_Inner_float *MR_UnmentionedTemplates_Inner_float_Default
     ) // MRBINDC_TRY
 }
 
-MR_UnmentionedTemplates_Inner_float *MR_UnmentionedTemplates_Inner_float_ConstructFrom(float value)
+MR_UnmentionedTemplates_Inner_float *MR_UnmentionedTemplates_Inner_float_ConstructFrom(const float *value)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace UnmentionedTemplates;
     return (MR_UnmentionedTemplates_Inner_float *)new MR::UnmentionedTemplates::Inner<float>(MR::UnmentionedTemplates::Inner<float>{
-        value
+        (value ? *value : static_cast<float>(float{}))
     });
     ) // MRBINDC_TRY
 }
@@ -122,11 +124,13 @@ MR_UnmentionedTemplates_Inner_char *MR_UnmentionedTemplates_Inner_char_DefaultCo
     ) // MRBINDC_TRY
 }
 
-MR_UnmentionedTemplates_Inner_char *MR_UnmentionedTemplates_Inner_char_ConstructFrom(char value)
+MR_UnmentionedTemplates_Inner_char *MR_UnmentionedTemplates_Inner_char_ConstructFrom(const char *value)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace UnmentionedTemplates;
     return (MR_UnmentionedTemplates_Inner_char *)new MR::UnmentionedTemplates::Inner<char>(MR::UnmentionedTemplates::Inner<char>{
-        value
+        (value ? *value : static_cast<char>(char{}))
     });
     ) // MRBINDC_TRY
 }
@@ -206,11 +210,13 @@ MR_UnmentionedTemplates_Inner_short *MR_UnmentionedTemplates_Inner_short_Default
     ) // MRBINDC_TRY
 }
 
-MR_UnmentionedTemplates_Inner_short *MR_UnmentionedTemplates_Inner_short_ConstructFrom(short value)
+MR_UnmentionedTemplates_Inner_short *MR_UnmentionedTemplates_Inner_short_ConstructFrom(const short *value)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace UnmentionedTemplates;
     return (MR_UnmentionedTemplates_Inner_short *)new MR::UnmentionedTemplates::Inner<short>(MR::UnmentionedTemplates::Inner<short>{
-        value
+        (value ? *value : static_cast<short>(short{}))
     });
     ) // MRBINDC_TRY
 }
@@ -290,11 +296,13 @@ MR_UnmentionedTemplates_Inner_double *MR_UnmentionedTemplates_Inner_double_Defau
     ) // MRBINDC_TRY
 }
 
-MR_UnmentionedTemplates_Inner_double *MR_UnmentionedTemplates_Inner_double_ConstructFrom(double value)
+MR_UnmentionedTemplates_Inner_double *MR_UnmentionedTemplates_Inner_double_ConstructFrom(const double *value)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace UnmentionedTemplates;
     return (MR_UnmentionedTemplates_Inner_double *)new MR::UnmentionedTemplates::Inner<double>(MR::UnmentionedTemplates::Inner<double>{
-        value
+        (value ? *value : static_cast<double>(double{}))
     });
     ) // MRBINDC_TRY
 }
@@ -458,11 +466,13 @@ MR_UnmentionedTemplates_Base_float *MR_UnmentionedTemplates_Base_float_DefaultCo
     ) // MRBINDC_TRY
 }
 
-MR_UnmentionedTemplates_Base_float *MR_UnmentionedTemplates_Base_float_ConstructFrom(float base_value)
+MR_UnmentionedTemplates_Base_float *MR_UnmentionedTemplates_Base_float_ConstructFrom(const float *base_value)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace UnmentionedTemplates;
     return (MR_UnmentionedTemplates_Base_float *)new MR::UnmentionedTemplates::Base<float>(MR::UnmentionedTemplates::Base<float>{
-        base_value
+        (base_value ? *base_value : static_cast<float>(float{}))
     });
     ) // MRBINDC_TRY
 }
@@ -953,11 +963,13 @@ MR_UnmentionedTemplates_InMemberPointer_int *MR_UnmentionedTemplates_InMemberPoi
     ) // MRBINDC_TRY
 }
 
-MR_UnmentionedTemplates_InMemberPointer_int *MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(int value)
+MR_UnmentionedTemplates_InMemberPointer_int *MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(const int *value)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace UnmentionedTemplates;
     return (MR_UnmentionedTemplates_InMemberPointer_int *)new MR::UnmentionedTemplates::InMemberPointer<int>(MR::UnmentionedTemplates::InMemberPointer<int>{
-        value
+        (value ? *value : static_cast<int>(int{}))
     });
     ) // MRBINDC_TRY
 }
@@ -1037,11 +1049,13 @@ MR_UnmentionedTemplates_InUsingCtor_int *MR_UnmentionedTemplates_InUsingCtor_int
     ) // MRBINDC_TRY
 }
 
-MR_UnmentionedTemplates_InUsingCtor_int *MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(int value)
+MR_UnmentionedTemplates_InUsingCtor_int *MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(const int *value)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace UnmentionedTemplates;
     return (MR_UnmentionedTemplates_InUsingCtor_int *)new MR::UnmentionedTemplates::InUsingCtor<int>(MR::UnmentionedTemplates::InUsingCtor<int>{
-        value
+        (value ? *value : static_cast<int>(int{}))
     });
     ) // MRBINDC_TRY
 }
@@ -1121,11 +1135,13 @@ MR_UnmentionedTemplates_InUsingMethod_int *MR_UnmentionedTemplates_InUsingMethod
     ) // MRBINDC_TRY
 }
 
-MR_UnmentionedTemplates_InUsingMethod_int *MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(int value)
+MR_UnmentionedTemplates_InUsingMethod_int *MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(const int *value)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace UnmentionedTemplates;
     return (MR_UnmentionedTemplates_InUsingMethod_int *)new MR::UnmentionedTemplates::InUsingMethod<int>(MR::UnmentionedTemplates::InUsingMethod<int>{
-        value
+        (value ? *value : static_cast<int>(int{}))
     });
     ) // MRBINDC_TRY
 }
@@ -1205,11 +1221,13 @@ MR_UnmentionedTemplates_InUsingField_int *MR_UnmentionedTemplates_InUsingField_i
     ) // MRBINDC_TRY
 }
 
-MR_UnmentionedTemplates_InUsingField_int *MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(int value)
+MR_UnmentionedTemplates_InUsingField_int *MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(const int *value)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace UnmentionedTemplates;
     return (MR_UnmentionedTemplates_InUsingField_int *)new MR::UnmentionedTemplates::InUsingField<int>(MR::UnmentionedTemplates::InUsingField<int>{
-        value
+        (value ? *value : static_cast<int>(int{}))
     });
     ) // MRBINDC_TRY
 }
@@ -1289,11 +1307,13 @@ MR_UnmentionedTemplates_InUsingStaticVar_int *MR_UnmentionedTemplates_InUsingSta
     ) // MRBINDC_TRY
 }
 
-MR_UnmentionedTemplates_InUsingStaticVar_int *MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(int value)
+MR_UnmentionedTemplates_InUsingStaticVar_int *MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(const int *value)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace UnmentionedTemplates;
     return (MR_UnmentionedTemplates_InUsingStaticVar_int *)new MR::UnmentionedTemplates::InUsingStaticVar<int>(MR::UnmentionedTemplates::InUsingStaticVar<int>{
-        value
+        (value ? *value : static_cast<int>(int{}))
     });
     ) // MRBINDC_TRY
 }

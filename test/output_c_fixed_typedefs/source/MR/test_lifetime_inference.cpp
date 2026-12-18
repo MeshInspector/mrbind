@@ -36,10 +36,10 @@ MR_LifetimeInference_A *MR_LifetimeInference_A_DefaultConstructArray(size_t num_
     return (MR_LifetimeInference_A *)(new MR::LifetimeInference::A[num_elems]{});
 }
 
-MR_LifetimeInference_A *MR_LifetimeInference_A_ConstructFrom(int32_t x)
+MR_LifetimeInference_A *MR_LifetimeInference_A_ConstructFrom(const int32_t *x)
 {
     return (MR_LifetimeInference_A *)new MR::LifetimeInference::A(MR::LifetimeInference::A{
-        x
+        (x ? *x : static_cast<int32_t>(42))
     });
 }
 
@@ -126,10 +126,10 @@ MR_LifetimeInference_B *MR_LifetimeInference_B_DefaultConstructArray(size_t num_
     return (MR_LifetimeInference_B *)(new MR::LifetimeInference::B[num_elems]{});
 }
 
-MR_LifetimeInference_B *MR_LifetimeInference_B_ConstructFrom(int32_t x)
+MR_LifetimeInference_B *MR_LifetimeInference_B_ConstructFrom(const int32_t *x)
 {
     return (MR_LifetimeInference_B *)new MR::LifetimeInference::B(MR::LifetimeInference::B{
-        x
+        (x ? *x : static_cast<int32_t>(42))
     });
 }
 

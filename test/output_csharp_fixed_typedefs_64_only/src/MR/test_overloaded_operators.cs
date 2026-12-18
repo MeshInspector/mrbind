@@ -1572,12 +1572,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::OverloadedOps::E` elementwise.
+                /// Parameter `x` defaults to `0`.
                 /// </summary>
-                public unsafe Const_E(int x) : this(null, is_owning: true)
+                public unsafe Const_E(int? x = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_E_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.OverloadedOps.E._Underlying *__MR_OverloadedOps_E_ConstructFrom(int x);
-                    _UnderlyingPtr = __MR_OverloadedOps_E_ConstructFrom(x);
+                    extern static unsafe MR.CS.OverloadedOps.E._Underlying *__MR_OverloadedOps_E_ConstructFrom(int *x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_OverloadedOps_E_ConstructFrom(x.HasValue ? &__deref_x : null);
                     _FinalizeFields();
                 }
 
@@ -1640,12 +1642,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::OverloadedOps::E` elementwise.
+                /// Parameter `x` defaults to `0`.
                 /// </summary>
-                public unsafe E(int x) : this(null, is_owning: true)
+                public unsafe E(int? x = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_E_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.OverloadedOps.E._Underlying *__MR_OverloadedOps_E_ConstructFrom(int x);
-                    _UnderlyingPtr = __MR_OverloadedOps_E_ConstructFrom(x);
+                    extern static unsafe MR.CS.OverloadedOps.E._Underlying *__MR_OverloadedOps_E_ConstructFrom(int *x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_OverloadedOps_E_ConstructFrom(x.HasValue ? &__deref_x : null);
                     _FinalizeFields();
                 }
 
@@ -1773,12 +1777,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::OverloadedOps::F` elementwise.
+                /// Parameter `x` defaults to `0`.
                 /// </summary>
-                public unsafe Const_F(int x) : this(null, is_owning: true)
+                public unsafe Const_F(int? x = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_F_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.OverloadedOps.F._Underlying *__MR_OverloadedOps_F_ConstructFrom(int x);
-                    _UnderlyingPtr = __MR_OverloadedOps_F_ConstructFrom(x);
+                    extern static unsafe MR.CS.OverloadedOps.F._Underlying *__MR_OverloadedOps_F_ConstructFrom(int *x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_OverloadedOps_F_ConstructFrom(x.HasValue ? &__deref_x : null);
                     _FinalizeFields();
                 }
 
@@ -1866,12 +1872,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::OverloadedOps::F` elementwise.
+                /// Parameter `x` defaults to `0`.
                 /// </summary>
-                public unsafe F(int x) : this(null, is_owning: true)
+                public unsafe F(int? x = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_F_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.OverloadedOps.F._Underlying *__MR_OverloadedOps_F_ConstructFrom(int x);
-                    _UnderlyingPtr = __MR_OverloadedOps_F_ConstructFrom(x);
+                    extern static unsafe MR.CS.OverloadedOps.F._Underlying *__MR_OverloadedOps_F_ConstructFrom(int *x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_OverloadedOps_F_ConstructFrom(x.HasValue ? &__deref_x : null);
                     _FinalizeFields();
                 }
 
@@ -1999,12 +2007,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::OverloadedOps::G` elementwise.
+                /// Parameter `x` defaults to `0`.
                 /// </summary>
-                public unsafe Const_G(int x) : this(null, is_owning: true)
+                public unsafe Const_G(int? x = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_G_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.OverloadedOps.G._Underlying *__MR_OverloadedOps_G_ConstructFrom(int x);
-                    _UnderlyingPtr = __MR_OverloadedOps_G_ConstructFrom(x);
+                    extern static unsafe MR.CS.OverloadedOps.G._Underlying *__MR_OverloadedOps_G_ConstructFrom(int *x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_OverloadedOps_G_ConstructFrom(x.HasValue ? &__deref_x : null);
                     _FinalizeFields();
                 }
 
@@ -2067,12 +2077,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::OverloadedOps::G` elementwise.
+                /// Parameter `x` defaults to `0`.
                 /// </summary>
-                public unsafe G(int x) : this(null, is_owning: true)
+                public unsafe G(int? x = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_OverloadedOps_G_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.OverloadedOps.G._Underlying *__MR_OverloadedOps_G_ConstructFrom(int x);
-                    _UnderlyingPtr = __MR_OverloadedOps_G_ConstructFrom(x);
+                    extern static unsafe MR.CS.OverloadedOps.G._Underlying *__MR_OverloadedOps_G_ConstructFrom(int *x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_OverloadedOps_G_ConstructFrom(x.HasValue ? &__deref_x : null);
                     _FinalizeFields();
                 }
 

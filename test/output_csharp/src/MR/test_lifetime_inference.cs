@@ -41,10 +41,12 @@ public static partial class MR
                 }
 
                 /// Constructs `MR::LifetimeInference::A` elementwise.
-                public unsafe Const_A(int x) : this(null, is_owning: true)
+                /// Parameter `x` defaults to `42`.
+                public unsafe Const_A(int? x = null) : this(null, is_owning: true)
                 {
                     MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_LifetimeInference_A_ConstructFrom(x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_LifetimeInference_A_ConstructFrom(x.HasValue ? &__deref_x : null);
                     MR.CS.Misc._Exceptions.ThrowIfNeeded();
                 }
 
@@ -63,7 +65,7 @@ public static partial class MR
                 // DllImport:
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_LifetimeInference_A_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.LifetimeInference.A._Underlying *__MR_LifetimeInference_A_ConstructFrom(int x);
+                extern static unsafe MR.CS.LifetimeInference.A._Underlying *__MR_LifetimeInference_A_ConstructFrom(int *x);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_LifetimeInference_A_ConstructFromAnother", ExactSpelling = true)]
                 extern static unsafe MR.CS.LifetimeInference.A._Underlying *__MR_LifetimeInference_A_ConstructFromAnother(MR.CS.LifetimeInference.A._Underlying *_other);
@@ -165,10 +167,12 @@ public static partial class MR
                 }
 
                 /// Constructs `MR::LifetimeInference::A` elementwise.
-                public unsafe A(int x) : this(null, is_owning: true)
+                /// Parameter `x` defaults to `42`.
+                public unsafe A(int? x = null) : this(null, is_owning: true)
                 {
                     MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_LifetimeInference_A_ConstructFrom(x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_LifetimeInference_A_ConstructFrom(x.HasValue ? &__deref_x : null);
                     MR.CS.Misc._Exceptions.ThrowIfNeeded();
                 }
 
@@ -219,7 +223,7 @@ public static partial class MR
                 extern static unsafe MR.CS.LifetimeInference.A._Underlying *__MR_LifetimeInference_A_AssignFromAnother(_Underlying *_this, MR.CS.LifetimeInference.A._Underlying *_other);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_LifetimeInference_A_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.LifetimeInference.A._Underlying *__MR_LifetimeInference_A_ConstructFrom(int x);
+                extern static unsafe MR.CS.LifetimeInference.A._Underlying *__MR_LifetimeInference_A_ConstructFrom(int *x);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_LifetimeInference_A_ConstructFromAnother", ExactSpelling = true)]
                 extern static unsafe MR.CS.LifetimeInference.A._Underlying *__MR_LifetimeInference_A_ConstructFromAnother(MR.CS.LifetimeInference.A._Underlying *_other);
@@ -304,10 +308,12 @@ public static partial class MR
                 }
 
                 /// Constructs `MR::LifetimeInference::B` elementwise.
-                public unsafe Const_B(int x) : this(null, is_owning: true)
+                /// Parameter `x` defaults to `42`.
+                public unsafe Const_B(int? x = null) : this(null, is_owning: true)
                 {
                     MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_LifetimeInference_B_ConstructFrom(x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_LifetimeInference_B_ConstructFrom(x.HasValue ? &__deref_x : null);
                     MR.CS.Misc._Exceptions.ThrowIfNeeded();
                 }
 
@@ -326,7 +332,7 @@ public static partial class MR
                 // DllImport:
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_LifetimeInference_B_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.LifetimeInference.B._Underlying *__MR_LifetimeInference_B_ConstructFrom(int x);
+                extern static unsafe MR.CS.LifetimeInference.B._Underlying *__MR_LifetimeInference_B_ConstructFrom(int *x);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_LifetimeInference_B_ConstructFromAnother", ExactSpelling = true)]
                 extern static unsafe MR.CS.LifetimeInference.B._Underlying *__MR_LifetimeInference_B_ConstructFromAnother(MR.CS.LifetimeInference.B._Underlying *_other);
@@ -428,10 +434,12 @@ public static partial class MR
                 }
 
                 /// Constructs `MR::LifetimeInference::B` elementwise.
-                public unsafe B(int x) : this(null, is_owning: true)
+                /// Parameter `x` defaults to `42`.
+                public unsafe B(int? x = null) : this(null, is_owning: true)
                 {
                     MR.CS.Misc._Exceptions.Prepare();
-                    _UnderlyingPtr = __MR_LifetimeInference_B_ConstructFrom(x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_LifetimeInference_B_ConstructFrom(x.HasValue ? &__deref_x : null);
                     MR.CS.Misc._Exceptions.ThrowIfNeeded();
                 }
 
@@ -464,7 +472,7 @@ public static partial class MR
                 extern static unsafe MR.CS.LifetimeInference.B._Underlying *__MR_LifetimeInference_B_AssignFromAnother(_Underlying *_this, MR.CS.LifetimeInference.B._Underlying *_other);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_LifetimeInference_B_ConstructFrom", ExactSpelling = true)]
-                extern static unsafe MR.CS.LifetimeInference.B._Underlying *__MR_LifetimeInference_B_ConstructFrom(int x);
+                extern static unsafe MR.CS.LifetimeInference.B._Underlying *__MR_LifetimeInference_B_ConstructFrom(int *x);
 
                 [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_LifetimeInference_B_ConstructFromAnother", ExactSpelling = true)]
                 extern static unsafe MR.CS.LifetimeInference.B._Underlying *__MR_LifetimeInference_B_ConstructFromAnother(MR.CS.LifetimeInference.B._Underlying *_other);

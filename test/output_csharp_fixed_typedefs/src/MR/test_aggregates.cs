@@ -1433,6 +1433,1337 @@ public static partial class MR
                 public _InOptConst_E(Const_E value) {Opt = value;}
                 public static implicit operator _InOptConst_E(Const_E value) {return new(value);}
             }
+
+            // Default member initializers become default arguments of the elementwise constructor.
+            public enum Color : int
+            {
+                Red = 0,
+                Green = 1,
+            }
+
+            /// <summary>
+            /// Generated from class `MR::Aggregates::F`.
+            /// This is the const half of the class.
+            /// </summary>
+            public class Const_F : MR.CS.Misc.Object<Const_F>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    __MR_Aggregates_F_Destroy(_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~Const_F() {Dispose(false);}
+
+                public unsafe int a => *__ref_storage_a;
+                private protected unsafe int *__ref_storage_a;
+
+                public unsafe int b => *__ref_storage_b;
+                private protected unsafe int *__ref_storage_b;
+
+                public unsafe float c => *__ref_storage_c;
+                private protected unsafe float *__ref_storage_c;
+
+                public unsafe MR.CS.Std.Const_String d {get; private protected set;}
+
+                public unsafe MR.CS.Aggregates.Color e => *__ref_storage_e;
+                private protected unsafe MR.CS.Aggregates.Color *__ref_storage_e;
+
+                public unsafe int f => *__ref_storage_f;
+                private protected unsafe int *__ref_storage_f;
+
+                public unsafe MR.CS.Std.Const_String g {get; private protected set;}
+
+                public unsafe int h => *__ref_storage_h;
+                private protected unsafe int *__ref_storage_h;
+
+                /// <summary>
+                /// Constructors call this at the end to initialize class fields.
+                /// </summary>
+                protected unsafe void _FinalizeFields()
+                {
+                    { // a (ref)
+                        this.__ref_storage_a = __MR_Aggregates_F_Get_a(_UnderlyingPtr);
+                    }
+
+                    { // b (ref)
+                        this.__ref_storage_b = __MR_Aggregates_F_Get_b(_UnderlyingPtr);
+                    }
+
+                    { // c (ref)
+                        this.__ref_storage_c = __MR_Aggregates_F_Get_c(_UnderlyingPtr);
+                    }
+
+                    { // d
+                        this.d = new(__MR_Aggregates_F_Get_d(_UnderlyingPtr), is_owning: false);
+                        this.d._KeepAliveEnclosingObject = this;
+                    }
+
+                    { // e (ref)
+                        this.__ref_storage_e = __MR_Aggregates_F_Get_e(_UnderlyingPtr);
+                    }
+
+                    { // f (ref)
+                        this.__ref_storage_f = __MR_Aggregates_F_Get_f(_UnderlyingPtr);
+                    }
+
+                    { // g
+                        this.g = new(__MR_Aggregates_F_Get_g(_UnderlyingPtr), is_owning: false);
+                        this.g._KeepAliveEnclosingObject = this;
+                    }
+
+                    { // h (ref)
+                        this.__ref_storage_h = __MR_Aggregates_F_Get_h(_UnderlyingPtr);
+                    }
+                }
+
+                // Don't warn about some fields remaining conditionally uninitialized. We initialize them later.
+                #pragma warning disable CS8618
+                internal unsafe Const_F(_Underlying *ptr, bool is_owning) : base(is_owning)
+                {
+                    _UnderlyingPtr = ptr;
+                    if (ptr is not null)
+                        _FinalizeFields();
+                }
+                #pragma warning restore CS8618
+
+                /// <summary>
+                /// Constructs an empty (default-constructed) instance.
+                /// </summary>
+                public unsafe Const_F() : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_F_DefaultConstruct();
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Constructs `MR::Aggregates::F` elementwise.
+                /// Parameter `b` defaults to `2`.
+                /// Parameter `c` defaults to `3.5f`.
+                /// Parameter `d` defaults to `&quot;hi&quot;`.
+                /// Parameter `e` defaults to `MR::Aggregates::Color::green`.
+                /// Parameter `f` defaults to `MR::Aggregates::defaultCount`.
+                /// Parameter `g` defaults to `{&quot;x&quot;}`.
+                /// Parameter `h` defaults to `{}`.
+                /// </summary>
+                public unsafe Const_F(int a, int? b = null, float? c = null, MR.CS.Misc.ReadOnlyCharSpanOpt d = new(), MR.CS.Aggregates.Color? e = null, int? f = null, MR.CS.Misc.ReadOnlyCharSpanOpt g = new(), int? h = null) : this(null, is_owning: true)
+                {
+                    byte[] __bytes_d;
+                    int __len_d = 0;
+                    if (d.HasValue)
+                    {
+                        __bytes_d = new byte[System.Text.Encoding.UTF8.GetMaxByteCount(d.Value.Length)];
+                        __len_d = System.Text.Encoding.UTF8.GetBytes(d.Value, __bytes_d);
+                    }
+                    fixed (byte *__ptr_d = __bytes_d)
+                    {
+                        byte[] __bytes_g;
+                        int __len_g = 0;
+                        if (g.HasValue)
+                        {
+                            __bytes_g = new byte[System.Text.Encoding.UTF8.GetMaxByteCount(g.Value.Length)];
+                            __len_g = System.Text.Encoding.UTF8.GetBytes(g.Value, __bytes_g);
+                        }
+                        fixed (byte *__ptr_g = __bytes_g)
+                        {
+                            int __deref_b = b.GetValueOrDefault();
+                            float __deref_c = c.GetValueOrDefault();
+                            MR.CS.Aggregates.Color __deref_e = e.GetValueOrDefault();
+                            int __deref_f = f.GetValueOrDefault();
+                            int __deref_h = h.GetValueOrDefault();
+                            _UnderlyingPtr = __MR_Aggregates_F_ConstructFrom(a, b.HasValue ? &__deref_b : null, c.HasValue ? &__deref_c : null, d.HasValue ? __ptr_d : null, d.HasValue ? __ptr_d + __len_d : null, e.HasValue ? &__deref_e : null, f.HasValue ? &__deref_f : null, g.HasValue ? __ptr_g : null, g.HasValue ? __ptr_g + __len_g : null, h.HasValue ? &__deref_h : null);
+                            _FinalizeFields();
+                        }
+                    }
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::F::F`.
+                /// </summary>
+                public unsafe Const_F(MR.CS.Aggregates._ByValue_F _other) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_F_ConstructFromAnother(_other.PassByMode, _other.Value is not null ? _other.Value._UnderlyingPtr : null);
+                    if (_other.Value is not null) _KeepAlive(_other.Value);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::F::F`.
+                /// </summary>
+                public Const_F(Const_F _other) : this(new _ByValue_F(_other)) {}
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::F::F`.
+                /// </summary>
+                public Const_F(F _other) : this((Const_F)_other) {}
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.F._Underlying *__MR_Aggregates_F_ConstructFrom(int a, int *b, float *c, byte *d, byte *d_end, MR.CS.Aggregates.Color *e, int *f, byte *g, byte *g_end, int *h);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.F._Underlying *__MR_Aggregates_F_ConstructFromAnother(MR.CS.Misc._PassBy _other_pass_by, MR.CS.Aggregates.F._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.F._Underlying *__MR_Aggregates_F_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_Destroy", ExactSpelling = true)]
+                extern static unsafe void __MR_Aggregates_F_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_Get_a", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_F_Get_a(MR.CS.Aggregates.Const_F._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_Get_b", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_F_Get_b(MR.CS.Aggregates.Const_F._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_Get_c", ExactSpelling = true)]
+                extern static unsafe float *__MR_Aggregates_F_Get_c(MR.CS.Aggregates.Const_F._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_Get_d", ExactSpelling = true)]
+                extern static unsafe MR.CS.Std.Const_String._Underlying *__MR_Aggregates_F_Get_d(MR.CS.Aggregates.Const_F._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_Get_e", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.Color *__MR_Aggregates_F_Get_e(MR.CS.Aggregates.Const_F._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_Get_f", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_F_Get_f(MR.CS.Aggregates.Const_F._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_Get_g", ExactSpelling = true)]
+                extern static unsafe MR.CS.Std.Const_String._Underlying *__MR_Aggregates_F_Get_g(MR.CS.Aggregates.Const_F._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_Get_h", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_F_Get_h(MR.CS.Aggregates.Const_F._Underlying *_this);
+            }
+
+            /// <summary>
+            /// Generated from class `MR::Aggregates::F`.
+            /// This is the non-const half of the class.
+            /// </summary>
+            public class F : Const_F
+            {
+                public new unsafe ref int a => ref *__ref_storage_a;
+
+                public new unsafe ref int b => ref *__ref_storage_b;
+
+                public new unsafe ref float c => ref *__ref_storage_c;
+
+                public new unsafe MR.CS.Std.String d {get; private protected set;}
+
+                public new unsafe ref MR.CS.Aggregates.Color e => ref *__ref_storage_e;
+
+                public new unsafe ref int f => ref *__ref_storage_f;
+
+                public new unsafe MR.CS.Std.String g {get; private protected set;}
+
+                public new unsafe ref int h => ref *__ref_storage_h;
+
+                /// <summary>
+                /// Constructors call this at the end to initialize class fields.
+                /// </summary>
+                protected new unsafe void _FinalizeFields()
+                {
+                    base._FinalizeFields();
+
+                    { // d
+                        this.d = new(__MR_Aggregates_F_GetMutable_d(_UnderlyingPtr), is_owning: false);
+                        this.d._KeepAliveEnclosingObject = this;
+                    }
+
+                    { // g
+                        this.g = new(__MR_Aggregates_F_GetMutable_g(_UnderlyingPtr), is_owning: false);
+                        this.g._KeepAliveEnclosingObject = this;
+                    }
+                }
+
+                // Don't warn about some fields remaining conditionally uninitialized. We initialize them later.
+                #pragma warning disable CS8618
+                internal unsafe F(_Underlying *ptr, bool is_owning) : base(ptr, is_owning)
+                {
+                    if (ptr is not null)
+                        _FinalizeFields();
+                }
+                #pragma warning restore CS8618
+
+                /// <summary>
+                /// Constructs an empty (default-constructed) instance.
+                /// </summary>
+                public unsafe F() : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_F_DefaultConstruct();
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Constructs `MR::Aggregates::F` elementwise.
+                /// Parameter `b` defaults to `2`.
+                /// Parameter `c` defaults to `3.5f`.
+                /// Parameter `d` defaults to `&quot;hi&quot;`.
+                /// Parameter `e` defaults to `MR::Aggregates::Color::green`.
+                /// Parameter `f` defaults to `MR::Aggregates::defaultCount`.
+                /// Parameter `g` defaults to `{&quot;x&quot;}`.
+                /// Parameter `h` defaults to `{}`.
+                /// </summary>
+                public unsafe F(int a, int? b = null, float? c = null, MR.CS.Misc.ReadOnlyCharSpanOpt d = new(), MR.CS.Aggregates.Color? e = null, int? f = null, MR.CS.Misc.ReadOnlyCharSpanOpt g = new(), int? h = null) : this(null, is_owning: true)
+                {
+                    byte[] __bytes_d;
+                    int __len_d = 0;
+                    if (d.HasValue)
+                    {
+                        __bytes_d = new byte[System.Text.Encoding.UTF8.GetMaxByteCount(d.Value.Length)];
+                        __len_d = System.Text.Encoding.UTF8.GetBytes(d.Value, __bytes_d);
+                    }
+                    fixed (byte *__ptr_d = __bytes_d)
+                    {
+                        byte[] __bytes_g;
+                        int __len_g = 0;
+                        if (g.HasValue)
+                        {
+                            __bytes_g = new byte[System.Text.Encoding.UTF8.GetMaxByteCount(g.Value.Length)];
+                            __len_g = System.Text.Encoding.UTF8.GetBytes(g.Value, __bytes_g);
+                        }
+                        fixed (byte *__ptr_g = __bytes_g)
+                        {
+                            int __deref_b = b.GetValueOrDefault();
+                            float __deref_c = c.GetValueOrDefault();
+                            MR.CS.Aggregates.Color __deref_e = e.GetValueOrDefault();
+                            int __deref_f = f.GetValueOrDefault();
+                            int __deref_h = h.GetValueOrDefault();
+                            _UnderlyingPtr = __MR_Aggregates_F_ConstructFrom(a, b.HasValue ? &__deref_b : null, c.HasValue ? &__deref_c : null, d.HasValue ? __ptr_d : null, d.HasValue ? __ptr_d + __len_d : null, e.HasValue ? &__deref_e : null, f.HasValue ? &__deref_f : null, g.HasValue ? __ptr_g : null, g.HasValue ? __ptr_g + __len_g : null, h.HasValue ? &__deref_h : null);
+                            _FinalizeFields();
+                        }
+                    }
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::F::F`.
+                /// </summary>
+                public unsafe F(MR.CS.Aggregates._ByValue_F _other) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_F_ConstructFromAnother(_other.PassByMode, _other.Value is not null ? _other.Value._UnderlyingPtr : null);
+                    if (_other.Value is not null) _KeepAlive(_other.Value);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::F::F`.
+                /// </summary>
+                public F(Const_F _other) : this(new _ByValue_F(_other)) {}
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::F::F`.
+                /// </summary>
+                public F(F _other) : this((Const_F)_other) {}
+
+                /// <summary>
+                /// Generated from method `MR::Aggregates::F::operator=`.
+                /// </summary>
+                public unsafe MR.CS.Aggregates.F assign(MR.CS.Aggregates._ByValue_F _other)
+                {
+                    _DiscardKeepAlive();
+                    if (_other.Value is not null) _KeepAlive(_other.Value);
+                    return new(__MR_Aggregates_F_AssignFromAnother(_UnderlyingPtr, _other.PassByMode, _other.Value is not null ? _other.Value._UnderlyingPtr : null), is_owning: false);
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_AssignFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.F._Underlying *__MR_Aggregates_F_AssignFromAnother(_Underlying *_this, MR.CS.Misc._PassBy _other_pass_by, MR.CS.Aggregates.F._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.F._Underlying *__MR_Aggregates_F_ConstructFrom(int a, int *b, float *c, byte *d, byte *d_end, MR.CS.Aggregates.Color *e, int *f, byte *g, byte *g_end, int *h);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.F._Underlying *__MR_Aggregates_F_ConstructFromAnother(MR.CS.Misc._PassBy _other_pass_by, MR.CS.Aggregates.F._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.F._Underlying *__MR_Aggregates_F_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_GetMutable_d", ExactSpelling = true)]
+                extern static unsafe MR.CS.Std.String._Underlying *__MR_Aggregates_F_GetMutable_d(MR.CS.Aggregates.F._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_F_GetMutable_g", ExactSpelling = true)]
+                extern static unsafe MR.CS.Std.String._Underlying *__MR_Aggregates_F_GetMutable_g(MR.CS.Aggregates.F._Underlying *_this);
+            }
+
+            /// <summary>
+            /// This is used as a function parameter when the underlying function receives `F` by value.
+            /// Usage:
+            /// * Pass `new()` to default-construct the instance.
+            /// * Pass an instance of `F`/`Const_F` to copy it into the function.
+            /// * Pass `Move(instance)` to move it into the function. This is a more efficient form of copying that might invalidate the input object.
+            ///   Be careful if your input isn&apos;t a unique reference to this object.
+            /// * Pass `null` to use the default argument, assuming the parameter has a default argument (has `?` in the type).
+            /// </summary>
+            public class _ByValue_F
+            {
+                #pragma warning disable CS0649
+                internal readonly Const_F? Value;
+                #pragma warning restore CS0649
+                internal readonly MR.CS.Misc._PassBy PassByMode;
+                public _ByValue_F() {PassByMode = MR.CS.Misc._PassBy.default_construct;}
+                public _ByValue_F(Const_F new_value) {Value = new_value; PassByMode = MR.CS.Misc._PassBy.copy;}
+                public static implicit operator _ByValue_F(Const_F arg) {return new(arg);}
+                public _ByValue_F(MR.CS.Misc._Moved<F> moved) {Value = moved.Value; PassByMode = MR.CS.Misc._PassBy.move;}
+                public static implicit operator _ByValue_F(MR.CS.Misc._Moved<F> arg) {return new(arg);}
+            }
+
+            /// <summary>
+            /// This is used for optional parameters of class `F` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_F`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `F`/`Const_F` directly.
+            /// </summary>
+            public class _InOptMut_F
+            {
+                public F? Opt;
+
+                public _InOptMut_F() {}
+                public _InOptMut_F(F value) {Opt = value;}
+                public static implicit operator _InOptMut_F(F value) {return new(value);}
+            }
+
+            /// <summary>
+            /// This is used for optional parameters of class `F` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_F`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `F`/`Const_F` to pass it to the function.
+            /// </summary>
+            public class _InOptConst_F
+            {
+                public Const_F? Opt;
+
+                public _InOptConst_F() {}
+                public _InOptConst_F(Const_F value) {Opt = value;}
+                public static implicit operator _InOptConst_F(Const_F value) {return new(value);}
+            }
+
+            // Like in C++ functions, only the trailing default arguments are kept. Here `a` doesn't get one.
+            /// <summary>
+            /// Generated from class `MR::Aggregates::G`.
+            /// This is the const half of the class.
+            /// </summary>
+            public class Const_G : MR.CS.Misc.Object<Const_G>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    __MR_Aggregates_G_Destroy(_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~Const_G() {Dispose(false);}
+
+                public unsafe int a => *__ref_storage_a;
+                private protected unsafe int *__ref_storage_a;
+
+                public unsafe int b => *__ref_storage_b;
+                private protected unsafe int *__ref_storage_b;
+
+                public unsafe int c => *__ref_storage_c;
+                private protected unsafe int *__ref_storage_c;
+
+                /// <summary>
+                /// Constructors call this at the end to initialize class fields.
+                /// </summary>
+                protected unsafe void _FinalizeFields()
+                {
+                    { // a (ref)
+                        this.__ref_storage_a = __MR_Aggregates_G_Get_a(_UnderlyingPtr);
+                    }
+
+                    { // b (ref)
+                        this.__ref_storage_b = __MR_Aggregates_G_Get_b(_UnderlyingPtr);
+                    }
+
+                    { // c (ref)
+                        this.__ref_storage_c = __MR_Aggregates_G_Get_c(_UnderlyingPtr);
+                    }
+                }
+
+                // Don't warn about some fields remaining conditionally uninitialized. We initialize them later.
+                #pragma warning disable CS8618
+                internal unsafe Const_G(_Underlying *ptr, bool is_owning) : base(is_owning)
+                {
+                    _UnderlyingPtr = ptr;
+                    if (ptr is not null)
+                        _FinalizeFields();
+                }
+                #pragma warning restore CS8618
+
+                /// <summary>
+                /// Constructs an empty (default-constructed) instance.
+                /// </summary>
+                public unsafe Const_G() : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_G_DefaultConstruct();
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Constructs `MR::Aggregates::G` elementwise.
+                /// Parameter `c` defaults to `3`.
+                /// </summary>
+                public unsafe Const_G(int a, int b, int? c = null) : this(null, is_owning: true)
+                {
+                    int __deref_c = c.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_Aggregates_G_ConstructFrom(a, b, c.HasValue ? &__deref_c : null);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::G::G`.
+                /// </summary>
+                public unsafe Const_G(MR.CS.Aggregates.Const_G _other) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_G_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::G::G`.
+                /// </summary>
+                public Const_G(G _other) : this((Const_G)_other) {}
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_G_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.G._Underlying *__MR_Aggregates_G_ConstructFrom(int a, int b, int *c);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_G_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.G._Underlying *__MR_Aggregates_G_ConstructFromAnother(MR.CS.Aggregates.G._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_G_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.G._Underlying *__MR_Aggregates_G_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_G_Destroy", ExactSpelling = true)]
+                extern static unsafe void __MR_Aggregates_G_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_G_Get_a", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_G_Get_a(MR.CS.Aggregates.Const_G._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_G_Get_b", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_G_Get_b(MR.CS.Aggregates.Const_G._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_G_Get_c", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_G_Get_c(MR.CS.Aggregates.Const_G._Underlying *_this);
+            }
+
+            // Like in C++ functions, only the trailing default arguments are kept. Here `a` doesn't get one.
+            /// <summary>
+            /// Generated from class `MR::Aggregates::G`.
+            /// This is the non-const half of the class.
+            /// </summary>
+            public class G : Const_G
+            {
+                public new unsafe ref int a => ref *__ref_storage_a;
+
+                public new unsafe ref int b => ref *__ref_storage_b;
+
+                public new unsafe ref int c => ref *__ref_storage_c;
+
+                // Don't warn about some fields remaining conditionally uninitialized. We initialize them later.
+                #pragma warning disable CS8618
+                internal unsafe G(_Underlying *ptr, bool is_owning) : base(ptr, is_owning)
+                {
+                    if (ptr is not null)
+                        _FinalizeFields();
+                }
+                #pragma warning restore CS8618
+
+                /// <summary>
+                /// Constructs an empty (default-constructed) instance.
+                /// </summary>
+                public unsafe G() : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_G_DefaultConstruct();
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Constructs `MR::Aggregates::G` elementwise.
+                /// Parameter `c` defaults to `3`.
+                /// </summary>
+                public unsafe G(int a, int b, int? c = null) : this(null, is_owning: true)
+                {
+                    int __deref_c = c.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_Aggregates_G_ConstructFrom(a, b, c.HasValue ? &__deref_c : null);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::G::G`.
+                /// </summary>
+                public unsafe G(MR.CS.Aggregates.Const_G _other) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_G_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::G::G`.
+                /// </summary>
+                public G(G _other) : this((Const_G)_other) {}
+
+                /// <summary>
+                /// Generated from method `MR::Aggregates::G::operator=`.
+                /// </summary>
+                public unsafe MR.CS.Aggregates.G assign(MR.CS.Aggregates.Const_G _other)
+                {
+                    _DiscardKeepAlive();
+                    _KeepAlive(_other);
+                    return new(__MR_Aggregates_G_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr), is_owning: false);
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_G_AssignFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.G._Underlying *__MR_Aggregates_G_AssignFromAnother(_Underlying *_this, MR.CS.Aggregates.G._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_G_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.G._Underlying *__MR_Aggregates_G_ConstructFrom(int a, int b, int *c);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_G_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.G._Underlying *__MR_Aggregates_G_ConstructFromAnother(MR.CS.Aggregates.G._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_G_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.G._Underlying *__MR_Aggregates_G_DefaultConstruct();
+            }
+
+            /// <summary>
+            /// This is used for optional parameters of class `G` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_G`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `G`/`Const_G` directly.
+            /// </summary>
+            public class _InOptMut_G
+            {
+                public G? Opt;
+
+                public _InOptMut_G() {}
+                public _InOptMut_G(G value) {Opt = value;}
+                public static implicit operator _InOptMut_G(G value) {return new(value);}
+            }
+
+            /// <summary>
+            /// This is used for optional parameters of class `G` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_G`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `G`/`Const_G` to pass it to the function.
+            /// </summary>
+            public class _InOptConst_G
+            {
+                public Const_G? Opt;
+
+                public _InOptConst_G() {}
+                public _InOptConst_G(Const_G value) {Opt = value;}
+                public static implicit operator _InOptConst_G(Const_G value) {return new(value);}
+            }
+
+            // Initializers that refer to the class itself don't become default arguments. Neither do the ones before them.
+            /// <summary>
+            /// Generated from class `MR::Aggregates::H`.
+            /// This is the const half of the class.
+            /// </summary>
+            public class Const_H : MR.CS.Misc.Object<Const_H>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    __MR_Aggregates_H_Destroy(_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~Const_H() {Dispose(false);}
+
+                public static unsafe int K => *__ref_storage_K;
+                private protected static unsafe int *__ref_storage_K;
+
+                public unsafe int a => *__ref_storage_a;
+                private protected unsafe int *__ref_storage_a;
+
+                public unsafe int b => *__ref_storage_b;
+                private protected unsafe int *__ref_storage_b;
+
+                public unsafe int c => *__ref_storage_c;
+                private protected unsafe int *__ref_storage_c;
+
+                unsafe static Const_H()
+                {
+                    { // K (ref)
+                        Const_H.__ref_storage_K = __MR_Aggregates_H_Get_k();
+                    }
+                }
+
+                /// <summary>
+                /// Constructors call this at the end to initialize class fields.
+                /// </summary>
+                protected unsafe void _FinalizeFields()
+                {
+                    { // a (ref)
+                        this.__ref_storage_a = __MR_Aggregates_H_Get_a(_UnderlyingPtr);
+                    }
+
+                    { // b (ref)
+                        this.__ref_storage_b = __MR_Aggregates_H_Get_b(_UnderlyingPtr);
+                    }
+
+                    { // c (ref)
+                        this.__ref_storage_c = __MR_Aggregates_H_Get_c(_UnderlyingPtr);
+                    }
+                }
+
+                // Don't warn about some fields remaining conditionally uninitialized. We initialize them later.
+                #pragma warning disable CS8618
+                internal unsafe Const_H(_Underlying *ptr, bool is_owning) : base(is_owning)
+                {
+                    _UnderlyingPtr = ptr;
+                    if (ptr is not null)
+                        _FinalizeFields();
+                }
+                #pragma warning restore CS8618
+
+                /// <summary>
+                /// Constructs an empty (default-constructed) instance.
+                /// </summary>
+                public unsafe Const_H() : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_H_DefaultConstruct();
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Constructs `MR::Aggregates::H` elementwise.
+                /// Parameter `c` defaults to `2`.
+                /// </summary>
+                public unsafe Const_H(int a, int b, int? c = null) : this(null, is_owning: true)
+                {
+                    int __deref_c = c.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_Aggregates_H_ConstructFrom(a, b, c.HasValue ? &__deref_c : null);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::H::H`.
+                /// </summary>
+                public unsafe Const_H(MR.CS.Aggregates.Const_H _other) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_H_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::H::H`.
+                /// </summary>
+                public Const_H(H _other) : this((Const_H)_other) {}
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_H_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.H._Underlying *__MR_Aggregates_H_ConstructFrom(int a, int b, int *c);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_H_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.H._Underlying *__MR_Aggregates_H_ConstructFromAnother(MR.CS.Aggregates.H._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_H_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.H._Underlying *__MR_Aggregates_H_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_H_Destroy", ExactSpelling = true)]
+                extern static unsafe void __MR_Aggregates_H_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_H_Get_a", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_H_Get_a(MR.CS.Aggregates.Const_H._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_H_Get_b", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_H_Get_b(MR.CS.Aggregates.Const_H._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_H_Get_c", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_H_Get_c(MR.CS.Aggregates.Const_H._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_H_Get_k", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_H_Get_k();
+            }
+
+            // Initializers that refer to the class itself don't become default arguments. Neither do the ones before them.
+            /// <summary>
+            /// Generated from class `MR::Aggregates::H`.
+            /// This is the non-const half of the class.
+            /// </summary>
+            public class H : Const_H
+            {
+                public new unsafe ref int a => ref *__ref_storage_a;
+
+                public new unsafe ref int b => ref *__ref_storage_b;
+
+                public new unsafe ref int c => ref *__ref_storage_c;
+
+                // Don't warn about some fields remaining conditionally uninitialized. We initialize them later.
+                #pragma warning disable CS8618
+                internal unsafe H(_Underlying *ptr, bool is_owning) : base(ptr, is_owning)
+                {
+                    if (ptr is not null)
+                        _FinalizeFields();
+                }
+                #pragma warning restore CS8618
+
+                /// <summary>
+                /// Constructs an empty (default-constructed) instance.
+                /// </summary>
+                public unsafe H() : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_H_DefaultConstruct();
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Constructs `MR::Aggregates::H` elementwise.
+                /// Parameter `c` defaults to `2`.
+                /// </summary>
+                public unsafe H(int a, int b, int? c = null) : this(null, is_owning: true)
+                {
+                    int __deref_c = c.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_Aggregates_H_ConstructFrom(a, b, c.HasValue ? &__deref_c : null);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::H::H`.
+                /// </summary>
+                public unsafe H(MR.CS.Aggregates.Const_H _other) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_H_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::H::H`.
+                /// </summary>
+                public H(H _other) : this((Const_H)_other) {}
+
+                /// <summary>
+                /// Generated from method `MR::Aggregates::H::operator=`.
+                /// </summary>
+                public unsafe MR.CS.Aggregates.H assign(MR.CS.Aggregates.Const_H _other)
+                {
+                    _DiscardKeepAlive();
+                    _KeepAlive(_other);
+                    return new(__MR_Aggregates_H_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr), is_owning: false);
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_H_AssignFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.H._Underlying *__MR_Aggregates_H_AssignFromAnother(_Underlying *_this, MR.CS.Aggregates.H._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_H_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.H._Underlying *__MR_Aggregates_H_ConstructFrom(int a, int b, int *c);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_H_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.H._Underlying *__MR_Aggregates_H_ConstructFromAnother(MR.CS.Aggregates.H._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_H_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.H._Underlying *__MR_Aggregates_H_DefaultConstruct();
+            }
+
+            /// <summary>
+            /// This is used for optional parameters of class `H` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_H`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `H`/`Const_H` directly.
+            /// </summary>
+            public class _InOptMut_H
+            {
+                public H? Opt;
+
+                public _InOptMut_H() {}
+                public _InOptMut_H(H value) {Opt = value;}
+                public static implicit operator _InOptMut_H(H value) {return new(value);}
+            }
+
+            /// <summary>
+            /// This is used for optional parameters of class `H` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_H`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `H`/`Const_H` to pass it to the function.
+            /// </summary>
+            public class _InOptConst_H
+            {
+                public Const_H? Opt;
+
+                public _InOptConst_H() {}
+                public _InOptConst_H(Const_H value) {Opt = value;}
+                public static implicit operator _InOptConst_H(Const_H value) {return new(value);}
+            }
+
+            /// <summary>
+            /// Generated from class `MR::Aggregates::I`.
+            /// This is the const half of the class.
+            /// </summary>
+            public class Const_I : MR.CS.Misc.Object<Const_I>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    __MR_Aggregates_I_Destroy(_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~Const_I() {Dispose(false);}
+
+                public unsafe int a => *__ref_storage_a;
+                private protected unsafe int *__ref_storage_a;
+
+                public unsafe int b => *__ref_storage_b;
+                private protected unsafe int *__ref_storage_b;
+
+                /// <summary>
+                /// Constructors call this at the end to initialize class fields.
+                /// </summary>
+                protected unsafe void _FinalizeFields()
+                {
+                    { // a (ref)
+                        this.__ref_storage_a = __MR_Aggregates_I_Get_a(_UnderlyingPtr);
+                    }
+
+                    { // b (ref)
+                        this.__ref_storage_b = __MR_Aggregates_I_Get_b(_UnderlyingPtr);
+                    }
+                }
+
+                // Don't warn about some fields remaining conditionally uninitialized. We initialize them later.
+                #pragma warning disable CS8618
+                internal unsafe Const_I(_Underlying *ptr, bool is_owning) : base(is_owning)
+                {
+                    _UnderlyingPtr = ptr;
+                    if (ptr is not null)
+                        _FinalizeFields();
+                }
+                #pragma warning restore CS8618
+
+                /// <summary>
+                /// Constructs an empty (default-constructed) instance.
+                /// </summary>
+                public unsafe Const_I() : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_I_DefaultConstruct();
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Constructs `MR::Aggregates::I` elementwise.
+                /// </summary>
+                public unsafe Const_I(int a, int b) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_I_ConstructFrom(a, b);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::I::I`.
+                /// </summary>
+                public unsafe Const_I(MR.CS.Aggregates.Const_I _other) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_I_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::I::I`.
+                /// </summary>
+                public Const_I(I _other) : this((Const_I)_other) {}
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_I_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.I._Underlying *__MR_Aggregates_I_ConstructFrom(int a, int b);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_I_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.I._Underlying *__MR_Aggregates_I_ConstructFromAnother(MR.CS.Aggregates.I._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_I_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.I._Underlying *__MR_Aggregates_I_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_I_Destroy", ExactSpelling = true)]
+                extern static unsafe void __MR_Aggregates_I_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_I_Get_a", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_I_Get_a(MR.CS.Aggregates.Const_I._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_I_Get_b", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_I_Get_b(MR.CS.Aggregates.Const_I._Underlying *_this);
+            }
+
+            /// <summary>
+            /// Generated from class `MR::Aggregates::I`.
+            /// This is the non-const half of the class.
+            /// </summary>
+            public class I : Const_I
+            {
+                public new unsafe ref int a => ref *__ref_storage_a;
+
+                public new unsafe ref int b => ref *__ref_storage_b;
+
+                // Don't warn about some fields remaining conditionally uninitialized. We initialize them later.
+                #pragma warning disable CS8618
+                internal unsafe I(_Underlying *ptr, bool is_owning) : base(ptr, is_owning)
+                {
+                    if (ptr is not null)
+                        _FinalizeFields();
+                }
+                #pragma warning restore CS8618
+
+                /// <summary>
+                /// Constructs an empty (default-constructed) instance.
+                /// </summary>
+                public unsafe I() : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_I_DefaultConstruct();
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Constructs `MR::Aggregates::I` elementwise.
+                /// </summary>
+                public unsafe I(int a, int b) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_I_ConstructFrom(a, b);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::I::I`.
+                /// </summary>
+                public unsafe I(MR.CS.Aggregates.Const_I _other) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_I_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::I::I`.
+                /// </summary>
+                public I(I _other) : this((Const_I)_other) {}
+
+                /// <summary>
+                /// Generated from method `MR::Aggregates::I::operator=`.
+                /// </summary>
+                public unsafe MR.CS.Aggregates.I assign(MR.CS.Aggregates.Const_I _other)
+                {
+                    _DiscardKeepAlive();
+                    _KeepAlive(_other);
+                    return new(__MR_Aggregates_I_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr), is_owning: false);
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_I_AssignFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.I._Underlying *__MR_Aggregates_I_AssignFromAnother(_Underlying *_this, MR.CS.Aggregates.I._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_I_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.I._Underlying *__MR_Aggregates_I_ConstructFrom(int a, int b);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_I_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.I._Underlying *__MR_Aggregates_I_ConstructFromAnother(MR.CS.Aggregates.I._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_I_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.I._Underlying *__MR_Aggregates_I_DefaultConstruct();
+            }
+
+            /// <summary>
+            /// This is used for optional parameters of class `I` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_I`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `I`/`Const_I` directly.
+            /// </summary>
+            public class _InOptMut_I
+            {
+                public I? Opt;
+
+                public _InOptMut_I() {}
+                public _InOptMut_I(I value) {Opt = value;}
+                public static implicit operator _InOptMut_I(I value) {return new(value);}
+            }
+
+            /// <summary>
+            /// This is used for optional parameters of class `I` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_I`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `I`/`Const_I` to pass it to the function.
+            /// </summary>
+            public class _InOptConst_I
+            {
+                public Const_I? Opt;
+
+                public _InOptConst_I() {}
+                public _InOptConst_I(Const_I value) {Opt = value;}
+                public static implicit operator _InOptConst_I(Const_I value) {return new(value);}
+            }
+
+            /// <summary>
+            /// Generated from class `MR::Aggregates::J&lt;int32_t&gt;`.
+            /// This is the const half of the class.
+            /// </summary>
+            public class Const_J_Int32T : MR.CS.Misc.Object<Const_J_Int32T>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    __MR_Aggregates_J_int32_t_Destroy(_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~Const_J_Int32T() {Dispose(false);}
+
+                public unsafe int a => *__ref_storage_a;
+                private protected unsafe int *__ref_storage_a;
+
+                public unsafe int b => *__ref_storage_b;
+                private protected unsafe int *__ref_storage_b;
+
+                /// <summary>
+                /// Constructors call this at the end to initialize class fields.
+                /// </summary>
+                protected unsafe void _FinalizeFields()
+                {
+                    { // a (ref)
+                        this.__ref_storage_a = __MR_Aggregates_J_int32_t_Get_a(_UnderlyingPtr);
+                    }
+
+                    { // b (ref)
+                        this.__ref_storage_b = __MR_Aggregates_J_int32_t_Get_b(_UnderlyingPtr);
+                    }
+                }
+
+                // Don't warn about some fields remaining conditionally uninitialized. We initialize them later.
+                #pragma warning disable CS8618
+                internal unsafe Const_J_Int32T(_Underlying *ptr, bool is_owning) : base(is_owning)
+                {
+                    _UnderlyingPtr = ptr;
+                    if (ptr is not null)
+                        _FinalizeFields();
+                }
+                #pragma warning restore CS8618
+
+                /// <summary>
+                /// Constructs an empty (default-constructed) instance.
+                /// </summary>
+                public unsafe Const_J_Int32T() : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_J_int32_t_DefaultConstruct();
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Constructs `MR::Aggregates::J&lt;int32_t&gt;` elementwise.
+                /// Parameter `a` defaults to `int(7)`.
+                /// Parameter `b` defaults to `{}`.
+                /// </summary>
+                public unsafe Const_J_Int32T(int? a = null, int? b = null) : this(null, is_owning: true)
+                {
+                    int __deref_a = a.GetValueOrDefault();
+                    int __deref_b = b.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_Aggregates_J_int32_t_ConstructFrom(a.HasValue ? &__deref_a : null, b.HasValue ? &__deref_b : null);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::J&lt;int32_t&gt;::J`.
+                /// </summary>
+                public unsafe Const_J_Int32T(MR.CS.Aggregates.Const_J_Int32T _other) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_J_int32_t_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::J&lt;int32_t&gt;::J`.
+                /// </summary>
+                public Const_J_Int32T(J_Int32T _other) : this((Const_J_Int32T)_other) {}
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_J_int32_t_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.J_Int32T._Underlying *__MR_Aggregates_J_int32_t_ConstructFrom(int *a, int *b);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_J_int32_t_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.J_Int32T._Underlying *__MR_Aggregates_J_int32_t_ConstructFromAnother(MR.CS.Aggregates.J_Int32T._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_J_int32_t_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.J_Int32T._Underlying *__MR_Aggregates_J_int32_t_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_J_int32_t_Destroy", ExactSpelling = true)]
+                extern static unsafe void __MR_Aggregates_J_int32_t_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_J_int32_t_Get_a", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_J_int32_t_Get_a(MR.CS.Aggregates.Const_J_Int32T._Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_J_int32_t_Get_b", ExactSpelling = true)]
+                extern static unsafe int *__MR_Aggregates_J_int32_t_Get_b(MR.CS.Aggregates.Const_J_Int32T._Underlying *_this);
+            }
+
+            /// <summary>
+            /// Generated from class `MR::Aggregates::J&lt;int32_t&gt;`.
+            /// This is the non-const half of the class.
+            /// </summary>
+            public class J_Int32T : Const_J_Int32T
+            {
+                public new unsafe ref int a => ref *__ref_storage_a;
+
+                public new unsafe ref int b => ref *__ref_storage_b;
+
+                // Don't warn about some fields remaining conditionally uninitialized. We initialize them later.
+                #pragma warning disable CS8618
+                internal unsafe J_Int32T(_Underlying *ptr, bool is_owning) : base(ptr, is_owning)
+                {
+                    if (ptr is not null)
+                        _FinalizeFields();
+                }
+                #pragma warning restore CS8618
+
+                /// <summary>
+                /// Constructs an empty (default-constructed) instance.
+                /// </summary>
+                public unsafe J_Int32T() : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_J_int32_t_DefaultConstruct();
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Constructs `MR::Aggregates::J&lt;int32_t&gt;` elementwise.
+                /// Parameter `a` defaults to `int(7)`.
+                /// Parameter `b` defaults to `{}`.
+                /// </summary>
+                public unsafe J_Int32T(int? a = null, int? b = null) : this(null, is_owning: true)
+                {
+                    int __deref_a = a.GetValueOrDefault();
+                    int __deref_b = b.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_Aggregates_J_int32_t_ConstructFrom(a.HasValue ? &__deref_a : null, b.HasValue ? &__deref_b : null);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::J&lt;int32_t&gt;::J`.
+                /// </summary>
+                public unsafe J_Int32T(MR.CS.Aggregates.Const_J_Int32T _other) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = __MR_Aggregates_J_int32_t_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    _FinalizeFields();
+                }
+
+                /// <summary>
+                /// Generated from constructor `MR::Aggregates::J&lt;int32_t&gt;::J`.
+                /// </summary>
+                public J_Int32T(J_Int32T _other) : this((Const_J_Int32T)_other) {}
+
+                /// <summary>
+                /// Generated from method `MR::Aggregates::J&lt;int32_t&gt;::operator=`.
+                /// </summary>
+                public unsafe MR.CS.Aggregates.J_Int32T assign(MR.CS.Aggregates.Const_J_Int32T _other)
+                {
+                    _DiscardKeepAlive();
+                    _KeepAlive(_other);
+                    return new(__MR_Aggregates_J_int32_t_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr), is_owning: false);
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_J_int32_t_AssignFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.J_Int32T._Underlying *__MR_Aggregates_J_int32_t_AssignFromAnother(_Underlying *_this, MR.CS.Aggregates.J_Int32T._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_J_int32_t_ConstructFrom", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.J_Int32T._Underlying *__MR_Aggregates_J_int32_t_ConstructFrom(int *a, int *b);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_J_int32_t_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.J_Int32T._Underlying *__MR_Aggregates_J_int32_t_ConstructFromAnother(MR.CS.Aggregates.J_Int32T._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_Aggregates_J_int32_t_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.Aggregates.J_Int32T._Underlying *__MR_Aggregates_J_int32_t_DefaultConstruct();
+            }
+
+            /// <summary>
+            /// This is used for optional parameters of class `J_Int32T` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_J_Int32T`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `J_Int32T`/`Const_J_Int32T` directly.
+            /// </summary>
+            public class _InOptMut_J_Int32T
+            {
+                public J_Int32T? Opt;
+
+                public _InOptMut_J_Int32T() {}
+                public _InOptMut_J_Int32T(J_Int32T value) {Opt = value;}
+                public static implicit operator _InOptMut_J_Int32T(J_Int32T value) {return new(value);}
+            }
+
+            /// <summary>
+            /// This is used for optional parameters of class `J_Int32T` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_J_Int32T`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `J_Int32T`/`Const_J_Int32T` to pass it to the function.
+            /// </summary>
+            public class _InOptConst_J_Int32T
+            {
+                public Const_J_Int32T? Opt;
+
+                public _InOptConst_J_Int32T() {}
+                public _InOptConst_J_Int32T(Const_J_Int32T value) {Opt = value;}
+                public static implicit operator _InOptConst_J_Int32T(Const_J_Int32T value) {return new(value);}
+            }
         }
     }
 }

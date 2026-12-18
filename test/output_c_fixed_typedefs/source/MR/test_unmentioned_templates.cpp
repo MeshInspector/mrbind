@@ -36,10 +36,10 @@ MR_UnmentionedTemplates_Inner_int32_t *MR_UnmentionedTemplates_Inner_int32_t_Def
     return (MR_UnmentionedTemplates_Inner_int32_t *)(new MR::UnmentionedTemplates::Inner<int32_t>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_Inner_int32_t *MR_UnmentionedTemplates_Inner_int32_t_ConstructFrom(int32_t value)
+MR_UnmentionedTemplates_Inner_int32_t *MR_UnmentionedTemplates_Inner_int32_t_ConstructFrom(const int32_t *value)
 {
     return (MR_UnmentionedTemplates_Inner_int32_t *)new MR::UnmentionedTemplates::Inner<int32_t>(MR::UnmentionedTemplates::Inner<int32_t>{
-        value
+        (value ? *value : static_cast<int32_t>(int{}))
     });
 }
 
@@ -102,10 +102,10 @@ MR_UnmentionedTemplates_Inner_float *MR_UnmentionedTemplates_Inner_float_Default
     return (MR_UnmentionedTemplates_Inner_float *)(new MR::UnmentionedTemplates::Inner<float>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_Inner_float *MR_UnmentionedTemplates_Inner_float_ConstructFrom(float value)
+MR_UnmentionedTemplates_Inner_float *MR_UnmentionedTemplates_Inner_float_ConstructFrom(const float *value)
 {
     return (MR_UnmentionedTemplates_Inner_float *)new MR::UnmentionedTemplates::Inner<float>(MR::UnmentionedTemplates::Inner<float>{
-        value
+        (value ? *value : static_cast<float>(float{}))
     });
 }
 
@@ -168,10 +168,10 @@ MR_UnmentionedTemplates_Inner_char *MR_UnmentionedTemplates_Inner_char_DefaultCo
     return (MR_UnmentionedTemplates_Inner_char *)(new MR::UnmentionedTemplates::Inner<char>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_Inner_char *MR_UnmentionedTemplates_Inner_char_ConstructFrom(char value)
+MR_UnmentionedTemplates_Inner_char *MR_UnmentionedTemplates_Inner_char_ConstructFrom(const char *value)
 {
     return (MR_UnmentionedTemplates_Inner_char *)new MR::UnmentionedTemplates::Inner<char>(MR::UnmentionedTemplates::Inner<char>{
-        value
+        (value ? *value : static_cast<char>(char{}))
     });
 }
 
@@ -234,10 +234,10 @@ MR_UnmentionedTemplates_Inner_int16_t *MR_UnmentionedTemplates_Inner_int16_t_Def
     return (MR_UnmentionedTemplates_Inner_int16_t *)(new MR::UnmentionedTemplates::Inner<int16_t>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_Inner_int16_t *MR_UnmentionedTemplates_Inner_int16_t_ConstructFrom(int16_t value)
+MR_UnmentionedTemplates_Inner_int16_t *MR_UnmentionedTemplates_Inner_int16_t_ConstructFrom(const int16_t *value)
 {
     return (MR_UnmentionedTemplates_Inner_int16_t *)new MR::UnmentionedTemplates::Inner<int16_t>(MR::UnmentionedTemplates::Inner<int16_t>{
-        value
+        (value ? *value : static_cast<int16_t>(short{}))
     });
 }
 
@@ -300,10 +300,10 @@ MR_UnmentionedTemplates_Inner_uint8_t *MR_UnmentionedTemplates_Inner_uint8_t_Def
     return (MR_UnmentionedTemplates_Inner_uint8_t *)(new MR::UnmentionedTemplates::Inner<uint8_t>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_Inner_uint8_t *MR_UnmentionedTemplates_Inner_uint8_t_ConstructFrom(uint8_t value)
+MR_UnmentionedTemplates_Inner_uint8_t *MR_UnmentionedTemplates_Inner_uint8_t_ConstructFrom(const uint8_t *value)
 {
     return (MR_UnmentionedTemplates_Inner_uint8_t *)new MR::UnmentionedTemplates::Inner<uint8_t>(MR::UnmentionedTemplates::Inner<uint8_t>{
-        value
+        (value ? *value : static_cast<uint8_t>(std::type_identity_t<unsigned char>{}))
     });
 }
 
@@ -366,10 +366,10 @@ MR_UnmentionedTemplates_Inner_double *MR_UnmentionedTemplates_Inner_double_Defau
     return (MR_UnmentionedTemplates_Inner_double *)(new MR::UnmentionedTemplates::Inner<double>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_Inner_double *MR_UnmentionedTemplates_Inner_double_ConstructFrom(double value)
+MR_UnmentionedTemplates_Inner_double *MR_UnmentionedTemplates_Inner_double_ConstructFrom(const double *value)
 {
     return (MR_UnmentionedTemplates_Inner_double *)new MR::UnmentionedTemplates::Inner<double>(MR::UnmentionedTemplates::Inner<double>{
-        value
+        (value ? *value : static_cast<double>(double{}))
     });
 }
 
@@ -498,10 +498,10 @@ MR_UnmentionedTemplates_Base_int32_t *MR_UnmentionedTemplates_Base_int32_t_Defau
     return (MR_UnmentionedTemplates_Base_int32_t *)(new MR::UnmentionedTemplates::Base<int32_t>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_Base_int32_t *MR_UnmentionedTemplates_Base_int32_t_ConstructFrom(int32_t base_value)
+MR_UnmentionedTemplates_Base_int32_t *MR_UnmentionedTemplates_Base_int32_t_ConstructFrom(const int32_t *base_value)
 {
     return (MR_UnmentionedTemplates_Base_int32_t *)new MR::UnmentionedTemplates::Base<int32_t>(MR::UnmentionedTemplates::Base<int32_t>{
-        base_value
+        (base_value ? *base_value : static_cast<int32_t>(int{}))
     });
 }
 
@@ -564,10 +564,10 @@ MR_UnmentionedTemplates_Base_float *MR_UnmentionedTemplates_Base_float_DefaultCo
     return (MR_UnmentionedTemplates_Base_float *)(new MR::UnmentionedTemplates::Base<float>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_Base_float *MR_UnmentionedTemplates_Base_float_ConstructFrom(float base_value)
+MR_UnmentionedTemplates_Base_float *MR_UnmentionedTemplates_Base_float_ConstructFrom(const float *base_value)
 {
     return (MR_UnmentionedTemplates_Base_float *)new MR::UnmentionedTemplates::Base<float>(MR::UnmentionedTemplates::Base<float>{
-        base_value
+        (base_value ? *base_value : static_cast<float>(float{}))
     });
 }
 
@@ -1010,10 +1010,10 @@ MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplates_InMembe
     return (MR_UnmentionedTemplates_InMemberPointer_int32_t *)(new MR::UnmentionedTemplates::InMemberPointer<int32_t>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_ConstructFrom(int32_t value)
+MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_ConstructFrom(const int32_t *value)
 {
     return (MR_UnmentionedTemplates_InMemberPointer_int32_t *)new MR::UnmentionedTemplates::InMemberPointer<int32_t>(MR::UnmentionedTemplates::InMemberPointer<int32_t>{
-        value
+        (value ? *value : static_cast<int32_t>(int{}))
     });
 }
 
@@ -1076,10 +1076,10 @@ MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_InUsingCtor
     return (MR_UnmentionedTemplates_InUsingCtor_int32_t *)(new MR::UnmentionedTemplates::InUsingCtor<int32_t>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_ConstructFrom(int32_t value)
+MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_ConstructFrom(const int32_t *value)
 {
     return (MR_UnmentionedTemplates_InUsingCtor_int32_t *)new MR::UnmentionedTemplates::InUsingCtor<int32_t>(MR::UnmentionedTemplates::InUsingCtor<int32_t>{
-        value
+        (value ? *value : static_cast<int32_t>(int{}))
     });
 }
 
@@ -1142,10 +1142,10 @@ MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_InUsingMe
     return (MR_UnmentionedTemplates_InUsingMethod_int32_t *)(new MR::UnmentionedTemplates::InUsingMethod<int32_t>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_ConstructFrom(int32_t value)
+MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_ConstructFrom(const int32_t *value)
 {
     return (MR_UnmentionedTemplates_InUsingMethod_int32_t *)new MR::UnmentionedTemplates::InUsingMethod<int32_t>(MR::UnmentionedTemplates::InUsingMethod<int32_t>{
-        value
+        (value ? *value : static_cast<int32_t>(int{}))
     });
 }
 
@@ -1208,10 +1208,10 @@ MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_InUsingFie
     return (MR_UnmentionedTemplates_InUsingField_int32_t *)(new MR::UnmentionedTemplates::InUsingField<int32_t>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_ConstructFrom(int32_t value)
+MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_ConstructFrom(const int32_t *value)
 {
     return (MR_UnmentionedTemplates_InUsingField_int32_t *)new MR::UnmentionedTemplates::InUsingField<int32_t>(MR::UnmentionedTemplates::InUsingField<int32_t>{
-        value
+        (value ? *value : static_cast<int32_t>(int{}))
     });
 }
 
@@ -1274,10 +1274,10 @@ MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplates_InUsin
     return (MR_UnmentionedTemplates_InUsingStaticVar_int32_t *)(new MR::UnmentionedTemplates::InUsingStaticVar<int32_t>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_ConstructFrom(int32_t value)
+MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_ConstructFrom(const int32_t *value)
 {
     return (MR_UnmentionedTemplates_InUsingStaticVar_int32_t *)new MR::UnmentionedTemplates::InUsingStaticVar<int32_t>(MR::UnmentionedTemplates::InUsingStaticVar<int32_t>{
-        value
+        (value ? *value : static_cast<int32_t>(int{}))
     });
 }
 
@@ -1340,10 +1340,10 @@ MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemplates_InN
     return (MR_UnmentionedTemplates_InNotImportedMethod_int32_t *)(new MR::UnmentionedTemplates::InNotImportedMethod<int32_t>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_ConstructFrom(int32_t value)
+MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_ConstructFrom(const int32_t *value)
 {
     return (MR_UnmentionedTemplates_InNotImportedMethod_int32_t *)new MR::UnmentionedTemplates::InNotImportedMethod<int32_t>(MR::UnmentionedTemplates::InNotImportedMethod<int32_t>{
-        value
+        (value ? *value : static_cast<int32_t>(int{}))
     });
 }
 
@@ -1532,10 +1532,10 @@ MR_UnmentionedTemplates_SkippedBase_int32_t *MR_UnmentionedTemplates_SkippedBase
     return (MR_UnmentionedTemplates_SkippedBase_int32_t *)(new MR::UnmentionedTemplates::SkippedBase<int32_t>[num_elems]{});
 }
 
-MR_UnmentionedTemplates_SkippedBase_int32_t *MR_UnmentionedTemplates_SkippedBase_int32_t_ConstructFrom(int32_t value)
+MR_UnmentionedTemplates_SkippedBase_int32_t *MR_UnmentionedTemplates_SkippedBase_int32_t_ConstructFrom(const int32_t *value)
 {
     return (MR_UnmentionedTemplates_SkippedBase_int32_t *)new MR::UnmentionedTemplates::SkippedBase<int32_t>(MR::UnmentionedTemplates::SkippedBase<int32_t>{
-        value
+        (value ? *value : static_cast<int32_t>(int{}))
     });
 }
 

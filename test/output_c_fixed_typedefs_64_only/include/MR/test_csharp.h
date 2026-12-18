@@ -8443,9 +8443,10 @@ MR_C_API MR_CSharp_LifetimesA *MR_CSharp_LifetimesA_DefaultConstruct(void);
 MR_C_API MR_CSharp_LifetimesA *MR_CSharp_LifetimesA_DefaultConstructArray(size_t num_elems);
 
 /// Constructs `MR::CSharp::LifetimesA` elementwise.
+/// Parameter `x` has a default argument: `42`, pass a null pointer to use it.
 /// Never returns null. Returns an instance allocated on the heap! Must call `MR_CSharp_LifetimesA_Destroy()` to free it when you're done using it.
 /// When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_CSharp_LifetimesA *MR_CSharp_LifetimesA_ConstructFrom(int x);
+MR_C_API MR_CSharp_LifetimesA *MR_CSharp_LifetimesA_ConstructFrom(const int *x);
 
 /// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 /// The reference to the parameter `ptr` might be preserved in the return value.
@@ -9903,12 +9904,19 @@ MR_C_API MR_CSharp_TestStdFunction *MR_CSharp_TestStdFunction_DefaultConstruct(v
 MR_C_API MR_CSharp_TestStdFunction *MR_CSharp_TestStdFunction_DefaultConstructArray(size_t num_elems);
 
 /// Constructs `MR::CSharp::TestStdFunction` elementwise.
+/// Parameter `f1` has a default argument: `nullptr`, pass `MR_C_PassBy_DefaultArgument` and a null pointer to use it.
 /// The reference to the parameter `f1` might be preserved in the constructed object.
+/// Parameter `f2` has a default argument: `nullptr`, pass `MR_C_PassBy_DefaultArgument` and a null pointer to use it.
 /// The reference to the parameter `f2` might be preserved in the constructed object.
+/// Parameter `f3` has a default argument: `nullptr`, pass `MR_C_PassBy_DefaultArgument` and a null pointer to use it.
 /// The reference to the parameter `f3` might be preserved in the constructed object.
+/// Parameter `f4` has a default argument: `nullptr`, pass `MR_C_PassBy_DefaultArgument` and a null pointer to use it.
 /// The reference to the parameter `f4` might be preserved in the constructed object.
+/// Parameter `f5` has a default argument: `nullptr`, pass `MR_C_PassBy_DefaultArgument` and a null pointer to use it.
 /// The reference to the parameter `f5` might be preserved in the constructed object.
+/// Parameter `f6` has a default argument: `nullptr`, pass `MR_C_PassBy_DefaultArgument` and a null pointer to use it.
 /// The reference to the parameter `f6` might be preserved in the constructed object.
+/// Parameter `f7` has a default argument: `nullptr`, pass `MR_C_PassBy_DefaultArgument` and a null pointer to use it.
 /// The reference to the parameter `f7` might be preserved in the constructed object.
 /// Never returns null. Returns an instance allocated on the heap! Must call `MR_CSharp_TestStdFunction_Destroy()` to free it when you're done using it.
 /// When this function is called, this object will drop any object references it held previously.

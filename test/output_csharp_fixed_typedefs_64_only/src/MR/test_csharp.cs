@@ -21096,12 +21096,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::CSharp::LifetimesA` elementwise.
+                /// Parameter `x` defaults to `42`.
                 /// </summary>
-                public unsafe Const_LifetimesA(int x) : this(null, is_owning: true)
+                public unsafe Const_LifetimesA(int? x = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_CSharp_LifetimesA_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.CSharp.LifetimesA._Underlying *__MR_CSharp_LifetimesA_ConstructFrom(int x);
-                    _UnderlyingPtr = __MR_CSharp_LifetimesA_ConstructFrom(x);
+                    extern static unsafe MR.CS.CSharp.LifetimesA._Underlying *__MR_CSharp_LifetimesA_ConstructFrom(int *x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_CSharp_LifetimesA_ConstructFrom(x.HasValue ? &__deref_x : null);
                     _FinalizeFields();
                 }
 
@@ -21154,12 +21156,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::CSharp::LifetimesA` elementwise.
+                /// Parameter `x` defaults to `42`.
                 /// </summary>
-                public unsafe LifetimesA(int x) : this(null, is_owning: true)
+                public unsafe LifetimesA(int? x = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_CSharp_LifetimesA_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.CSharp.LifetimesA._Underlying *__MR_CSharp_LifetimesA_ConstructFrom(int x);
-                    _UnderlyingPtr = __MR_CSharp_LifetimesA_ConstructFrom(x);
+                    extern static unsafe MR.CS.CSharp.LifetimesA._Underlying *__MR_CSharp_LifetimesA_ConstructFrom(int *x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_CSharp_LifetimesA_ConstructFrom(x.HasValue ? &__deref_x : null);
                     _FinalizeFields();
                 }
 
@@ -26350,19 +26354,26 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::CSharp::TestStdFunction` elementwise.
+                /// Parameter `f1` defaults to `nullptr`.
+                /// Parameter `f2` defaults to `nullptr`.
+                /// Parameter `f3` defaults to `nullptr`.
+                /// Parameter `f4` defaults to `nullptr`.
+                /// Parameter `f5` defaults to `nullptr`.
+                /// Parameter `f6` defaults to `nullptr`.
+                /// Parameter `f7` defaults to `nullptr`.
                 /// </summary>
-                public unsafe Const_TestStdFunction(MR.CS.Std._ByValue_Function_Int_From_StdString f1, MR.CS.Std._ByValue_Function_StdString_From_Int_Int f2, MR.CS.Std._ByValue_Function_MRCSharpE1_From_MRCSharpE1 f3, MR.CS.Std._ByValue_Function_MRCSharpExposedLayoutC_From_MRCSharpExposedLayoutC f4, MR.CS.Std._ByValue_Function_IntRef_From_IntRef_IntRvalueRef f5, MR.CS.Std._ByValue_Function_IntRvalueRef f6, MR.CS.Std._ByValue_Function_Void f7) : this(null, is_owning: true)
+                public unsafe Const_TestStdFunction(MR.CS.Std._ByValue_Function_Int_From_StdString? f1 = null, MR.CS.Std._ByValue_Function_StdString_From_Int_Int? f2 = null, MR.CS.Std._ByValue_Function_MRCSharpE1_From_MRCSharpE1? f3 = null, MR.CS.Std._ByValue_Function_MRCSharpExposedLayoutC_From_MRCSharpExposedLayoutC? f4 = null, MR.CS.Std._ByValue_Function_IntRef_From_IntRef_IntRvalueRef? f5 = null, MR.CS.Std._ByValue_Function_IntRvalueRef? f6 = null, MR.CS.Std._ByValue_Function_Void? f7 = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_CSharp_TestStdFunction_ConstructFrom", ExactSpelling = true)]
                     extern static unsafe MR.CS.CSharp.TestStdFunction._Underlying *__MR_CSharp_TestStdFunction_ConstructFrom(MR.CS.Misc._PassBy f1_pass_by, MR.CS.Std.Function_Int_From_StdString._Underlying *f1, MR.CS.Misc._PassBy f2_pass_by, MR.CS.Std.Function_StdString_From_Int_Int._Underlying *f2, MR.CS.Misc._PassBy f3_pass_by, MR.CS.Std.Function_MRCSharpE1_From_MRCSharpE1._Underlying *f3, MR.CS.Misc._PassBy f4_pass_by, MR.CS.Std.Function_MRCSharpExposedLayoutC_From_MRCSharpExposedLayoutC._Underlying *f4, MR.CS.Misc._PassBy f5_pass_by, MR.CS.Std.Function_IntRef_From_IntRef_IntRvalueRef._Underlying *f5, MR.CS.Misc._PassBy f6_pass_by, MR.CS.Std.Function_IntRvalueRef._Underlying *f6, MR.CS.Misc._PassBy f7_pass_by, MR.CS.Std.Function_Void._Underlying *f7);
-                    _UnderlyingPtr = __MR_CSharp_TestStdFunction_ConstructFrom(f1.PassByMode, f1.Value is not null ? f1.Value._UnderlyingPtr : null, f2.PassByMode, f2.Value is not null ? f2.Value._UnderlyingPtr : null, f3.PassByMode, f3.Value is not null ? f3.Value._UnderlyingPtr : null, f4.PassByMode, f4.Value is not null ? f4.Value._UnderlyingPtr : null, f5.PassByMode, f5.Value is not null ? f5.Value._UnderlyingPtr : null, f6.PassByMode, f6.Value is not null ? f6.Value._UnderlyingPtr : null, f7.PassByMode, f7.Value is not null ? f7.Value._UnderlyingPtr : null);
-                    if (f1.Value is not null) _KeepAlive(f1.Value);
-                    if (f2.Value is not null) _KeepAlive(f2.Value);
-                    if (f3.Value is not null) _KeepAlive(f3.Value);
-                    if (f4.Value is not null) _KeepAlive(f4.Value);
-                    if (f5.Value is not null) _KeepAlive(f5.Value);
-                    if (f6.Value is not null) _KeepAlive(f6.Value);
-                    if (f7.Value is not null) _KeepAlive(f7.Value);
+                    _UnderlyingPtr = __MR_CSharp_TestStdFunction_ConstructFrom(f1 is not null ? f1.PassByMode : MR.CS.Misc._PassBy.default_arg, f1 is not null && f1.Value is not null ? f1.Value._UnderlyingPtr : null, f2 is not null ? f2.PassByMode : MR.CS.Misc._PassBy.default_arg, f2 is not null && f2.Value is not null ? f2.Value._UnderlyingPtr : null, f3 is not null ? f3.PassByMode : MR.CS.Misc._PassBy.default_arg, f3 is not null && f3.Value is not null ? f3.Value._UnderlyingPtr : null, f4 is not null ? f4.PassByMode : MR.CS.Misc._PassBy.default_arg, f4 is not null && f4.Value is not null ? f4.Value._UnderlyingPtr : null, f5 is not null ? f5.PassByMode : MR.CS.Misc._PassBy.default_arg, f5 is not null && f5.Value is not null ? f5.Value._UnderlyingPtr : null, f6 is not null ? f6.PassByMode : MR.CS.Misc._PassBy.default_arg, f6 is not null && f6.Value is not null ? f6.Value._UnderlyingPtr : null, f7 is not null ? f7.PassByMode : MR.CS.Misc._PassBy.default_arg, f7 is not null && f7.Value is not null ? f7.Value._UnderlyingPtr : null);
+                    if (f1 is not null && f1.Value is not null) _KeepAlive(f1.Value);
+                    if (f2 is not null && f2.Value is not null) _KeepAlive(f2.Value);
+                    if (f3 is not null && f3.Value is not null) _KeepAlive(f3.Value);
+                    if (f4 is not null && f4.Value is not null) _KeepAlive(f4.Value);
+                    if (f5 is not null && f5.Value is not null) _KeepAlive(f5.Value);
+                    if (f6 is not null && f6.Value is not null) _KeepAlive(f6.Value);
+                    if (f7 is not null && f7.Value is not null) _KeepAlive(f7.Value);
                     _FinalizeFields();
                 }
 
@@ -26489,19 +26500,26 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::CSharp::TestStdFunction` elementwise.
+                /// Parameter `f1` defaults to `nullptr`.
+                /// Parameter `f2` defaults to `nullptr`.
+                /// Parameter `f3` defaults to `nullptr`.
+                /// Parameter `f4` defaults to `nullptr`.
+                /// Parameter `f5` defaults to `nullptr`.
+                /// Parameter `f6` defaults to `nullptr`.
+                /// Parameter `f7` defaults to `nullptr`.
                 /// </summary>
-                public unsafe TestStdFunction(MR.CS.Std._ByValue_Function_Int_From_StdString f1, MR.CS.Std._ByValue_Function_StdString_From_Int_Int f2, MR.CS.Std._ByValue_Function_MRCSharpE1_From_MRCSharpE1 f3, MR.CS.Std._ByValue_Function_MRCSharpExposedLayoutC_From_MRCSharpExposedLayoutC f4, MR.CS.Std._ByValue_Function_IntRef_From_IntRef_IntRvalueRef f5, MR.CS.Std._ByValue_Function_IntRvalueRef f6, MR.CS.Std._ByValue_Function_Void f7) : this(null, is_owning: true)
+                public unsafe TestStdFunction(MR.CS.Std._ByValue_Function_Int_From_StdString? f1 = null, MR.CS.Std._ByValue_Function_StdString_From_Int_Int? f2 = null, MR.CS.Std._ByValue_Function_MRCSharpE1_From_MRCSharpE1? f3 = null, MR.CS.Std._ByValue_Function_MRCSharpExposedLayoutC_From_MRCSharpExposedLayoutC? f4 = null, MR.CS.Std._ByValue_Function_IntRef_From_IntRef_IntRvalueRef? f5 = null, MR.CS.Std._ByValue_Function_IntRvalueRef? f6 = null, MR.CS.Std._ByValue_Function_Void? f7 = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_CSharp_TestStdFunction_ConstructFrom", ExactSpelling = true)]
                     extern static unsafe MR.CS.CSharp.TestStdFunction._Underlying *__MR_CSharp_TestStdFunction_ConstructFrom(MR.CS.Misc._PassBy f1_pass_by, MR.CS.Std.Function_Int_From_StdString._Underlying *f1, MR.CS.Misc._PassBy f2_pass_by, MR.CS.Std.Function_StdString_From_Int_Int._Underlying *f2, MR.CS.Misc._PassBy f3_pass_by, MR.CS.Std.Function_MRCSharpE1_From_MRCSharpE1._Underlying *f3, MR.CS.Misc._PassBy f4_pass_by, MR.CS.Std.Function_MRCSharpExposedLayoutC_From_MRCSharpExposedLayoutC._Underlying *f4, MR.CS.Misc._PassBy f5_pass_by, MR.CS.Std.Function_IntRef_From_IntRef_IntRvalueRef._Underlying *f5, MR.CS.Misc._PassBy f6_pass_by, MR.CS.Std.Function_IntRvalueRef._Underlying *f6, MR.CS.Misc._PassBy f7_pass_by, MR.CS.Std.Function_Void._Underlying *f7);
-                    _UnderlyingPtr = __MR_CSharp_TestStdFunction_ConstructFrom(f1.PassByMode, f1.Value is not null ? f1.Value._UnderlyingPtr : null, f2.PassByMode, f2.Value is not null ? f2.Value._UnderlyingPtr : null, f3.PassByMode, f3.Value is not null ? f3.Value._UnderlyingPtr : null, f4.PassByMode, f4.Value is not null ? f4.Value._UnderlyingPtr : null, f5.PassByMode, f5.Value is not null ? f5.Value._UnderlyingPtr : null, f6.PassByMode, f6.Value is not null ? f6.Value._UnderlyingPtr : null, f7.PassByMode, f7.Value is not null ? f7.Value._UnderlyingPtr : null);
-                    if (f1.Value is not null) _KeepAlive(f1.Value);
-                    if (f2.Value is not null) _KeepAlive(f2.Value);
-                    if (f3.Value is not null) _KeepAlive(f3.Value);
-                    if (f4.Value is not null) _KeepAlive(f4.Value);
-                    if (f5.Value is not null) _KeepAlive(f5.Value);
-                    if (f6.Value is not null) _KeepAlive(f6.Value);
-                    if (f7.Value is not null) _KeepAlive(f7.Value);
+                    _UnderlyingPtr = __MR_CSharp_TestStdFunction_ConstructFrom(f1 is not null ? f1.PassByMode : MR.CS.Misc._PassBy.default_arg, f1 is not null && f1.Value is not null ? f1.Value._UnderlyingPtr : null, f2 is not null ? f2.PassByMode : MR.CS.Misc._PassBy.default_arg, f2 is not null && f2.Value is not null ? f2.Value._UnderlyingPtr : null, f3 is not null ? f3.PassByMode : MR.CS.Misc._PassBy.default_arg, f3 is not null && f3.Value is not null ? f3.Value._UnderlyingPtr : null, f4 is not null ? f4.PassByMode : MR.CS.Misc._PassBy.default_arg, f4 is not null && f4.Value is not null ? f4.Value._UnderlyingPtr : null, f5 is not null ? f5.PassByMode : MR.CS.Misc._PassBy.default_arg, f5 is not null && f5.Value is not null ? f5.Value._UnderlyingPtr : null, f6 is not null ? f6.PassByMode : MR.CS.Misc._PassBy.default_arg, f6 is not null && f6.Value is not null ? f6.Value._UnderlyingPtr : null, f7 is not null ? f7.PassByMode : MR.CS.Misc._PassBy.default_arg, f7 is not null && f7.Value is not null ? f7.Value._UnderlyingPtr : null);
+                    if (f1 is not null && f1.Value is not null) _KeepAlive(f1.Value);
+                    if (f2 is not null && f2.Value is not null) _KeepAlive(f2.Value);
+                    if (f3 is not null && f3.Value is not null) _KeepAlive(f3.Value);
+                    if (f4 is not null && f4.Value is not null) _KeepAlive(f4.Value);
+                    if (f5 is not null && f5.Value is not null) _KeepAlive(f5.Value);
+                    if (f6 is not null && f6.Value is not null) _KeepAlive(f6.Value);
+                    if (f7 is not null && f7.Value is not null) _KeepAlive(f7.Value);
                     _FinalizeFields();
                 }
 

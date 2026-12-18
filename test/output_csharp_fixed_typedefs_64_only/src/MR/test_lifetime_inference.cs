@@ -64,12 +64,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::LifetimeInference::A` elementwise.
+                /// Parameter `x` defaults to `42`.
                 /// </summary>
-                public unsafe Const_A(int x) : this(null, is_owning: true)
+                public unsafe Const_A(int? x = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_LifetimeInference_A_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.LifetimeInference.A._Underlying *__MR_LifetimeInference_A_ConstructFrom(int x);
-                    _UnderlyingPtr = __MR_LifetimeInference_A_ConstructFrom(x);
+                    extern static unsafe MR.CS.LifetimeInference.A._Underlying *__MR_LifetimeInference_A_ConstructFrom(int *x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_LifetimeInference_A_ConstructFrom(x.HasValue ? &__deref_x : null);
                     _FinalizeFields();
                 }
 
@@ -185,12 +187,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::LifetimeInference::A` elementwise.
+                /// Parameter `x` defaults to `42`.
                 /// </summary>
-                public unsafe A(int x) : this(null, is_owning: true)
+                public unsafe A(int? x = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_LifetimeInference_A_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.LifetimeInference.A._Underlying *__MR_LifetimeInference_A_ConstructFrom(int x);
-                    _UnderlyingPtr = __MR_LifetimeInference_A_ConstructFrom(x);
+                    extern static unsafe MR.CS.LifetimeInference.A._Underlying *__MR_LifetimeInference_A_ConstructFrom(int *x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_LifetimeInference_A_ConstructFrom(x.HasValue ? &__deref_x : null);
                     _FinalizeFields();
                 }
 
@@ -338,12 +342,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::LifetimeInference::B` elementwise.
+                /// Parameter `x` defaults to `42`.
                 /// </summary>
-                public unsafe Const_B(int x) : this(null, is_owning: true)
+                public unsafe Const_B(int? x = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_LifetimeInference_B_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.LifetimeInference.B._Underlying *__MR_LifetimeInference_B_ConstructFrom(int x);
-                    _UnderlyingPtr = __MR_LifetimeInference_B_ConstructFrom(x);
+                    extern static unsafe MR.CS.LifetimeInference.B._Underlying *__MR_LifetimeInference_B_ConstructFrom(int *x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_LifetimeInference_B_ConstructFrom(x.HasValue ? &__deref_x : null);
                     _FinalizeFields();
                 }
 
@@ -459,12 +465,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::LifetimeInference::B` elementwise.
+                /// Parameter `x` defaults to `42`.
                 /// </summary>
-                public unsafe B(int x) : this(null, is_owning: true)
+                public unsafe B(int? x = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_LifetimeInference_B_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.LifetimeInference.B._Underlying *__MR_LifetimeInference_B_ConstructFrom(int x);
-                    _UnderlyingPtr = __MR_LifetimeInference_B_ConstructFrom(x);
+                    extern static unsafe MR.CS.LifetimeInference.B._Underlying *__MR_LifetimeInference_B_ConstructFrom(int *x);
+                    int __deref_x = x.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_LifetimeInference_B_ConstructFrom(x.HasValue ? &__deref_x : null);
                     _FinalizeFields();
                 }
 

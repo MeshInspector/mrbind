@@ -159,10 +159,11 @@ MR_C_API MR_UnmentionedTemplates_Inner_int32_t *MR_UnmentionedTemplates_Inner_in
 MR_C_API MR_UnmentionedTemplates_Inner_int32_t *MR_UnmentionedTemplates_Inner_int32_t_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::Inner<int32_t>` elementwise.
+// Parameter `value` has a default argument: `{}`, pass a null pointer to use it.
 // The reference to the parameter `value` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_Inner_int32_t_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_Inner_int32_t *MR_UnmentionedTemplates_Inner_int32_t_ConstructFrom(int32_t value);
+MR_C_API MR_UnmentionedTemplates_Inner_int32_t *MR_UnmentionedTemplates_Inner_int32_t_ConstructFrom(const int32_t *value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -219,9 +220,10 @@ MR_C_API MR_UnmentionedTemplates_Inner_float *MR_UnmentionedTemplates_Inner_floa
 MR_C_API MR_UnmentionedTemplates_Inner_float *MR_UnmentionedTemplates_Inner_float_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::Inner<float>` elementwise.
+// Parameter `value` has a default argument: `{}`, pass a null pointer to use it.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_Inner_float_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_Inner_float *MR_UnmentionedTemplates_Inner_float_ConstructFrom(float value);
+MR_C_API MR_UnmentionedTemplates_Inner_float *MR_UnmentionedTemplates_Inner_float_ConstructFrom(const float *value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -278,9 +280,10 @@ MR_C_API MR_UnmentionedTemplates_Inner_char *MR_UnmentionedTemplates_Inner_char_
 MR_C_API MR_UnmentionedTemplates_Inner_char *MR_UnmentionedTemplates_Inner_char_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::Inner<char>` elementwise.
+// Parameter `value` has a default argument: `{}`, pass a null pointer to use it.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_Inner_char_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_Inner_char *MR_UnmentionedTemplates_Inner_char_ConstructFrom(char value);
+MR_C_API MR_UnmentionedTemplates_Inner_char *MR_UnmentionedTemplates_Inner_char_ConstructFrom(const char *value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -338,10 +341,11 @@ MR_C_API MR_UnmentionedTemplates_Inner_int16_t *MR_UnmentionedTemplates_Inner_in
 MR_C_API MR_UnmentionedTemplates_Inner_int16_t *MR_UnmentionedTemplates_Inner_int16_t_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::Inner<int16_t>` elementwise.
+// Parameter `value` has a default argument: `{}`, pass a null pointer to use it.
 // The reference to the parameter `value` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_Inner_int16_t_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_Inner_int16_t *MR_UnmentionedTemplates_Inner_int16_t_ConstructFrom(int16_t value);
+MR_C_API MR_UnmentionedTemplates_Inner_int16_t *MR_UnmentionedTemplates_Inner_int16_t_ConstructFrom(const int16_t *value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -399,10 +403,11 @@ MR_C_API MR_UnmentionedTemplates_Inner_uint8_t *MR_UnmentionedTemplates_Inner_ui
 MR_C_API MR_UnmentionedTemplates_Inner_uint8_t *MR_UnmentionedTemplates_Inner_uint8_t_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::Inner<uint8_t>` elementwise.
+// Parameter `value` has a default argument: `{}`, pass a null pointer to use it.
 // The reference to the parameter `value` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_Inner_uint8_t_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_Inner_uint8_t *MR_UnmentionedTemplates_Inner_uint8_t_ConstructFrom(uint8_t value);
+MR_C_API MR_UnmentionedTemplates_Inner_uint8_t *MR_UnmentionedTemplates_Inner_uint8_t_ConstructFrom(const uint8_t *value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -459,9 +464,10 @@ MR_C_API MR_UnmentionedTemplates_Inner_double *MR_UnmentionedTemplates_Inner_dou
 MR_C_API MR_UnmentionedTemplates_Inner_double *MR_UnmentionedTemplates_Inner_double_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::Inner<double>` elementwise.
+// Parameter `value` has a default argument: `{}`, pass a null pointer to use it.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_Inner_double_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_Inner_double *MR_UnmentionedTemplates_Inner_double_ConstructFrom(double value);
+MR_C_API MR_UnmentionedTemplates_Inner_double *MR_UnmentionedTemplates_Inner_double_ConstructFrom(const double *value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -519,6 +525,7 @@ MR_C_API MR_UnmentionedTemplates_Inner_MR_UnmentionedTemplates_Inner_char_ptr *M
 MR_C_API MR_UnmentionedTemplates_Inner_MR_UnmentionedTemplates_Inner_char_ptr *MR_UnmentionedTemplates_Inner_MR_UnmentionedTemplates_Inner_char_ptr_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::Inner<MR::UnmentionedTemplates::Inner<char> *>` elementwise.
+// Parameter `value` defaults to a null pointer in C++.
 // The reference to the parameter `value` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_Inner_MR_UnmentionedTemplates_Inner_char_ptr_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
@@ -580,10 +587,11 @@ MR_C_API MR_UnmentionedTemplates_Base_int32_t *MR_UnmentionedTemplates_Base_int3
 MR_C_API MR_UnmentionedTemplates_Base_int32_t *MR_UnmentionedTemplates_Base_int32_t_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::Base<int32_t>` elementwise.
+// Parameter `base_value` has a default argument: `{}`, pass a null pointer to use it.
 // The reference to the parameter `base_value` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_Base_int32_t_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_Base_int32_t *MR_UnmentionedTemplates_Base_int32_t_ConstructFrom(int32_t base_value);
+MR_C_API MR_UnmentionedTemplates_Base_int32_t *MR_UnmentionedTemplates_Base_int32_t_ConstructFrom(const int32_t *base_value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -640,9 +648,10 @@ MR_C_API MR_UnmentionedTemplates_Base_float *MR_UnmentionedTemplates_Base_float_
 MR_C_API MR_UnmentionedTemplates_Base_float *MR_UnmentionedTemplates_Base_float_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::Base<float>` elementwise.
+// Parameter `base_value` has a default argument: `{}`, pass a null pointer to use it.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_Base_float_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_Base_float *MR_UnmentionedTemplates_Base_float_ConstructFrom(float base_value);
+MR_C_API MR_UnmentionedTemplates_Base_float *MR_UnmentionedTemplates_Base_float_ConstructFrom(const float *base_value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -700,6 +709,7 @@ MR_C_API MR_UnmentionedTemplates_Base_MR_UnmentionedTemplates_Inner_char_ptr *MR
 MR_C_API MR_UnmentionedTemplates_Base_MR_UnmentionedTemplates_Inner_char_ptr *MR_UnmentionedTemplates_Base_MR_UnmentionedTemplates_Inner_char_ptr_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::Base<MR::UnmentionedTemplates::Inner<char> *>` elementwise.
+// Parameter `base_value` defaults to a null pointer in C++.
 // The reference to the parameter `base_value` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_Base_MR_UnmentionedTemplates_Inner_char_ptr_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
@@ -1016,10 +1026,11 @@ MR_C_API MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplate
 MR_C_API MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::InMemberPointer<int32_t>` elementwise.
+// Parameter `value` has a default argument: `{}`, pass a null pointer to use it.
 // The reference to the parameter `value` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InMemberPointer_int32_t_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_ConstructFrom(int32_t value);
+MR_C_API MR_UnmentionedTemplates_InMemberPointer_int32_t *MR_UnmentionedTemplates_InMemberPointer_int32_t_ConstructFrom(const int32_t *value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -1077,10 +1088,11 @@ MR_C_API MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_In
 MR_C_API MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::InUsingCtor<int32_t>` elementwise.
+// Parameter `value` has a default argument: `{}`, pass a null pointer to use it.
 // The reference to the parameter `value` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingCtor_int32_t_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_ConstructFrom(int32_t value);
+MR_C_API MR_UnmentionedTemplates_InUsingCtor_int32_t *MR_UnmentionedTemplates_InUsingCtor_int32_t_ConstructFrom(const int32_t *value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -1138,10 +1150,11 @@ MR_C_API MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_
 MR_C_API MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::InUsingMethod<int32_t>` elementwise.
+// Parameter `value` has a default argument: `{}`, pass a null pointer to use it.
 // The reference to the parameter `value` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingMethod_int32_t_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_ConstructFrom(int32_t value);
+MR_C_API MR_UnmentionedTemplates_InUsingMethod_int32_t *MR_UnmentionedTemplates_InUsingMethod_int32_t_ConstructFrom(const int32_t *value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -1199,10 +1212,11 @@ MR_C_API MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_I
 MR_C_API MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::InUsingField<int32_t>` elementwise.
+// Parameter `value` has a default argument: `{}`, pass a null pointer to use it.
 // The reference to the parameter `value` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingField_int32_t_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_ConstructFrom(int32_t value);
+MR_C_API MR_UnmentionedTemplates_InUsingField_int32_t *MR_UnmentionedTemplates_InUsingField_int32_t_ConstructFrom(const int32_t *value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -1260,10 +1274,11 @@ MR_C_API MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplat
 MR_C_API MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::InUsingStaticVar<int32_t>` elementwise.
+// Parameter `value` has a default argument: `{}`, pass a null pointer to use it.
 // The reference to the parameter `value` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InUsingStaticVar_int32_t_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_ConstructFrom(int32_t value);
+MR_C_API MR_UnmentionedTemplates_InUsingStaticVar_int32_t *MR_UnmentionedTemplates_InUsingStaticVar_int32_t_ConstructFrom(const int32_t *value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -1324,10 +1339,11 @@ MR_C_API MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemp
 MR_C_API MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::InNotImportedMethod<int32_t>` elementwise.
+// Parameter `value` has a default argument: `{}`, pass a null pointer to use it.
 // The reference to the parameter `value` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_InNotImportedMethod_int32_t_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_ConstructFrom(int32_t value);
+MR_C_API MR_UnmentionedTemplates_InNotImportedMethod_int32_t *MR_UnmentionedTemplates_InNotImportedMethod_int32_t_ConstructFrom(const int32_t *value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.
@@ -1488,10 +1504,11 @@ MR_C_API MR_UnmentionedTemplates_SkippedBase_int32_t *MR_UnmentionedTemplates_Sk
 MR_C_API MR_UnmentionedTemplates_SkippedBase_int32_t *MR_UnmentionedTemplates_SkippedBase_int32_t_DefaultConstructArray(size_t num_elems);
 
 // Constructs `MR::UnmentionedTemplates::SkippedBase<int32_t>` elementwise.
+// Parameter `value` has a default argument: `{}`, pass a null pointer to use it.
 // The reference to the parameter `value` might be preserved in the constructed object.
 // Never returns null. Returns an instance allocated on the heap! Must call `MR_UnmentionedTemplates_SkippedBase_int32_t_Destroy()` to free it when you're done using it.
 // When this function is called, this object will drop any object references it held previously.
-MR_C_API MR_UnmentionedTemplates_SkippedBase_int32_t *MR_UnmentionedTemplates_SkippedBase_int32_t_ConstructFrom(int32_t value);
+MR_C_API MR_UnmentionedTemplates_SkippedBase_int32_t *MR_UnmentionedTemplates_SkippedBase_int32_t_ConstructFrom(const int32_t *value);
 
 // Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
 // The reference to the parameter `ptr` might be preserved in the return value.

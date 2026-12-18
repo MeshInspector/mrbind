@@ -64,12 +64,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Inner&lt;float&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe Const_Inner_Float(float value) : this(null, is_owning: true)
+                public unsafe Const_Inner_Float(float? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_float_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Float._Underlying *__MR_UnmentionedTemplates_Inner_float_ConstructFrom(float value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_float_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Float._Underlying *__MR_UnmentionedTemplates_Inner_float_ConstructFrom(float *value);
+                    float __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_float_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -121,12 +123,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Inner&lt;float&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe Inner_Float(float value) : this(null, is_owning: true)
+                public unsafe Inner_Float(float? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_float_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Float._Underlying *__MR_UnmentionedTemplates_Inner_float_ConstructFrom(float value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_float_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Float._Underlying *__MR_UnmentionedTemplates_Inner_float_ConstructFrom(float *value);
+                    float __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_float_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -254,12 +258,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Inner&lt;char&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe Const_Inner_Char(byte value) : this(null, is_owning: true)
+                public unsafe Const_Inner_Char(byte? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_char_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Char._Underlying *__MR_UnmentionedTemplates_Inner_char_ConstructFrom(byte value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_char_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Char._Underlying *__MR_UnmentionedTemplates_Inner_char_ConstructFrom(byte *value);
+                    byte __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_char_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -311,12 +317,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Inner&lt;char&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe Inner_Char(byte value) : this(null, is_owning: true)
+                public unsafe Inner_Char(byte? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_char_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Char._Underlying *__MR_UnmentionedTemplates_Inner_char_ConstructFrom(byte value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_char_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Char._Underlying *__MR_UnmentionedTemplates_Inner_char_ConstructFrom(byte *value);
+                    byte __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_char_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -444,12 +452,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Inner&lt;short&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe Const_Inner_Short(short value) : this(null, is_owning: true)
+                public unsafe Const_Inner_Short(short? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_short_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Short._Underlying *__MR_UnmentionedTemplates_Inner_short_ConstructFrom(short value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_short_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Short._Underlying *__MR_UnmentionedTemplates_Inner_short_ConstructFrom(short *value);
+                    short __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_short_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -501,12 +511,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Inner&lt;short&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe Inner_Short(short value) : this(null, is_owning: true)
+                public unsafe Inner_Short(short? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_short_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Short._Underlying *__MR_UnmentionedTemplates_Inner_short_ConstructFrom(short value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_short_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Short._Underlying *__MR_UnmentionedTemplates_Inner_short_ConstructFrom(short *value);
+                    short __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_short_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -634,12 +646,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Inner&lt;double&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe Const_Inner_Double(double value) : this(null, is_owning: true)
+                public unsafe Const_Inner_Double(double? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_double_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Double._Underlying *__MR_UnmentionedTemplates_Inner_double_ConstructFrom(double value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_double_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Double._Underlying *__MR_UnmentionedTemplates_Inner_double_ConstructFrom(double *value);
+                    double __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_double_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -691,12 +705,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Inner&lt;double&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe Inner_Double(double value) : this(null, is_owning: true)
+                public unsafe Inner_Double(double? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_double_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Double._Underlying *__MR_UnmentionedTemplates_Inner_double_ConstructFrom(double value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_double_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.Inner_Double._Underlying *__MR_UnmentionedTemplates_Inner_double_ConstructFrom(double *value);
+                    double __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_Inner_double_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -837,7 +853,7 @@ public static partial class MR
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Inner&lt;MR::UnmentionedTemplates::Inner&lt;char&gt; *&gt;` elementwise.
                 /// </summary>
-                public unsafe Const_Inner_MRUnmentionedTemplatesInnerCharPtr(MR.CS.UnmentionedTemplates.Inner_Char? value) : this(null, is_owning: true)
+                public unsafe Const_Inner_MRUnmentionedTemplatesInnerCharPtr(MR.CS.UnmentionedTemplates.Inner_Char? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_MR_UnmentionedTemplates_Inner_char_ptr_ConstructFrom", ExactSpelling = true)]
                     extern static unsafe MR.CS.UnmentionedTemplates.Inner_MRUnmentionedTemplatesInnerCharPtr._Underlying *__MR_UnmentionedTemplates_Inner_MR_UnmentionedTemplates_Inner_char_ptr_ConstructFrom(MR.CS.UnmentionedTemplates.Inner_Char._Underlying *value);
@@ -905,7 +921,7 @@ public static partial class MR
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Inner&lt;MR::UnmentionedTemplates::Inner&lt;char&gt; *&gt;` elementwise.
                 /// </summary>
-                public unsafe Inner_MRUnmentionedTemplatesInnerCharPtr(MR.CS.UnmentionedTemplates.Inner_Char? value) : this(null, is_owning: true)
+                public unsafe Inner_MRUnmentionedTemplatesInnerCharPtr(MR.CS.UnmentionedTemplates.Inner_Char? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Inner_MR_UnmentionedTemplates_Inner_char_ptr_ConstructFrom", ExactSpelling = true)]
                     extern static unsafe MR.CS.UnmentionedTemplates.Inner_MRUnmentionedTemplatesInnerCharPtr._Underlying *__MR_UnmentionedTemplates_Inner_MR_UnmentionedTemplates_Inner_char_ptr_ConstructFrom(MR.CS.UnmentionedTemplates.Inner_Char._Underlying *value);
@@ -1041,12 +1057,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Base&lt;float&gt;` elementwise.
+                /// Parameter `base_value` defaults to `{}`.
                 /// </summary>
-                public unsafe Const_Base_Float(float base_value) : this(null, is_owning: true)
+                public unsafe Const_Base_Float(float? base_value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_float_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.Base_Float._Underlying *__MR_UnmentionedTemplates_Base_float_ConstructFrom(float base_value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Base_float_ConstructFrom(base_value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.Base_Float._Underlying *__MR_UnmentionedTemplates_Base_float_ConstructFrom(float *base_value);
+                    float __deref_base_value = base_value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_Base_float_ConstructFrom(base_value.HasValue ? &__deref_base_value : null);
                     _FinalizeFields();
                 }
 
@@ -1101,12 +1119,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Base&lt;float&gt;` elementwise.
+                /// Parameter `base_value` defaults to `{}`.
                 /// </summary>
-                public unsafe Base_Float(float base_value) : this(null, is_owning: true)
+                public unsafe Base_Float(float? base_value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_float_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.Base_Float._Underlying *__MR_UnmentionedTemplates_Base_float_ConstructFrom(float base_value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_Base_float_ConstructFrom(base_value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.Base_Float._Underlying *__MR_UnmentionedTemplates_Base_float_ConstructFrom(float *base_value);
+                    float __deref_base_value = base_value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_Base_float_ConstructFrom(base_value.HasValue ? &__deref_base_value : null);
                     _FinalizeFields();
                 }
 
@@ -1250,7 +1270,7 @@ public static partial class MR
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Base&lt;MR::UnmentionedTemplates::Inner&lt;char&gt; *&gt;` elementwise.
                 /// </summary>
-                public unsafe Const_Base_MRUnmentionedTemplatesInnerCharPtr(MR.CS.UnmentionedTemplates.Inner_Char? base_value) : this(null, is_owning: true)
+                public unsafe Const_Base_MRUnmentionedTemplatesInnerCharPtr(MR.CS.UnmentionedTemplates.Inner_Char? base_value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_MR_UnmentionedTemplates_Inner_char_ptr_ConstructFrom", ExactSpelling = true)]
                     extern static unsafe MR.CS.UnmentionedTemplates.Base_MRUnmentionedTemplatesInnerCharPtr._Underlying *__MR_UnmentionedTemplates_Base_MR_UnmentionedTemplates_Inner_char_ptr_ConstructFrom(MR.CS.UnmentionedTemplates.Inner_Char._Underlying *base_value);
@@ -1321,7 +1341,7 @@ public static partial class MR
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::Base&lt;MR::UnmentionedTemplates::Inner&lt;char&gt; *&gt;` elementwise.
                 /// </summary>
-                public unsafe Base_MRUnmentionedTemplatesInnerCharPtr(MR.CS.UnmentionedTemplates.Inner_Char? base_value) : this(null, is_owning: true)
+                public unsafe Base_MRUnmentionedTemplatesInnerCharPtr(MR.CS.UnmentionedTemplates.Inner_Char? base_value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_Base_MR_UnmentionedTemplates_Inner_char_ptr_ConstructFrom", ExactSpelling = true)]
                     extern static unsafe MR.CS.UnmentionedTemplates.Base_MRUnmentionedTemplatesInnerCharPtr._Underlying *__MR_UnmentionedTemplates_Base_MR_UnmentionedTemplates_Inner_char_ptr_ConstructFrom(MR.CS.UnmentionedTemplates.Inner_Char._Underlying *base_value);
@@ -2070,12 +2090,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::InMemberPointer&lt;int&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe Const_InMemberPointer_Int(int value) : this(null, is_owning: true)
+                public unsafe Const_InMemberPointer_Int(int? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *__MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(int value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *__MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(int *value);
+                    int __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -2128,12 +2150,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::InMemberPointer&lt;int&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe InMemberPointer_Int(int value) : this(null, is_owning: true)
+                public unsafe InMemberPointer_Int(int? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *__MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(int value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.InMemberPointer_Int._Underlying *__MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(int *value);
+                    int __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InMemberPointer_int_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -2262,12 +2286,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::InUsingCtor&lt;int&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe Const_InUsingCtor_Int(int value) : this(null, is_owning: true)
+                public unsafe Const_InUsingCtor_Int(int? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *__MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(int value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *__MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(int *value);
+                    int __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -2320,12 +2346,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::InUsingCtor&lt;int&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe InUsingCtor_Int(int value) : this(null, is_owning: true)
+                public unsafe InUsingCtor_Int(int? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *__MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(int value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingCtor_Int._Underlying *__MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(int *value);
+                    int __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingCtor_int_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -2453,12 +2481,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::InUsingMethod&lt;int&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe Const_InUsingMethod_Int(int value) : this(null, is_owning: true)
+                public unsafe Const_InUsingMethod_Int(int? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *__MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(int value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *__MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(int *value);
+                    int __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -2510,12 +2540,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::InUsingMethod&lt;int&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe InUsingMethod_Int(int value) : this(null, is_owning: true)
+                public unsafe InUsingMethod_Int(int? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *__MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(int value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingMethod_Int._Underlying *__MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(int *value);
+                    int __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingMethod_int_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -2643,12 +2675,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::InUsingField&lt;int&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe Const_InUsingField_Int(int value) : this(null, is_owning: true)
+                public unsafe Const_InUsingField_Int(int? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingField_int_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *__MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(int value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *__MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(int *value);
+                    int __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -2700,12 +2734,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::InUsingField&lt;int&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe InUsingField_Int(int value) : this(null, is_owning: true)
+                public unsafe InUsingField_Int(int? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingField_int_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *__MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(int value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingField_Int._Underlying *__MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(int *value);
+                    int __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingField_int_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -2833,12 +2869,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::InUsingStaticVar&lt;int&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe Const_InUsingStaticVar_Int(int value) : this(null, is_owning: true)
+                public unsafe Const_InUsingStaticVar_Int(int? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *__MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(int value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *__MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(int *value);
+                    int __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 
@@ -2890,12 +2928,14 @@ public static partial class MR
 
                 /// <summary>
                 /// Constructs `MR::UnmentionedTemplates::InUsingStaticVar&lt;int&gt;` elementwise.
+                /// Parameter `value` defaults to `{}`.
                 /// </summary>
-                public unsafe InUsingStaticVar_Int(int value) : this(null, is_owning: true)
+                public unsafe InUsingStaticVar_Int(int? value = null) : this(null, is_owning: true)
                 {
                     [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom", ExactSpelling = true)]
-                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *__MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(int value);
-                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(value);
+                    extern static unsafe MR.CS.UnmentionedTemplates.InUsingStaticVar_Int._Underlying *__MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(int *value);
+                    int __deref_value = value.GetValueOrDefault();
+                    _UnderlyingPtr = __MR_UnmentionedTemplates_InUsingStaticVar_int_ConstructFrom(value.HasValue ? &__deref_value : null);
                     _FinalizeFields();
                 }
 

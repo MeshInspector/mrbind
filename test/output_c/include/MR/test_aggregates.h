@@ -40,6 +40,35 @@ typedef struct MR_Aggregates_D MR_Aggregates_D;
 /// Supported `MR_C_PassBy` modes: `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
 typedef struct MR_Aggregates_E MR_Aggregates_E;
 
+// Default member initializers become default arguments of the elementwise constructor.
+typedef enum MR_Aggregates_Color
+{
+    MR_Aggregates_Color_red = 0,
+    MR_Aggregates_Color_green = 1,
+} MR_Aggregates_Color;
+
+/// Generated from class `MR::Aggregates::F`.
+/// Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct`, `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_Aggregates_F MR_Aggregates_F;
+
+// Like in C++ functions, only the trailing default arguments are kept. Here `a` doesn't get one.
+/// Generated from class `MR::Aggregates::G`.
+/// Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct`, `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_Aggregates_G MR_Aggregates_G;
+
+// Initializers that refer to the class itself don't become default arguments. Neither do the ones before them.
+/// Generated from class `MR::Aggregates::H`.
+/// Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct`, `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_Aggregates_H MR_Aggregates_H;
+
+/// Generated from class `MR::Aggregates::I`.
+/// Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct`, `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_Aggregates_I MR_Aggregates_I;
+
+/// Generated from class `MR::Aggregates::J<int>`.
+/// Supported `MR_C_PassBy` modes: `MR_C_PassBy_DefaultConstruct`, `MR_C_PassBy_Copy`, `MR_C_PassBy_Move` (and `MR_C_PassBy_DefaultArgument` and `MR_C_PassBy_NoObject` if supported by the callee).
+typedef struct MR_Aggregates_J_int MR_Aggregates_J_int;
+
 /// Returns a pointer to a member variable of class `MR::Aggregates::A` named `x`.
 /// Parameter `_this` can not be null. It is a single object.
 /// The returned pointer will never be null. It is non-owning, do NOT destroy it.
@@ -794,6 +823,549 @@ MR_C_API void MR_Aggregates_E_DestroyArray(const MR_Aggregates_E *_this);
 /// The returned pointer will never be null. It is non-owning, do NOT destroy it.
 /// When this function is called, this object will drop any object references it held previously.
 MR_C_API MR_Aggregates_E *MR_Aggregates_E_AssignFromAnother(MR_Aggregates_E *_this, const MR_Aggregates_E *_other);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::F` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_F_Get_a(const MR_Aggregates_F *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::F` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `a`.
+MR_C_API void MR_Aggregates_F_Set_a(MR_Aggregates_F *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::F` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_F_GetMutable_a(MR_Aggregates_F *_this);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::F` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_F_Get_b(const MR_Aggregates_F *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::F` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `b`.
+MR_C_API void MR_Aggregates_F_Set_b(MR_Aggregates_F *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::F` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_F_GetMutable_b(MR_Aggregates_F *_this);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::F` named `c`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const float *MR_Aggregates_F_Get_c(const MR_Aggregates_F *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::F` named `c`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `c`.
+MR_C_API void MR_Aggregates_F_Set_c(MR_Aggregates_F *_this, float value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::F` named `c`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API float *MR_Aggregates_F_GetMutable_c(MR_Aggregates_F *_this);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::F` named `d`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const MR_C_std_string *MR_Aggregates_F_Get_d(const MR_Aggregates_F *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::F` named `d`.
+/// Parameter `_this` can not be null. It is a single object.
+/// Parameter `value` can not be null.
+/// If `value_end` is null, then `value` is assumed to be null-terminated.
+/// The reference to the parameter `value` might be preserved in this object in element `d`.
+/// When this function is called, this object will drop object references it held previously in `d`.
+MR_C_API void MR_Aggregates_F_Set_d(MR_Aggregates_F *_this, const char *value, const char *value_end);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::F` named `d`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API MR_C_std_string *MR_Aggregates_F_GetMutable_d(MR_Aggregates_F *_this);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::F` named `e`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const MR_Aggregates_Color *MR_Aggregates_F_Get_e(const MR_Aggregates_F *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::F` named `e`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The reference to the parameter `value` might be preserved in this object in element `e`.
+/// When this function is called, this object will drop object references it held previously in `e`.
+MR_C_API void MR_Aggregates_F_Set_e(MR_Aggregates_F *_this, MR_Aggregates_Color value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::F` named `e`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API MR_Aggregates_Color *MR_Aggregates_F_GetMutable_e(MR_Aggregates_F *_this);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::F` named `f`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_F_Get_f(const MR_Aggregates_F *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::F` named `f`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `f`.
+MR_C_API void MR_Aggregates_F_Set_f(MR_Aggregates_F *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::F` named `f`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_F_GetMutable_f(MR_Aggregates_F *_this);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::F` named `g`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const MR_C_std_string *MR_Aggregates_F_Get_g(const MR_Aggregates_F *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::F` named `g`.
+/// Parameter `_this` can not be null. It is a single object.
+/// Parameter `value` can not be null.
+/// If `value_end` is null, then `value` is assumed to be null-terminated.
+/// The reference to the parameter `value` might be preserved in this object in element `g`.
+/// When this function is called, this object will drop object references it held previously in `g`.
+MR_C_API void MR_Aggregates_F_Set_g(MR_Aggregates_F *_this, const char *value, const char *value_end);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::F` named `g`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API MR_C_std_string *MR_Aggregates_F_GetMutable_g(MR_Aggregates_F *_this);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::F` named `h`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_F_Get_h(const MR_Aggregates_F *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::F` named `h`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `h`.
+MR_C_API void MR_Aggregates_F_Set_h(MR_Aggregates_F *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::F` named `h`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_F_GetMutable_h(MR_Aggregates_F *_this);
+
+/// Constructs an empty (default-constructed) instance.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_F_Destroy()` to free it when you're done using it.
+MR_C_API MR_Aggregates_F *MR_Aggregates_F_DefaultConstruct(void);
+
+/// Constructs an array of empty (default-constructed) instances, of the specified size. Will never return null.
+/// The array must be destroyed using `MR_Aggregates_F_DestroyArray()`.
+/// Use `MR_Aggregates_F_OffsetMutablePtr()` and `MR_Aggregates_F_OffsetPtr()` to access the array elements.
+MR_C_API MR_Aggregates_F *MR_Aggregates_F_DefaultConstructArray(size_t num_elems);
+
+/// Constructs `MR::Aggregates::F` elementwise.
+/// Parameter `b` has a default argument: `2`, pass a null pointer to use it.
+/// Parameter `c` has a default argument: `3.5f`, pass a null pointer to use it.
+/// If `d_end` is null, then `d` is assumed to be null-terminated.
+/// Non-null `d_end` requires a non-null `d`.
+/// Parameter `d` has a default argument: `"hi"`, pass a null pointer to both it and `d_end` to use it.
+/// The reference to the parameter `d` might be preserved in the constructed object.
+/// Parameter `e` has a default argument: `MR::Aggregates::Color::green`, pass a null pointer to use it.
+/// The reference to the parameter `e` might be preserved in the constructed object.
+/// Parameter `f` has a default argument: `defaultCount`, pass a null pointer to use it.
+/// If `g_end` is null, then `g` is assumed to be null-terminated.
+/// Non-null `g_end` requires a non-null `g`.
+/// Parameter `g` has a default argument: `{"x"}`, pass a null pointer to both it and `g_end` to use it.
+/// The reference to the parameter `g` might be preserved in the constructed object.
+/// Parameter `h` has a default argument: `{}`, pass a null pointer to use it.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_F_Destroy()` to free it when you're done using it.
+/// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_Aggregates_F *MR_Aggregates_F_ConstructFrom(int a, const int *b, const float *c, const char *d, const char *d_end, const MR_Aggregates_Color *e, const int *f, const char *g, const char *g_end, const int *h);
+
+/// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+/// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_Aggregates_F *MR_Aggregates_F_OffsetPtr(const MR_Aggregates_F *ptr, ptrdiff_t i);
+
+/// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+/// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_Aggregates_F *MR_Aggregates_F_OffsetMutablePtr(MR_Aggregates_F *ptr, ptrdiff_t i);
+
+/// Generated from constructor `MR::Aggregates::F::F`.
+/// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_F_Destroy()` to free it when you're done using it.
+MR_C_API MR_Aggregates_F *MR_Aggregates_F_ConstructFromAnother(MR_C_PassBy _other_pass_by, MR_Aggregates_F *_other);
+
+/// Destroys a heap-allocated instance of `MR_Aggregates_F`. Does nothing if the pointer is null.
+MR_C_API void MR_Aggregates_F_Destroy(const MR_Aggregates_F *_this);
+
+/// Destroys a heap-allocated array of `MR_Aggregates_F`. Does nothing if the pointer is null.
+MR_C_API void MR_Aggregates_F_DestroyArray(const MR_Aggregates_F *_this);
+
+/// Generated from method `MR::Aggregates::F::operator=`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_Aggregates_F *MR_Aggregates_F_AssignFromAnother(MR_Aggregates_F *_this, MR_C_PassBy _other_pass_by, MR_Aggregates_F *_other);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::G` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_G_Get_a(const MR_Aggregates_G *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::G` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `a`.
+MR_C_API void MR_Aggregates_G_Set_a(MR_Aggregates_G *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::G` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_G_GetMutable_a(MR_Aggregates_G *_this);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::G` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_G_Get_b(const MR_Aggregates_G *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::G` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `b`.
+MR_C_API void MR_Aggregates_G_Set_b(MR_Aggregates_G *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::G` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_G_GetMutable_b(MR_Aggregates_G *_this);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::G` named `c`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_G_Get_c(const MR_Aggregates_G *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::G` named `c`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `c`.
+MR_C_API void MR_Aggregates_G_Set_c(MR_Aggregates_G *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::G` named `c`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_G_GetMutable_c(MR_Aggregates_G *_this);
+
+/// Constructs an empty (default-constructed) instance.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_G_Destroy()` to free it when you're done using it.
+MR_C_API MR_Aggregates_G *MR_Aggregates_G_DefaultConstruct(void);
+
+/// Constructs an array of empty (default-constructed) instances, of the specified size. Will never return null.
+/// The array must be destroyed using `MR_Aggregates_G_DestroyArray()`.
+/// Use `MR_Aggregates_G_OffsetMutablePtr()` and `MR_Aggregates_G_OffsetPtr()` to access the array elements.
+MR_C_API MR_Aggregates_G *MR_Aggregates_G_DefaultConstructArray(size_t num_elems);
+
+/// Constructs `MR::Aggregates::G` elementwise.
+/// Parameter `c` has a default argument: `3`, pass a null pointer to use it.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_G_Destroy()` to free it when you're done using it.
+/// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_Aggregates_G *MR_Aggregates_G_ConstructFrom(int a, int b, const int *c);
+
+/// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+/// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_Aggregates_G *MR_Aggregates_G_OffsetPtr(const MR_Aggregates_G *ptr, ptrdiff_t i);
+
+/// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+/// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_Aggregates_G *MR_Aggregates_G_OffsetMutablePtr(MR_Aggregates_G *ptr, ptrdiff_t i);
+
+/// Generated from constructor `MR::Aggregates::G::G`.
+/// Parameter `_other` can not be null. It is a single object.
+/// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_G_Destroy()` to free it when you're done using it.
+MR_C_API MR_Aggregates_G *MR_Aggregates_G_ConstructFromAnother(const MR_Aggregates_G *_other);
+
+/// Destroys a heap-allocated instance of `MR_Aggregates_G`. Does nothing if the pointer is null.
+MR_C_API void MR_Aggregates_G_Destroy(const MR_Aggregates_G *_this);
+
+/// Destroys a heap-allocated array of `MR_Aggregates_G`. Does nothing if the pointer is null.
+MR_C_API void MR_Aggregates_G_DestroyArray(const MR_Aggregates_G *_this);
+
+/// Generated from method `MR::Aggregates::G::operator=`.
+/// Parameter `_this` can not be null. It is a single object.
+/// Parameter `_other` can not be null. It is a single object.
+/// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_Aggregates_G *MR_Aggregates_G_AssignFromAnother(MR_Aggregates_G *_this, const MR_Aggregates_G *_other);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::H` named `k`.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+MR_C_API const int *MR_Aggregates_H_Get_k(void);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::H` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_H_Get_a(const MR_Aggregates_H *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::H` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `a`.
+MR_C_API void MR_Aggregates_H_Set_a(MR_Aggregates_H *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::H` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_H_GetMutable_a(MR_Aggregates_H *_this);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::H` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_H_Get_b(const MR_Aggregates_H *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::H` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `b`.
+MR_C_API void MR_Aggregates_H_Set_b(MR_Aggregates_H *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::H` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_H_GetMutable_b(MR_Aggregates_H *_this);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::H` named `c`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_H_Get_c(const MR_Aggregates_H *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::H` named `c`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `c`.
+MR_C_API void MR_Aggregates_H_Set_c(MR_Aggregates_H *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::H` named `c`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_H_GetMutable_c(MR_Aggregates_H *_this);
+
+/// Constructs an empty (default-constructed) instance.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_H_Destroy()` to free it when you're done using it.
+MR_C_API MR_Aggregates_H *MR_Aggregates_H_DefaultConstruct(void);
+
+/// Constructs an array of empty (default-constructed) instances, of the specified size. Will never return null.
+/// The array must be destroyed using `MR_Aggregates_H_DestroyArray()`.
+/// Use `MR_Aggregates_H_OffsetMutablePtr()` and `MR_Aggregates_H_OffsetPtr()` to access the array elements.
+MR_C_API MR_Aggregates_H *MR_Aggregates_H_DefaultConstructArray(size_t num_elems);
+
+/// Constructs `MR::Aggregates::H` elementwise.
+/// Parameter `c` has a default argument: `2`, pass a null pointer to use it.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_H_Destroy()` to free it when you're done using it.
+/// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_Aggregates_H *MR_Aggregates_H_ConstructFrom(int a, int b, const int *c);
+
+/// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+/// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_Aggregates_H *MR_Aggregates_H_OffsetPtr(const MR_Aggregates_H *ptr, ptrdiff_t i);
+
+/// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+/// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_Aggregates_H *MR_Aggregates_H_OffsetMutablePtr(MR_Aggregates_H *ptr, ptrdiff_t i);
+
+/// Generated from constructor `MR::Aggregates::H::H`.
+/// Parameter `_other` can not be null. It is a single object.
+/// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_H_Destroy()` to free it when you're done using it.
+MR_C_API MR_Aggregates_H *MR_Aggregates_H_ConstructFromAnother(const MR_Aggregates_H *_other);
+
+/// Destroys a heap-allocated instance of `MR_Aggregates_H`. Does nothing if the pointer is null.
+MR_C_API void MR_Aggregates_H_Destroy(const MR_Aggregates_H *_this);
+
+/// Destroys a heap-allocated array of `MR_Aggregates_H`. Does nothing if the pointer is null.
+MR_C_API void MR_Aggregates_H_DestroyArray(const MR_Aggregates_H *_this);
+
+/// Generated from method `MR::Aggregates::H::operator=`.
+/// Parameter `_this` can not be null. It is a single object.
+/// Parameter `_other` can not be null. It is a single object.
+/// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_Aggregates_H *MR_Aggregates_H_AssignFromAnother(MR_Aggregates_H *_this, const MR_Aggregates_H *_other);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::I` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_I_Get_a(const MR_Aggregates_I *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::I` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `a`.
+MR_C_API void MR_Aggregates_I_Set_a(MR_Aggregates_I *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::I` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_I_GetMutable_a(MR_Aggregates_I *_this);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::I` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_I_Get_b(const MR_Aggregates_I *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::I` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `b`.
+MR_C_API void MR_Aggregates_I_Set_b(MR_Aggregates_I *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::I` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_I_GetMutable_b(MR_Aggregates_I *_this);
+
+/// Constructs an empty (default-constructed) instance.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_I_Destroy()` to free it when you're done using it.
+MR_C_API MR_Aggregates_I *MR_Aggregates_I_DefaultConstruct(void);
+
+/// Constructs an array of empty (default-constructed) instances, of the specified size. Will never return null.
+/// The array must be destroyed using `MR_Aggregates_I_DestroyArray()`.
+/// Use `MR_Aggregates_I_OffsetMutablePtr()` and `MR_Aggregates_I_OffsetPtr()` to access the array elements.
+MR_C_API MR_Aggregates_I *MR_Aggregates_I_DefaultConstructArray(size_t num_elems);
+
+/// Constructs `MR::Aggregates::I` elementwise.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_I_Destroy()` to free it when you're done using it.
+/// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_Aggregates_I *MR_Aggregates_I_ConstructFrom(int a, int b);
+
+/// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+/// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_Aggregates_I *MR_Aggregates_I_OffsetPtr(const MR_Aggregates_I *ptr, ptrdiff_t i);
+
+/// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+/// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_Aggregates_I *MR_Aggregates_I_OffsetMutablePtr(MR_Aggregates_I *ptr, ptrdiff_t i);
+
+/// Generated from constructor `MR::Aggregates::I::I`.
+/// Parameter `_other` can not be null. It is a single object.
+/// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_I_Destroy()` to free it when you're done using it.
+MR_C_API MR_Aggregates_I *MR_Aggregates_I_ConstructFromAnother(const MR_Aggregates_I *_other);
+
+/// Destroys a heap-allocated instance of `MR_Aggregates_I`. Does nothing if the pointer is null.
+MR_C_API void MR_Aggregates_I_Destroy(const MR_Aggregates_I *_this);
+
+/// Destroys a heap-allocated array of `MR_Aggregates_I`. Does nothing if the pointer is null.
+MR_C_API void MR_Aggregates_I_DestroyArray(const MR_Aggregates_I *_this);
+
+/// Generated from method `MR::Aggregates::I::operator=`.
+/// Parameter `_this` can not be null. It is a single object.
+/// Parameter `_other` can not be null. It is a single object.
+/// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_Aggregates_I *MR_Aggregates_I_AssignFromAnother(MR_Aggregates_I *_this, const MR_Aggregates_I *_other);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::J<int>` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_J_int_Get_a(const MR_Aggregates_J_int *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::J<int>` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `a`.
+MR_C_API void MR_Aggregates_J_int_Set_a(MR_Aggregates_J_int *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::J<int>` named `a`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_J_int_GetMutable_a(MR_Aggregates_J_int *_this);
+
+/// Returns a pointer to a member variable of class `MR::Aggregates::J<int>` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API const int *MR_Aggregates_J_int_Get_b(const MR_Aggregates_J_int *_this);
+
+/// Modifies a member variable of class `MR::Aggregates::J<int>` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// When this function is called, this object will drop object references it held previously in `b`.
+MR_C_API void MR_Aggregates_J_int_Set_b(MR_Aggregates_J_int *_this, int value);
+
+/// Returns a mutable pointer to a member variable of class `MR::Aggregates::J<int>` named `b`.
+/// Parameter `_this` can not be null. It is a single object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// The reference to this object might be preserved as the return value.
+MR_C_API int *MR_Aggregates_J_int_GetMutable_b(MR_Aggregates_J_int *_this);
+
+/// Constructs an empty (default-constructed) instance.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_J_int_Destroy()` to free it when you're done using it.
+MR_C_API MR_Aggregates_J_int *MR_Aggregates_J_int_DefaultConstruct(void);
+
+/// Constructs an array of empty (default-constructed) instances, of the specified size. Will never return null.
+/// The array must be destroyed using `MR_Aggregates_J_int_DestroyArray()`.
+/// Use `MR_Aggregates_J_int_OffsetMutablePtr()` and `MR_Aggregates_J_int_OffsetPtr()` to access the array elements.
+MR_C_API MR_Aggregates_J_int *MR_Aggregates_J_int_DefaultConstructArray(size_t num_elems);
+
+/// Constructs `MR::Aggregates::J<int>` elementwise.
+/// Parameter `a` has a default argument: `int(7)`, pass a null pointer to use it.
+/// Parameter `b` has a default argument: `{}`, pass a null pointer to use it.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_J_int_Destroy()` to free it when you're done using it.
+/// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_Aggregates_J_int *MR_Aggregates_J_int_ConstructFrom(const int *a, const int *b);
+
+/// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+/// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API const MR_Aggregates_J_int *MR_Aggregates_J_int_OffsetPtr(const MR_Aggregates_J_int *ptr, ptrdiff_t i);
+
+/// Offsets a pointer to an array element by `i` positions (not bytes). Use only if you're certain that the pointer points to an array element.
+/// The reference to the parameter `ptr` might be preserved in the return value.
+MR_C_API MR_Aggregates_J_int *MR_Aggregates_J_int_OffsetMutablePtr(MR_Aggregates_J_int *ptr, ptrdiff_t i);
+
+/// Generated from constructor `MR::Aggregates::J<int>::J`.
+/// Parameter `_other` can not be null. It is a single object.
+/// The reference to things referred to by the parameter `_other` (if any) might be preserved in the constructed object.
+/// Never returns null. Returns an instance allocated on the heap! Must call `MR_Aggregates_J_int_Destroy()` to free it when you're done using it.
+MR_C_API MR_Aggregates_J_int *MR_Aggregates_J_int_ConstructFromAnother(const MR_Aggregates_J_int *_other);
+
+/// Destroys a heap-allocated instance of `MR_Aggregates_J_int`. Does nothing if the pointer is null.
+MR_C_API void MR_Aggregates_J_int_Destroy(const MR_Aggregates_J_int *_this);
+
+/// Destroys a heap-allocated array of `MR_Aggregates_J_int`. Does nothing if the pointer is null.
+MR_C_API void MR_Aggregates_J_int_DestroyArray(const MR_Aggregates_J_int *_this);
+
+/// Generated from method `MR::Aggregates::J<int>::operator=`.
+/// Parameter `_this` can not be null. It is a single object.
+/// Parameter `_other` can not be null. It is a single object.
+/// The reference to things referred to by the parameter `_other` (if any) might be preserved in this object.
+/// The returned pointer will never be null. It is non-owning, do NOT destroy it.
+/// When this function is called, this object will drop any object references it held previously.
+MR_C_API MR_Aggregates_J_int *MR_Aggregates_J_int_AssignFromAnother(MR_Aggregates_J_int *_this, const MR_Aggregates_J_int *_other);
 
 #ifdef __cplusplus
 } // extern "C"

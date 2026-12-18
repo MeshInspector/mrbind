@@ -840,3 +840,646 @@ MR_Aggregates_E *MR_Aggregates_E_AssignFromAnother(MR_Aggregates_E *_this, const
     ) // MRBINDC_TRY
 }
 
+const int *MR_Aggregates_F_Get_a(const MR_Aggregates_F *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::F *)(_this)).a);
+}
+
+void MR_Aggregates_F_Set_a(MR_Aggregates_F *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).a = value;
+}
+
+int *MR_Aggregates_F_GetMutable_a(MR_Aggregates_F *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).a);
+}
+
+const int *MR_Aggregates_F_Get_b(const MR_Aggregates_F *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::F *)(_this)).b);
+}
+
+void MR_Aggregates_F_Set_b(MR_Aggregates_F *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).b = value;
+}
+
+int *MR_Aggregates_F_GetMutable_b(MR_Aggregates_F *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).b);
+}
+
+const float *MR_Aggregates_F_Get_c(const MR_Aggregates_F *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::F *)(_this)).c);
+}
+
+void MR_Aggregates_F_Set_c(MR_Aggregates_F *_this, float value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).c = value;
+}
+
+float *MR_Aggregates_F_GetMutable_c(MR_Aggregates_F *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).c);
+}
+
+const MR_C_std_string *MR_Aggregates_F_Get_d(const MR_Aggregates_F *_this)
+{
+    return (const MR_C_std_string *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::F *)(_this)).d);
+}
+
+void MR_Aggregates_F_Set_d(MR_Aggregates_F *_this, const char *value, const char *value_end)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).d = ((value ? void() : MRBINDC_THROW("Parameter `value` can not be null.", void)), (value_end ? std::string(value, std::size_t(value_end - value)) : std::string(value)));
+}
+
+MR_C_std_string *MR_Aggregates_F_GetMutable_d(MR_Aggregates_F *_this)
+{
+    return (MR_C_std_string *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).d);
+}
+
+const MR_Aggregates_Color *MR_Aggregates_F_Get_e(const MR_Aggregates_F *_this)
+{
+    return (const MR_Aggregates_Color *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::F *)(_this)).e);
+}
+
+void MR_Aggregates_F_Set_e(MR_Aggregates_F *_this, MR_Aggregates_Color value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).e = ((MR::Aggregates::Color)value);
+}
+
+MR_Aggregates_Color *MR_Aggregates_F_GetMutable_e(MR_Aggregates_F *_this)
+{
+    return (MR_Aggregates_Color *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).e);
+}
+
+const int *MR_Aggregates_F_Get_f(const MR_Aggregates_F *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::F *)(_this)).f);
+}
+
+void MR_Aggregates_F_Set_f(MR_Aggregates_F *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).f = value;
+}
+
+int *MR_Aggregates_F_GetMutable_f(MR_Aggregates_F *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).f);
+}
+
+const MR_C_std_string *MR_Aggregates_F_Get_g(const MR_Aggregates_F *_this)
+{
+    return (const MR_C_std_string *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::F *)(_this)).g);
+}
+
+void MR_Aggregates_F_Set_g(MR_Aggregates_F *_this, const char *value, const char *value_end)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).g = ((value ? void() : MRBINDC_THROW("Parameter `value` can not be null.", void)), (value_end ? std::string(value, std::size_t(value_end - value)) : std::string(value)));
+}
+
+MR_C_std_string *MR_Aggregates_F_GetMutable_g(MR_Aggregates_F *_this)
+{
+    return (MR_C_std_string *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).g);
+}
+
+const int *MR_Aggregates_F_Get_h(const MR_Aggregates_F *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::F *)(_this)).h);
+}
+
+void MR_Aggregates_F_Set_h(MR_Aggregates_F *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).h = value;
+}
+
+int *MR_Aggregates_F_GetMutable_h(MR_Aggregates_F *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).h);
+}
+
+MR_Aggregates_F *MR_Aggregates_F_DefaultConstruct(void)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_F *)new MR::Aggregates::F(MR::Aggregates::F());
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_F *MR_Aggregates_F_DefaultConstructArray(size_t num_elems)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_F *)(new MR::Aggregates::F[num_elems]{});
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_F *MR_Aggregates_F_ConstructFrom(int a, const int *b, const float *c, const char *d, const char *d_end, const MR_Aggregates_Color *e, const int *f, const char *g, const char *g_end, const int *h)
+{
+    MRBINDC_TRY(
+    using namespace MR;
+    using namespace Aggregates;
+    return (MR_Aggregates_F *)new MR::Aggregates::F(MR::Aggregates::F{
+        a,
+        (b ? *b : static_cast<int>(2)),
+        (c ? *c : static_cast<float>(3.5F)),
+        (d ? (d_end ? std::string(d, std::size_t(d_end - d)) : std::string(d)) : std::string("hi")),
+        (e ? (MR::Aggregates::Color)(*e) : static_cast<MR::Aggregates::Color>(MR::Aggregates::Color::green)),
+        (f ? *f : static_cast<int>(defaultCount)),
+        (g ? (g_end ? std::string(g, std::size_t(g_end - g)) : std::string(g)) : std::string(std::string{"x"})),
+        (h ? *h : static_cast<int>(int{}))
+    });
+    ) // MRBINDC_TRY
+}
+
+const MR_Aggregates_F *MR_Aggregates_F_OffsetPtr(const MR_Aggregates_F *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (const MR_Aggregates_F *)(((const MR::Aggregates::F *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_F *MR_Aggregates_F_OffsetMutablePtr(MR_Aggregates_F *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_F *)(((MR::Aggregates::F *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_F *MR_Aggregates_F_ConstructFromAnother(MR_C_PassBy _other_pass_by, MR_Aggregates_F *_other)
+{
+    MRBINDC_TRY(
+    MRBINDC_CLASSARG_GUARD(_other, MR::Aggregates::F);
+    return (MR_Aggregates_F *)new MR::Aggregates::F(MR::Aggregates::F(
+        (MRBINDC_CLASSARG_DEF_CTOR(_other, MR::Aggregates::F) MRBINDC_CLASSARG_COPY(_other, (MR::Aggregates::F), MR::Aggregates::F) MRBINDC_CLASSARG_MOVE(_other, (MR::Aggregates::F), MR::Aggregates::F) MRBINDC_CLASSARG_NO_DEF_ARG(_other, MR_C_PassBy_DefaultArgument, MR::Aggregates::F) MRBINDC_CLASSARG_NO_DEF_ARG(_other, MR_C_PassBy_NoObject, MR::Aggregates::F) MRBINDC_CLASSARG_END(_other, MR::Aggregates::F))
+    ));
+    ) // MRBINDC_TRY
+}
+
+void MR_Aggregates_F_Destroy(const MR_Aggregates_F *_this)
+{
+    MRBINDC_TRY(
+    delete ((const MR::Aggregates::F *)_this);
+    ) // MRBINDC_TRY
+}
+
+void MR_Aggregates_F_DestroyArray(const MR_Aggregates_F *_this)
+{
+    MRBINDC_TRY(
+    delete[] ((const MR::Aggregates::F *)_this);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_F *MR_Aggregates_F_AssignFromAnother(MR_Aggregates_F *_this, MR_C_PassBy _other_pass_by, MR_Aggregates_F *_other)
+{
+    MRBINDC_TRY(
+    MRBINDC_CLASSARG_GUARD(_other, MR::Aggregates::F);
+    return (MR_Aggregates_F *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::F *)(_this)).operator=(
+        (MRBINDC_CLASSARG_DEF_CTOR(_other, MR::Aggregates::F) MRBINDC_CLASSARG_COPY(_other, (MR::Aggregates::F), MR::Aggregates::F) MRBINDC_CLASSARG_MOVE(_other, (MR::Aggregates::F), MR::Aggregates::F) MRBINDC_CLASSARG_NO_DEF_ARG(_other, MR_C_PassBy_DefaultArgument, MR::Aggregates::F) MRBINDC_CLASSARG_NO_DEF_ARG(_other, MR_C_PassBy_NoObject, MR::Aggregates::F) MRBINDC_CLASSARG_END(_other, MR::Aggregates::F))
+    ));
+    ) // MRBINDC_TRY
+}
+
+const int *MR_Aggregates_G_Get_a(const MR_Aggregates_G *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::G *)(_this)).a);
+}
+
+void MR_Aggregates_G_Set_a(MR_Aggregates_G *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::G *)(_this)).a = value;
+}
+
+int *MR_Aggregates_G_GetMutable_a(MR_Aggregates_G *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::G *)(_this)).a);
+}
+
+const int *MR_Aggregates_G_Get_b(const MR_Aggregates_G *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::G *)(_this)).b);
+}
+
+void MR_Aggregates_G_Set_b(MR_Aggregates_G *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::G *)(_this)).b = value;
+}
+
+int *MR_Aggregates_G_GetMutable_b(MR_Aggregates_G *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::G *)(_this)).b);
+}
+
+const int *MR_Aggregates_G_Get_c(const MR_Aggregates_G *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::G *)(_this)).c);
+}
+
+void MR_Aggregates_G_Set_c(MR_Aggregates_G *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::G *)(_this)).c = value;
+}
+
+int *MR_Aggregates_G_GetMutable_c(MR_Aggregates_G *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::G *)(_this)).c);
+}
+
+MR_Aggregates_G *MR_Aggregates_G_DefaultConstruct(void)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_G *)new MR::Aggregates::G(MR::Aggregates::G());
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_G *MR_Aggregates_G_DefaultConstructArray(size_t num_elems)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_G *)(new MR::Aggregates::G[num_elems]{});
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_G *MR_Aggregates_G_ConstructFrom(int a, int b, const int *c)
+{
+    MRBINDC_TRY(
+    using namespace MR;
+    using namespace Aggregates;
+    return (MR_Aggregates_G *)new MR::Aggregates::G(MR::Aggregates::G{
+        a,
+        b,
+        (c ? *c : static_cast<int>(3))
+    });
+    ) // MRBINDC_TRY
+}
+
+const MR_Aggregates_G *MR_Aggregates_G_OffsetPtr(const MR_Aggregates_G *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (const MR_Aggregates_G *)(((const MR::Aggregates::G *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_G *MR_Aggregates_G_OffsetMutablePtr(MR_Aggregates_G *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_G *)(((MR::Aggregates::G *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_G *MR_Aggregates_G_ConstructFromAnother(const MR_Aggregates_G *_other)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_G *)new MR::Aggregates::G(MR::Aggregates::G(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::Aggregates::G(*(MR::Aggregates::G *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+void MR_Aggregates_G_Destroy(const MR_Aggregates_G *_this)
+{
+    MRBINDC_TRY(
+    delete ((const MR::Aggregates::G *)_this);
+    ) // MRBINDC_TRY
+}
+
+void MR_Aggregates_G_DestroyArray(const MR_Aggregates_G *_this)
+{
+    MRBINDC_TRY(
+    delete[] ((const MR::Aggregates::G *)_this);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_G *MR_Aggregates_G_AssignFromAnother(MR_Aggregates_G *_this, const MR_Aggregates_G *_other)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_G *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::G *)(_this)).operator=(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::Aggregates::G(*(MR::Aggregates::G *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+const int *MR_Aggregates_H_Get_k(void)
+{
+    return std::addressof(MR::Aggregates::H::k);
+}
+
+const int *MR_Aggregates_H_Get_a(const MR_Aggregates_H *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::H *)(_this)).a);
+}
+
+void MR_Aggregates_H_Set_a(MR_Aggregates_H *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::H *)(_this)).a = value;
+}
+
+int *MR_Aggregates_H_GetMutable_a(MR_Aggregates_H *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::H *)(_this)).a);
+}
+
+const int *MR_Aggregates_H_Get_b(const MR_Aggregates_H *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::H *)(_this)).b);
+}
+
+void MR_Aggregates_H_Set_b(MR_Aggregates_H *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::H *)(_this)).b = value;
+}
+
+int *MR_Aggregates_H_GetMutable_b(MR_Aggregates_H *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::H *)(_this)).b);
+}
+
+const int *MR_Aggregates_H_Get_c(const MR_Aggregates_H *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::H *)(_this)).c);
+}
+
+void MR_Aggregates_H_Set_c(MR_Aggregates_H *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::H *)(_this)).c = value;
+}
+
+int *MR_Aggregates_H_GetMutable_c(MR_Aggregates_H *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::H *)(_this)).c);
+}
+
+MR_Aggregates_H *MR_Aggregates_H_DefaultConstruct(void)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_H *)new MR::Aggregates::H(MR::Aggregates::H());
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_H *MR_Aggregates_H_DefaultConstructArray(size_t num_elems)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_H *)(new MR::Aggregates::H[num_elems]{});
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_H *MR_Aggregates_H_ConstructFrom(int a, int b, const int *c)
+{
+    MRBINDC_TRY(
+    using namespace MR;
+    using namespace Aggregates;
+    return (MR_Aggregates_H *)new MR::Aggregates::H(MR::Aggregates::H{
+        a,
+        b,
+        (c ? *c : static_cast<int>(2))
+    });
+    ) // MRBINDC_TRY
+}
+
+const MR_Aggregates_H *MR_Aggregates_H_OffsetPtr(const MR_Aggregates_H *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (const MR_Aggregates_H *)(((const MR::Aggregates::H *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_H *MR_Aggregates_H_OffsetMutablePtr(MR_Aggregates_H *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_H *)(((MR::Aggregates::H *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_H *MR_Aggregates_H_ConstructFromAnother(const MR_Aggregates_H *_other)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_H *)new MR::Aggregates::H(MR::Aggregates::H(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::Aggregates::H(*(MR::Aggregates::H *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+void MR_Aggregates_H_Destroy(const MR_Aggregates_H *_this)
+{
+    MRBINDC_TRY(
+    delete ((const MR::Aggregates::H *)_this);
+    ) // MRBINDC_TRY
+}
+
+void MR_Aggregates_H_DestroyArray(const MR_Aggregates_H *_this)
+{
+    MRBINDC_TRY(
+    delete[] ((const MR::Aggregates::H *)_this);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_H *MR_Aggregates_H_AssignFromAnother(MR_Aggregates_H *_this, const MR_Aggregates_H *_other)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_H *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::H *)(_this)).operator=(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::Aggregates::H(*(MR::Aggregates::H *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+const int *MR_Aggregates_I_Get_a(const MR_Aggregates_I *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::I *)(_this)).a);
+}
+
+void MR_Aggregates_I_Set_a(MR_Aggregates_I *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::I *)(_this)).a = value;
+}
+
+int *MR_Aggregates_I_GetMutable_a(MR_Aggregates_I *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::I *)(_this)).a);
+}
+
+const int *MR_Aggregates_I_Get_b(const MR_Aggregates_I *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::I *)(_this)).b);
+}
+
+void MR_Aggregates_I_Set_b(MR_Aggregates_I *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::I *)(_this)).b = value;
+}
+
+int *MR_Aggregates_I_GetMutable_b(MR_Aggregates_I *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::I *)(_this)).b);
+}
+
+MR_Aggregates_I *MR_Aggregates_I_DefaultConstruct(void)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_I *)new MR::Aggregates::I(MR::Aggregates::I());
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_I *MR_Aggregates_I_DefaultConstructArray(size_t num_elems)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_I *)(new MR::Aggregates::I[num_elems]{});
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_I *MR_Aggregates_I_ConstructFrom(int a, int b)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_I *)new MR::Aggregates::I(MR::Aggregates::I{
+        a,
+        b
+    });
+    ) // MRBINDC_TRY
+}
+
+const MR_Aggregates_I *MR_Aggregates_I_OffsetPtr(const MR_Aggregates_I *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (const MR_Aggregates_I *)(((const MR::Aggregates::I *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_I *MR_Aggregates_I_OffsetMutablePtr(MR_Aggregates_I *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_I *)(((MR::Aggregates::I *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_I *MR_Aggregates_I_ConstructFromAnother(const MR_Aggregates_I *_other)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_I *)new MR::Aggregates::I(MR::Aggregates::I(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::Aggregates::I(*(MR::Aggregates::I *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+void MR_Aggregates_I_Destroy(const MR_Aggregates_I *_this)
+{
+    MRBINDC_TRY(
+    delete ((const MR::Aggregates::I *)_this);
+    ) // MRBINDC_TRY
+}
+
+void MR_Aggregates_I_DestroyArray(const MR_Aggregates_I *_this)
+{
+    MRBINDC_TRY(
+    delete[] ((const MR::Aggregates::I *)_this);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_I *MR_Aggregates_I_AssignFromAnother(MR_Aggregates_I *_this, const MR_Aggregates_I *_other)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_I *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::I *)(_this)).operator=(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::Aggregates::I(*(MR::Aggregates::I *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+const int *MR_Aggregates_J_int_Get_a(const MR_Aggregates_J_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::J<int> *)(_this)).a);
+}
+
+void MR_Aggregates_J_int_Set_a(MR_Aggregates_J_int *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::J<int> *)(_this)).a = value;
+}
+
+int *MR_Aggregates_J_int_GetMutable_a(MR_Aggregates_J_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::J<int> *)(_this)).a);
+}
+
+const int *MR_Aggregates_J_int_Get_b(const MR_Aggregates_J_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(const MR::Aggregates::J<int> *)(_this)).b);
+}
+
+void MR_Aggregates_J_int_Set_b(MR_Aggregates_J_int *_this, int value)
+{
+    ((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::J<int> *)(_this)).b = value;
+}
+
+int *MR_Aggregates_J_int_GetMutable_b(MR_Aggregates_J_int *_this)
+{
+    return std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::J<int> *)(_this)).b);
+}
+
+MR_Aggregates_J_int *MR_Aggregates_J_int_DefaultConstruct(void)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_J_int *)new MR::Aggregates::J<int>(MR::Aggregates::J<int>());
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_J_int *MR_Aggregates_J_int_DefaultConstructArray(size_t num_elems)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_J_int *)(new MR::Aggregates::J<int>[num_elems]{});
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_J_int *MR_Aggregates_J_int_ConstructFrom(const int *a, const int *b)
+{
+    MRBINDC_TRY(
+    using namespace MR;
+    using namespace Aggregates;
+    return (MR_Aggregates_J_int *)new MR::Aggregates::J<int>(MR::Aggregates::J<int>{
+        (a ? *a : static_cast<int>(int(7))),
+        (b ? *b : static_cast<int>(int{}))
+    });
+    ) // MRBINDC_TRY
+}
+
+const MR_Aggregates_J_int *MR_Aggregates_J_int_OffsetPtr(const MR_Aggregates_J_int *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (const MR_Aggregates_J_int *)(((const MR::Aggregates::J<int> *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_J_int *MR_Aggregates_J_int_OffsetMutablePtr(MR_Aggregates_J_int *ptr, ptrdiff_t i)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_J_int *)(((MR::Aggregates::J<int> *)ptr) + i);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_J_int *MR_Aggregates_J_int_ConstructFromAnother(const MR_Aggregates_J_int *_other)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_J_int *)new MR::Aggregates::J<int>(MR::Aggregates::J<int>(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::Aggregates::J<int>(*(MR::Aggregates::J<int> *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+
+void MR_Aggregates_J_int_Destroy(const MR_Aggregates_J_int *_this)
+{
+    MRBINDC_TRY(
+    delete ((const MR::Aggregates::J<int> *)_this);
+    ) // MRBINDC_TRY
+}
+
+void MR_Aggregates_J_int_DestroyArray(const MR_Aggregates_J_int *_this)
+{
+    MRBINDC_TRY(
+    delete[] ((const MR::Aggregates::J<int> *)_this);
+    ) // MRBINDC_TRY
+}
+
+MR_Aggregates_J_int *MR_Aggregates_J_int_AssignFromAnother(MR_Aggregates_J_int *_this, const MR_Aggregates_J_int *_other)
+{
+    MRBINDC_TRY(
+    return (MR_Aggregates_J_int *)std::addressof(((_this ? void() : MRBINDC_THROW("Parameter `_this` can not be null.", void)), *(MR::Aggregates::J<int> *)(_this)).operator=(
+        ((_other ? void() : MRBINDC_THROW("Parameter `_other` can not be null.", void)), MR::Aggregates::J<int>(*(MR::Aggregates::J<int> *)_other))
+    ));
+    ) // MRBINDC_TRY
+}
+

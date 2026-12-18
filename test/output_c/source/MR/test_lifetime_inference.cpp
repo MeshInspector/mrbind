@@ -38,11 +38,13 @@ MR_LifetimeInference_A *MR_LifetimeInference_A_DefaultConstructArray(size_t num_
     ) // MRBINDC_TRY
 }
 
-MR_LifetimeInference_A *MR_LifetimeInference_A_ConstructFrom(int x)
+MR_LifetimeInference_A *MR_LifetimeInference_A_ConstructFrom(const int *x)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace LifetimeInference;
     return (MR_LifetimeInference_A *)new MR::LifetimeInference::A(MR::LifetimeInference::A{
-        x
+        (x ? *x : static_cast<int>(42))
     });
     ) // MRBINDC_TRY
 }
@@ -154,11 +156,13 @@ MR_LifetimeInference_B *MR_LifetimeInference_B_DefaultConstructArray(size_t num_
     ) // MRBINDC_TRY
 }
 
-MR_LifetimeInference_B *MR_LifetimeInference_B_ConstructFrom(int x)
+MR_LifetimeInference_B *MR_LifetimeInference_B_ConstructFrom(const int *x)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace LifetimeInference;
     return (MR_LifetimeInference_B *)new MR::LifetimeInference::B(MR::LifetimeInference::B{
-        x
+        (x ? *x : static_cast<int>(42))
     });
     ) // MRBINDC_TRY
 }

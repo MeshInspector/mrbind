@@ -1081,11 +1081,13 @@ MR_OverloadedOps_E *MR_OverloadedOps_E_DefaultConstructArray(size_t num_elems)
     ) // MRBINDC_TRY
 }
 
-MR_OverloadedOps_E *MR_OverloadedOps_E_ConstructFrom(int x)
+MR_OverloadedOps_E *MR_OverloadedOps_E_ConstructFrom(const int *x)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace OverloadedOps;
     return (MR_OverloadedOps_E *)new MR::OverloadedOps::E(MR::OverloadedOps::E{
-        x
+        (x ? *x : static_cast<int>(0))
     });
     ) // MRBINDC_TRY
 }
@@ -1174,11 +1176,13 @@ MR_OverloadedOps_F *MR_OverloadedOps_F_DefaultConstructArray(size_t num_elems)
     ) // MRBINDC_TRY
 }
 
-MR_OverloadedOps_F *MR_OverloadedOps_F_ConstructFrom(int x)
+MR_OverloadedOps_F *MR_OverloadedOps_F_ConstructFrom(const int *x)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace OverloadedOps;
     return (MR_OverloadedOps_F *)new MR::OverloadedOps::F(MR::OverloadedOps::F{
-        x
+        (x ? *x : static_cast<int>(0))
     });
     ) // MRBINDC_TRY
 }
@@ -1276,11 +1280,13 @@ MR_OverloadedOps_G *MR_OverloadedOps_G_DefaultConstructArray(size_t num_elems)
     ) // MRBINDC_TRY
 }
 
-MR_OverloadedOps_G *MR_OverloadedOps_G_ConstructFrom(int x)
+MR_OverloadedOps_G *MR_OverloadedOps_G_ConstructFrom(const int *x)
 {
     MRBINDC_TRY(
+    using namespace MR;
+    using namespace OverloadedOps;
     return (MR_OverloadedOps_G *)new MR::OverloadedOps::G(MR::OverloadedOps::G{
-        x
+        (x ? *x : static_cast<int>(0))
     });
     ) // MRBINDC_TRY
 }
