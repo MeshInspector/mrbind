@@ -5333,6 +5333,7 @@ namespace mrbind::C
                         {
                             cppdecl::Type type;
                             std::string name;
+                            std::optional<DefaultArgument> default_arg;
                         };
                         std::vector<MemberDesc> member_descs;
 
@@ -5363,7 +5364,7 @@ namespace mrbind::C
                                             return;
                                         }
 
-                                        member_descs.push_back({.type = std::move(member_type), .name = elem.name});
+                                        member_descs.push_back({.type = std::move(member_type), .name = elem.name, .default_arg = elem.default_initializer});
                                     }
                                     catch (...)
                                     {
@@ -5399,15 +5400,28 @@ namespace mrbind::C
                             // Does this need to be explicit, to handle cases when there's only one element? I think it does.
                             emit.name = binder.MakeMemberFuncName(self, "ConstructFrom", CInterop::MethodKinds::Constructor{.is_explicit = true});
                             emit.cpp_return_type = cppdecl::Type::FromQualifiedName(cpp_class_name);
-                            for (const MemberDesc &member_desc : member_descs)
+                            emit.using_namespace_stack = GetNamespaceStack();
+
+                            // Default member initializers become default arguments, but only the trailing ones, like in C++ functions.
+                            std::size_t first_default_arg = member_descs.size();
+                            while (first_default_arg > 0 && member_descs[first_default_arg - 1].default_arg)
+                                first_default_arg--;
+
+                            for (std::size_t i = 0; i < member_descs.size(); i++)
                             {
+                                const MemberDesc &member_desc = member_descs[i];
                                 // I'm not entirely sure if I should desugar those parameters, or if sugared ones are fine.
                                 // I think they are fine, they definitely look more convenient to me.
-                                emit.params.push_back({
-                                    .name = member_desc.name,
-                                    .cpp_type = member_desc.type,
-                                    .reference_assigned = true,
-                                });
+                                EmitFuncParams::Param &param = emit.params.emplace_back();
+                                param.name = member_desc.name;
+                                param.cpp_type = member_desc.type;
+                                param.reference_assigned = true;
+                                if (i >= first_default_arg)
+                                {
+                                    EmitFuncParams::Param::DefaultArg &arg = param.default_arg.emplace();
+                                    arg.cpp_expr = member_desc.default_arg->as_cpp_expression;
+                                    arg.original_spelling = member_desc.default_arg->original_spelling;
+                                }
                             }
                             emit.cpp_called_func = cpp_class_name_str;
                             emit.cpp_called_func_parens = {"{", "}"}; // Don't rely on C++20 `(...)` aggregate initialization syntax.

@@ -885,11 +885,47 @@ namespace mrbind
         return ret;
     }
 
+    // Returns the default member initializer of a field, or null if there's none, or if it can't be spelled outside of the class:
+    //   if it refers to `this` (explicitly or implicitly, e.g. to other fields), or to something declared inside of the class.
+    [[nodiscard]] const clang::Expr *GetSpellableFieldInitializer(const clang::FieldDecl &field)
+    {
+        const clang::Expr *init = field.getInClassInitializer();
+        if (!init)
+            return nullptr;
+
+        struct Checker : clang::RecursiveASTVisitor<Checker>
+        {
+            const clang::DeclContext *record = nullptr;
+            bool ok = true;
+
+            bool VisitCXXThisExpr(clang::CXXThisExpr *)
+            {
+                ok = false;
+                return false;
+            }
+
+            bool VisitDeclRefExpr(clang::DeclRefExpr *e)
+            {
+                if (record->Encloses(e->getDecl()->getDeclContext()))
+                {
+                    ok = false;
+                    return false;
+                }
+                return true;
+            }
+        };
+        Checker checker;
+        checker.record = field.getParent();
+        checker.TraverseStmt(const_cast<clang::Expr *>(init));
+        return checker.ok ? init : nullptr;
+    }
+
     // Obtains the default argument value as a string, or empty if none.
     // `out_arg` is the argument as written, while `out_arg_cpp` is slightly adjusted to be viable as a C++ expression (i.e. `{...}` has a its type prepended to it).
-    void GetDefaultArgumentStrings(std::optional<DefaultArgument> &out_arg, const clang::ParmVarDecl &param, const VisitorParams &params, const PrintingPolicies &printing_policies)
+    // `type` is the type of the parameter, or of the field for default member initializers.
+    void GetDefaultArgumentStrings(std::optional<DefaultArgument> &out_arg, const clang::Expr *default_arg, clang::QualType type, const VisitorParams &params, const PrintingPolicies &printing_policies)
     {
-        if (const clang::Expr *default_arg = param.getDefaultArg())
+        if (default_arg)
         {
             out_arg.emplace();
 
@@ -942,12 +978,12 @@ namespace mrbind
             // Adjust `{...}` to add an explicit type.
             if (out_arg->original_spelling.starts_with('{'))
             {
-                auto type = param.getType().getNonReferenceType().getUnqualifiedType().getAsString(printing_policies.normal);
-                bool type_is_simple = std::all_of(type.begin(), type.end(), [](unsigned char ch){return std::isalnum(ch) || ch == '_' || ch == ':';});
+                auto type_str = type.getNonReferenceType().getUnqualifiedType().getAsString(printing_policies.normal);
+                bool type_is_simple = std::all_of(type_str.begin(), type_str.end(), [](unsigned char ch){return std::isalnum(ch) || ch == '_' || ch == ':';});
                 if (type_is_simple)
-                    out_arg->as_cpp_expression = type + out_arg->original_spelling;
+                    out_arg->as_cpp_expression = type_str + out_arg->original_spelling;
                 else
-                    out_arg->as_cpp_expression = "std::type_identity_t<" + type + ">" + out_arg->original_spelling;
+                    out_arg->as_cpp_expression = "std::type_identity_t<" + type_str + ">" + out_arg->original_spelling;
             }
             else
             {
@@ -1904,7 +1940,7 @@ namespace mrbind
                 if (auto name = p->getName(); !name.empty())
                     new_param.name = name; // Since `new_param.name` is optional, we don't want to fill it if the parameter name is empty.
                 new_param.type = GetTypeStrings(p->getType(), TypeUses::parameter);
-                GetDefaultArgumentStrings(new_param.default_argument, *p, *params, printing_policies);
+                GetDefaultArgumentStrings(new_param.default_argument, p->getDefaultArg(), p->getType(), *params, printing_policies);
                 HandleLifetimeAttrs(p, LifetimeRelation::Param{.index = i});
                 i++;
             }
@@ -2375,6 +2411,8 @@ namespace mrbind
                 new_field.name = field->getName();
                 new_field.full_name = field->getName();
                 new_field.type = GetTypeStrings(field->getType(), TypeUses::nonstatic_data_member);
+
+                GetDefaultArgumentStrings(new_field.default_initializer, GetSpellableFieldInitializer(*field), field->getType(), *params, printing_policies);
 
                 new_field.type_size = DivideByByteSize(ctx->getTypeInfo(field->getType()).Width);
                 new_field.type_alignment = DivideByByteSize(ctx->getTypeInfo(field->getType()).Align);
@@ -3153,6 +3191,13 @@ namespace mrbind
             {
                 if (ShouldRejectRecordField(*field, *ci, *params, printing_policies))
                     return;
+
+                // Instantiate the default member initializer, since Clang only does it when it's used.
+                if (field->hasInClassInitializer() && !field->getInClassInitializer())
+                {
+                    (void)ci->getSema().BuildCXXDefaultInitExpr(decl->getSourceRange().getBegin(), const_cast<clang::FieldDecl *>(field));
+                    need_another_iteration = true;
+                }
 
                 if (MarkMentionedSpecializations(*params, field->getType()))
                     need_another_iteration = true;

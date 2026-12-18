@@ -581,6 +581,10 @@ namespace mrbind
 
             (bool)(is_static, false)
 
+            // The default member initializer, if any. Only for non-static fields.
+            // Not set if the initializer can't be spelled outside of the class (e.g. if it refers to other members).
+            (std::optional<DefaultArgument>)(default_initializer)
+
             (std::optional<DeclInheritedFrom>)(inherited_from)
 
             (std::size_t)(type_size) // It's easier to have this here for now, than to create a global type registry.
