@@ -516,8 +516,6 @@ namespace mrbind::CInterop
             (Comment)(comment)
 
             (bool)(is_static, false)
-            // This is a private (or protected) field in C++. Can only be true for non-static fields of exposed structs.
-            (bool)(is_private, false)
             (std::string)(type)
 
             (std::string)(name)

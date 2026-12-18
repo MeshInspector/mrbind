@@ -29,7 +29,7 @@ namespace MR::MatchingLayout
         char y;
     };
 
-    // Private fields are emitted too, to get the right layout. They get no accessors, and are private in C#.
+    // Private fields in an exposed struct are exposed the same way as the public ones.
     class C
     {
         int x = 0;
@@ -43,7 +43,7 @@ namespace MR::MatchingLayout
         float get_y() const {return y;}
     };
 
-    // Same, but not exposed. Here the private field is not visible at all.
+    // Same, but not exposed. Here the private field gets no accessors.
     class D
     {
         int x = 0;
