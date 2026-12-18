@@ -419,6 +419,439 @@ public static partial class MR
                 }
             }
 
+            // Private fields in an exposed struct are exposed the same way as the public ones.
+            /// Generated from class `MR::MatchingLayout::C`.
+            /// This is the const reference to the struct.
+            public class ConstBox_C : MR.CS.Misc.Object<ConstBox_C>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                /// Get the underlying struct.
+                public unsafe ref readonly C _Ref => ref *(C *)_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    MR.CS.Misc._Free((void *)_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~ConstBox_C() {Dispose(false);}
+
+                public ref readonly int x => ref _Ref.x;
+
+                // second
+                public ref readonly float y => ref _Ref.y;
+
+                /// Make a copy of a struct. (Even though we initially pass `is_owning: false`, we then use the copy constructor to produce an owning instance.)
+                public unsafe ConstBox_C(C other) : this(new ConstBox_C((_Underlying *)&other, is_owning: false)) {}
+                /// Convert from a struct by copying it. Note that only `ConstBox_C` has this conversion, `Box_C` intentionally doesn't.
+                public static implicit operator ConstBox_C(C other) {return new(other);}
+
+                internal unsafe ConstBox_C(_Underlying *ptr, bool is_owning) : base(is_owning) {_UnderlyingPtr = ptr;}
+
+                /// Generated copy constructor.
+                public unsafe ConstBox_C(ConstBox_C _other) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = (_Underlying *)MR.CS.Misc._Alloc(8);
+                    *(MR.CS.MatchingLayout.C *)_UnderlyingPtr = *(MR.CS.MatchingLayout.C *)_other._UnderlyingPtr;
+                }
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe ConstBox_C() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = (_Underlying *)MR.CS.Misc._Alloc(8);
+                    *(MR.CS.MatchingLayout.C *)_UnderlyingPtr = __MR_MatchingLayout_C_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::MatchingLayout::C::C`.
+                public unsafe ConstBox_C(int new_x, float new_y) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = (_Underlying *)MR.CS.Misc._Alloc(8);
+                    *(MR.CS.MatchingLayout.C *)_UnderlyingPtr = __MR_MatchingLayout_C_Construct(new_x, new_y);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from method `MR::MatchingLayout::C::get_x`.
+                public unsafe int GetX()
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    var __c_ret = __MR_MatchingLayout_C_get_x(_UnderlyingPtr);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                    return __c_ret;
+                }
+
+                /// Generated from method `MR::MatchingLayout::C::get_y`.
+                public unsafe float GetY()
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    var __c_ret = __MR_MatchingLayout_C_get_y(_UnderlyingPtr);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                    return __c_ret;
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_C_Construct", ExactSpelling = true)]
+                extern static MR.CS.MatchingLayout.C __MR_MatchingLayout_C_Construct(int new_x, float new_y);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_C_DefaultConstruct", ExactSpelling = true)]
+                extern static MR.CS.MatchingLayout.C __MR_MatchingLayout_C_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_C_get_x", ExactSpelling = true)]
+                extern static unsafe int __MR_MatchingLayout_C_get_x(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_C_get_y", ExactSpelling = true)]
+                extern static unsafe float __MR_MatchingLayout_C_get_y(_Underlying *_this);
+            }
+
+            // Private fields in an exposed struct are exposed the same way as the public ones.
+            /// Generated from class `MR::MatchingLayout::C`.
+            /// This is the non-const reference to the struct.
+            public class Box_C : ConstBox_C
+            {
+                /// Get the underlying struct.
+                public unsafe new ref C _Ref => ref *(C *)_UnderlyingPtr;
+
+                public new ref int x => ref _Ref.x;
+
+                // second
+                public new ref float y => ref _Ref.y;
+
+                /// Make a copy of a struct. (Even though we initially pass `is_owning: false`, we then use the copy constructor to produce an owning instance.)
+                public unsafe Box_C(C other) : this(new ConstBox_C((_Underlying *)&other, is_owning: false)) {}
+
+                internal unsafe Box_C(_Underlying *ptr, bool is_owning) : base(ptr, is_owning) {}
+
+                /// Generated copy constructor.
+                public unsafe Box_C(ConstBox_C _other) : this(null, is_owning: true)
+                {
+                    _UnderlyingPtr = (_Underlying *)MR.CS.Misc._Alloc(8);
+                    *(MR.CS.MatchingLayout.C *)_UnderlyingPtr = *(MR.CS.MatchingLayout.C *)_other._UnderlyingPtr;
+                }
+
+                /// Generated copy assignment.
+                public void Assign(ConstBox_C _other) {_Ref = _other._Ref;}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe Box_C() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = (_Underlying *)MR.CS.Misc._Alloc(8);
+                    *(MR.CS.MatchingLayout.C *)_UnderlyingPtr = __MR_MatchingLayout_C_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::MatchingLayout::C::C`.
+                public unsafe Box_C(int new_x, float new_y) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = (_Underlying *)MR.CS.Misc._Alloc(8);
+                    *(MR.CS.MatchingLayout.C *)_UnderlyingPtr = __MR_MatchingLayout_C_Construct(new_x, new_y);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_C_Construct", ExactSpelling = true)]
+                extern static MR.CS.MatchingLayout.C __MR_MatchingLayout_C_Construct(int new_x, float new_y);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_C_DefaultConstruct", ExactSpelling = true)]
+                extern static MR.CS.MatchingLayout.C __MR_MatchingLayout_C_DefaultConstruct();
+            }
+
+            // Private fields in an exposed struct are exposed the same way as the public ones.
+            /// Generated from class `MR::MatchingLayout::C`.
+            /// This is the by-value version of the struct.
+            [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+            public struct C
+            {
+                public int x;
+
+                // second
+                public float y;
+
+                /// Copy contents from a wrapper class to this struct.
+                public static implicit operator C(ConstBox_C other) => other._Ref;
+
+                /// Generated copy constructor.
+                public C(C _other) {this = _other;}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe C()
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    this = __MR_MatchingLayout_C_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::MatchingLayout::C::C`.
+                public unsafe C(int new_x, float new_y)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    this = __MR_MatchingLayout_C_Construct(new_x, new_y);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from method `MR::MatchingLayout::C::get_x`.
+                public readonly unsafe int GetX()
+                {
+                    fixed (MR.CS.MatchingLayout.C *__ptr__this = &this)
+                    {
+                        MR.CS.Misc._Exceptions.Prepare();
+                        var __c_ret = __MR_MatchingLayout_C_get_x(__ptr__this);
+                        MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                        return __c_ret;
+                    }
+                }
+
+                /// Generated from method `MR::MatchingLayout::C::get_y`.
+                public readonly unsafe float GetY()
+                {
+                    fixed (MR.CS.MatchingLayout.C *__ptr__this = &this)
+                    {
+                        MR.CS.Misc._Exceptions.Prepare();
+                        var __c_ret = __MR_MatchingLayout_C_get_y(__ptr__this);
+                        MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                        return __c_ret;
+                    }
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_C_Construct", ExactSpelling = true)]
+                extern static MR.CS.MatchingLayout.C __MR_MatchingLayout_C_Construct(int new_x, float new_y);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_C_DefaultConstruct", ExactSpelling = true)]
+                extern static MR.CS.MatchingLayout.C __MR_MatchingLayout_C_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_C_get_x", ExactSpelling = true)]
+                extern static unsafe int __MR_MatchingLayout_C_get_x(MR.CS.MatchingLayout.C *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_C_get_y", ExactSpelling = true)]
+                extern static unsafe float __MR_MatchingLayout_C_get_y(MR.CS.MatchingLayout.C *_this);
+            }
+
+            /// This is used as a function parameter when passing `Box_C` by value with a default argument, since trying to use `?` instead seems to prevent us from taking its address.
+            /// Usage:
+            /// * Pass an instance of `Box_C`/`ConstBox_C` to copy it into the function.
+            /// * Pass `null` to use the default argument
+            public readonly ref struct _InOpt_C
+            {
+                public readonly bool HasValue;
+                internal readonly C Object;
+                public C Value{
+                    get
+                    {
+                        System.Diagnostics.Trace.Assert(HasValue);
+                        return Object;
+                    }
+                }
+
+                public _InOpt_C() {HasValue = false;}
+                public _InOpt_C(C new_value) {HasValue = true; Object = new_value;}
+                public static implicit operator _InOpt_C(C new_value) {return new(new_value);}
+                public _InOpt_C(ConstBox_C new_value) {HasValue = true; Object = new_value._Ref;}
+                public static implicit operator _InOpt_C(ConstBox_C new_value) {return new(new_value);}
+            }
+
+            /// This is used for optional parameters of class `Box_C` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_C`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `Box_C`/`ConstBox_C` directly.
+            /// * Pass `new(ref ...)` to pass a reference to `C`.
+            public class _InOptMut_C
+            {
+                public Box_C? Opt;
+
+                public _InOptMut_C() {}
+                public _InOptMut_C(Box_C value) {Opt = value;}
+                public static implicit operator _InOptMut_C(Box_C value) {return new(value);}
+                public unsafe _InOptMut_C(ref C value)
+                {
+                    fixed (C *value_ptr = &value)
+                    {
+                        Opt = new((ConstBox_C._Underlying *)value_ptr, is_owning: false);
+                    }
+                }
+            }
+
+            /// This is used for optional parameters of class `Box_C` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_C`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `Box_C`/`ConstBox_C` to pass it to the function.
+            /// * Pass `new(ref ...)` to pass a reference to `C`.
+            public class _InOptConst_C
+            {
+                public ConstBox_C? Opt;
+
+                public _InOptConst_C() {}
+                public _InOptConst_C(ConstBox_C value) {Opt = value;}
+                public static implicit operator _InOptConst_C(ConstBox_C value) {return new(value);}
+                public unsafe _InOptConst_C(ref readonly C value)
+                {
+                    fixed (C *value_ptr = &value)
+                    {
+                        Opt = new((ConstBox_C._Underlying *)value_ptr, is_owning: false);
+                    }
+                }
+            }
+
+            // Same, but not exposed. Here the private field gets no accessors.
+            /// Generated from class `MR::MatchingLayout::D`.
+            /// This is the const half of the class.
+            public class Const_D : MR.CS.Misc.Object<Const_D>, System.IDisposable
+            {
+                internal struct _Underlying {} // Represents the underlying C++ type.
+
+                internal unsafe _Underlying *_UnderlyingPtr;
+
+                protected virtual unsafe void Dispose(bool disposing)
+                {
+                    if (_UnderlyingPtr is null || !_IsOwningVal)
+                        return;
+                    __MR_MatchingLayout_D_Destroy(_UnderlyingPtr);
+                    _UnderlyingPtr = null;
+                }
+                public virtual void Dispose() {Dispose(true); GC.SuppressFinalize(this);}
+                ~Const_D() {Dispose(false);}
+
+                internal unsafe Const_D(_Underlying *ptr, bool is_owning) : base(is_owning) {_UnderlyingPtr = ptr;}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe Const_D() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_MatchingLayout_D_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::MatchingLayout::D::D`.
+                public unsafe Const_D(MR.CS.MatchingLayout.Const_D _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_MatchingLayout_D_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::MatchingLayout::D::D`.
+                public Const_D(D _other) : this((Const_D)_other) {}
+
+                /// Generated from method `MR::MatchingLayout::D::get_x`.
+                public unsafe int GetX()
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    var __c_ret = __MR_MatchingLayout_D_get_x(_UnderlyingPtr);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                    return __c_ret;
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_D_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.MatchingLayout.D._Underlying *__MR_MatchingLayout_D_ConstructFromAnother(MR.CS.MatchingLayout.D._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_D_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.MatchingLayout.D._Underlying *__MR_MatchingLayout_D_DefaultConstruct();
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_D_Destroy", ExactSpelling = true)]
+                extern static unsafe void __MR_MatchingLayout_D_Destroy(_Underlying *_this);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_D_get_x", ExactSpelling = true)]
+                extern static unsafe int __MR_MatchingLayout_D_get_x(_Underlying *_this);
+            }
+
+            // Same, but not exposed. Here the private field gets no accessors.
+            /// Generated from class `MR::MatchingLayout::D`.
+            /// This is the non-const half of the class.
+            public class D : Const_D
+            {
+                internal unsafe D(_Underlying *ptr, bool is_owning) : base(ptr, is_owning) {}
+
+                /// Constructs an empty (default-constructed) instance.
+                public unsafe D() : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_MatchingLayout_D_DefaultConstruct();
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::MatchingLayout::D::D`.
+                public unsafe D(MR.CS.MatchingLayout.Const_D _other) : this(null, is_owning: true)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    _UnderlyingPtr = __MR_MatchingLayout_D_ConstructFromAnother(_other._UnderlyingPtr);
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                }
+
+                /// Generated from constructor `MR::MatchingLayout::D::D`.
+                public D(D _other) : this((Const_D)_other) {}
+
+                /// Generated from method `MR::MatchingLayout::D::operator=`.
+                public unsafe MR.CS.MatchingLayout.D Assign(MR.CS.MatchingLayout.Const_D _other)
+                {
+                    MR.CS.Misc._Exceptions.Prepare();
+                    var __c_ret = __MR_MatchingLayout_D_AssignFromAnother(_UnderlyingPtr, _other._UnderlyingPtr);
+                    _DiscardKeepAlive();
+                    _KeepAlive(_other);
+                    MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                    return new(__c_ret, is_owning: false);
+                }
+
+                // DllImport:
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_D_AssignFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.MatchingLayout.D._Underlying *__MR_MatchingLayout_D_AssignFromAnother(_Underlying *_this, MR.CS.MatchingLayout.D._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_D_ConstructFromAnother", ExactSpelling = true)]
+                extern static unsafe MR.CS.MatchingLayout.D._Underlying *__MR_MatchingLayout_D_ConstructFromAnother(MR.CS.MatchingLayout.D._Underlying *_other);
+
+                [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_D_DefaultConstruct", ExactSpelling = true)]
+                extern static unsafe MR.CS.MatchingLayout.D._Underlying *__MR_MatchingLayout_D_DefaultConstruct();
+            }
+
+            /// This is used for optional parameters of class `D` with default arguments.
+            /// This is only used mutable parameters. For const ones we have `_InOptConst_D`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `D`/`Const_D` directly.
+            public class _InOptMut_D
+            {
+                public D? Opt;
+
+                public _InOptMut_D() {}
+                public _InOptMut_D(D value) {Opt = value;}
+                public static implicit operator _InOptMut_D(D value) {return new(value);}
+            }
+
+            /// This is used for optional parameters of class `D` with default arguments.
+            /// This is only used const parameters. For non-const ones we have `_InOptMut_D`.
+            /// Usage:
+            /// * Pass `null` to use the default argument.
+            /// * Pass `new()` to pass no object.
+            /// * Pass an instance of `D`/`Const_D` to pass it to the function.
+            public class _InOptConst_D
+            {
+                public Const_D? Opt;
+
+                public _InOptConst_D() {}
+                public _InOptConst_D(Const_D value) {Opt = value;}
+                public static implicit operator _InOptConst_D(Const_D value) {return new(value);}
+            }
+
             /// Generated from function `MR::MatchingLayout::foo`.
             public static MR.CS.MatchingLayout.B Foo()
             {
@@ -434,6 +867,24 @@ public static partial class MR
                 MR.CS.Misc._Exceptions.Prepare();
                 MR.CS.Misc._Exceptions.ThrowIfNeeded();
                 __MR_MatchingLayout_bar(_1);
+            }
+
+            /// Generated from function `MR::MatchingLayout::qux`.
+            public static MR.CS.MatchingLayout.C Qux(MR.CS.MatchingLayout.C _1)
+            {
+                MR.CS.Misc._Exceptions.Prepare();
+                var __c_ret = __MR_MatchingLayout_qux(_1);
+                MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                return __c_ret;
+            }
+
+            /// Generated from function `MR::MatchingLayout::quux`.
+            public static unsafe MR.CS.MatchingLayout.D Quux(MR.CS.MatchingLayout.Const_D _1)
+            {
+                MR.CS.Misc._Exceptions.Prepare();
+                var __c_ret = __MR_MatchingLayout_quux(_1._UnderlyingPtr);
+                MR.CS.Misc._Exceptions.ThrowIfNeeded();
+                return new(__c_ret, is_owning: true);
             }
 
             /// Generated from function `MR::MatchingLayout::baz`.
@@ -469,6 +920,12 @@ public static partial class MR
 
             [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_foo", ExactSpelling = true)]
             extern static MR.CS.MatchingLayout.B __MR_MatchingLayout_foo();
+
+            [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_quux", ExactSpelling = true)]
+            extern static unsafe MR.CS.MatchingLayout.D._Underlying *__MR_MatchingLayout_quux(MR.CS.MatchingLayout.D._Underlying *_1);
+
+            [System.Runtime.InteropServices.DllImport("bleh", EntryPoint = "MR_MatchingLayout_qux", ExactSpelling = true)]
+            extern static MR.CS.MatchingLayout.C __MR_MatchingLayout_qux(MR.CS.MatchingLayout.C _1);
         }
     }
 }
