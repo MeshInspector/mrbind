@@ -5583,7 +5583,7 @@ namespace mrbind::C
                             {
                                 if (parsed_class_info.is_same_layout_struct && !elem.is_static)
                                     return; // Don't need accessors for non-static fields if we've already emitted the proper struct above.
-                                if (elem.is_private)
+                                if (elem.access != AccessModifier::public_)
                                     return; // Those are only needed for the layout of exposed structs.
 
                                 self.EmitClassMemberAccessors(file, cl, elem);

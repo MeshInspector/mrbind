@@ -241,7 +241,7 @@ namespace mrbind
                         },
                         [&](const ClassField &elem)
                         {
-                            if (elem.is_private)
+                            if (elem.access != AccessModifier::public_)
                                 return;
 
                             // The name is intentionally without the template arguments.

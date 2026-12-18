@@ -565,6 +565,12 @@ namespace mrbind
 
     // ---
 
+    MBREFL_ENUM( AccessModifier,
+        (public_)
+        (private_)
+        (protected_)
+    )
+
     struct ClassField
     {
         static constexpr std::string_view name_in_variant = "field";
@@ -581,9 +587,9 @@ namespace mrbind
 
             (bool)(is_static, false)
 
-            // A non-public non-static data member. Those are only emitted for classes that might be exposed as structs (`--expose-as-struct` in the C generator),
-            //   since those need all the fields to reproduce the layout. Everything else should ignore those fields.
-            (bool)(is_private, false)
+            // Non-public fields are only needed to reproduce the layout of the structs exposed as is (`--expose-as-struct` in the C generator).
+            // Everything else should ignore them.
+            (AccessModifier)(access, AccessModifier::public_)
 
             (std::optional<DeclInheritedFrom>)(inherited_from)
 

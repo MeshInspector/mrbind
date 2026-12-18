@@ -138,7 +138,7 @@ namespace mrbind
                             std::visit(Overload{
                                 [&](const ClassField &f)
                                 {
-                                    if (!f.is_private)
+                                    if (f.access == AccessModifier::public_)
                                         bake(f.type.canonical);
                                 },
                                 [&](const ClassMethod &m)
@@ -453,7 +453,7 @@ namespace mrbind
                                 std::visit(Overload{
                                     [&](const ClassField &field)
                                     {
-                                        if (field.is_private)
+                                        if (field.access != AccessModifier::public_)
                                             return; // Those are only for the C generator.
 
                                         out

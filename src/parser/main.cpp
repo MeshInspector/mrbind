@@ -2362,30 +2362,31 @@ namespace mrbind
 
             // -- Fields (non-static data members).
 
-            // Non-public fields are emitted (with `is_private == true`) only in the classes that can be exposed as structs (`--expose-as-struct` in the C generator),
-            //   since those need all fields to reproduce the layout. In a standard-layout class all fields have the same access.
-            const bool emit_non_public_fields = cxxdecl && cxxdecl->isStandardLayout() && cxxdecl->isTriviallyCopyable() && cxxdecl->getNumBases() == 0;
-
+            // Non-public fields are emitted too, for the structs exposed as is (`--expose-as-struct` in the C generator), which need all fields to reproduce the layout.
             auto TryHandleField = [&](const clang::FieldDecl *field)
             {
-                if (ShouldRejectRecordField(*field, *ci, *params, printing_policies, emit_non_public_fields))
+                if (ShouldRejectRecordField(*field, *ci, *params, printing_policies, true))
                 {
                     new_class.some_nonstatic_data_members_skipped = true;
                     return;
                 }
 
-                const bool is_private = field->getAccess() != clang::AS_public;
-                if (is_private)
+                const AccessModifier access =
+                    field->getAccess() == clang::AS_private ? AccessModifier::private_ :
+                    field->getAccess() == clang::AS_protected ? AccessModifier::protected_ :
+                    AccessModifier::public_;
+                const bool is_public = access == AccessModifier::public_;
+                if (!is_public)
                     new_class.some_nonstatic_data_members_skipped = true; // Can't initialize those elementwise.
 
                 ClassField &new_field = new_class.members.emplace_back().emplace<ClassField>();
                 new_field.comment = GetCommentString(*ctx, *params, *field);
                 new_field.is_static = false;
-                new_field.is_private = is_private;
+                new_field.access = access;
                 new_field.name = field->getName();
                 new_field.full_name = field->getName();
-                // Don't register the types of private fields, so that nothing gets bound only because of them.
-                new_field.type = is_private
+                // Don't register the types of non-public fields, so that nothing gets bound only because of them.
+                new_field.type = !is_public
                     ? GetTypeStringsWithoutRegistration(field->getType(), *ci, *params, printing_policies)
                     : GetTypeStrings(field->getType(), TypeUses::nonstatic_data_member);
 
