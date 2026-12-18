@@ -138,7 +138,8 @@ namespace mrbind
                             std::visit(Overload{
                                 [&](const ClassField &f)
                                 {
-                                    bake(f.type.canonical);
+                                    if (!f.is_private)
+                                        bake(f.type.canonical);
                                 },
                                 [&](const ClassMethod &m)
                                 {
@@ -452,6 +453,9 @@ namespace mrbind
                                 std::visit(Overload{
                                     [&](const ClassField &field)
                                     {
+                                        if (field.is_private)
+                                            return; // Those are only for the C generator.
+
                                         out
                                             << "    (field, "
                                             << (field.is_static ? "static" : "/*non-static*/") << ", "

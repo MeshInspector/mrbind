@@ -1532,14 +1532,15 @@ namespace mrbind
         return false;
     }
 
-    bool ShouldRejectRecordField(const clang::FieldDecl &decl, const clang::CompilerInstance &ci, const VisitorParams &params, const PrintingPolicies &printing_policies)
+    // If `allow_non_public` is true, doesn't reject the field for being non-public.
+    bool ShouldRejectRecordField(const clang::FieldDecl &decl, const clang::CompilerInstance &ci, const VisitorParams &params, const PrintingPolicies &printing_policies, bool allow_non_public = false)
     {
         // We don't check `ShouldRejectDeclaration()` here. Should we? I doubt there's anything useful there...
 
         if (decl.isBitField() || decl.isAnonymousStructOrUnion())
             return true; // Reject weird stuff.
 
-        if (decl.getAccess() != clang::AS_public)
+        if (!allow_non_public && decl.getAccess() != clang::AS_public)
             return true; // Reject non-public fields.
 
         if (HasIgnoreAttribute(decl))
@@ -2361,20 +2362,32 @@ namespace mrbind
 
             // -- Fields (non-static data members).
 
+            // Non-public fields are emitted (with `is_private == true`) only in the classes that can be exposed as structs (`--expose-as-struct` in the C generator),
+            //   since those need all fields to reproduce the layout. In a standard-layout class all fields have the same access.
+            const bool emit_non_public_fields = cxxdecl && cxxdecl->isStandardLayout() && cxxdecl->isTriviallyCopyable() && cxxdecl->getNumBases() == 0;
+
             auto TryHandleField = [&](const clang::FieldDecl *field)
             {
-                if (ShouldRejectRecordField(*field, *ci, *params, printing_policies))
+                if (ShouldRejectRecordField(*field, *ci, *params, printing_policies, emit_non_public_fields))
                 {
                     new_class.some_nonstatic_data_members_skipped = true;
                     return;
                 }
 
+                const bool is_private = field->getAccess() != clang::AS_public;
+                if (is_private)
+                    new_class.some_nonstatic_data_members_skipped = true; // Can't initialize those elementwise.
+
                 ClassField &new_field = new_class.members.emplace_back().emplace<ClassField>();
                 new_field.comment = GetCommentString(*ctx, *params, *field);
                 new_field.is_static = false;
+                new_field.is_private = is_private;
                 new_field.name = field->getName();
                 new_field.full_name = field->getName();
-                new_field.type = GetTypeStrings(field->getType(), TypeUses::nonstatic_data_member);
+                // Don't register the types of private fields, so that nothing gets bound only because of them.
+                new_field.type = is_private
+                    ? GetTypeStringsWithoutRegistration(field->getType(), *ci, *params, printing_policies)
+                    : GetTypeStrings(field->getType(), TypeUses::nonstatic_data_member);
 
                 new_field.type_size = DivideByByteSize(ctx->getTypeInfo(field->getType()).Width);
                 new_field.type_alignment = DivideByByteSize(ctx->getTypeInfo(field->getType()).Align);

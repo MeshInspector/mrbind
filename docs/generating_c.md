@@ -135,7 +135,9 @@ If you have sufficiently simple structs, you can opt into exposing them as plain
 
 To do this, pass your struct name to `--expose-as-struct ...`. Use this flag multiple times to expose multiple structs. Invalid names are silently ignored.
 
-The struct must be trivial enough: [trivially-copyable](https://en.cppreference.com/w/cpp/named_req/TriviallyCopyable), [standard-layout](https://en.cppreference.com/w/cpp/language/classes.html#Standard-layout_class), all members are public, no base classes. The members must have built-in types, or must themselves be structs passed to `--expose-as-struct` (so e.g. `struct Mat3 {Vec3 x,y,z;};` can be exposed correctly). If those requirements aren't satisfied, the generator will complain.
+The struct must be trivial enough: [trivially-copyable](https://en.cppreference.com/w/cpp/named_req/TriviallyCopyable), [standard-layout](https://en.cppreference.com/w/cpp/language/classes.html#Standard-layout_class), no base classes. The members must have built-in types, or must themselves be structs passed to `--expose-as-struct` (so e.g. `struct Mat3 {Vec3 x,y,z;};` can be exposed correctly). If those requirements aren't satisfied, the generator will complain.
+
+The members can be private. They still appear in the C struct, but get no accessors, and are private in C#.
 
 The specified name needs to be fully qualified (with all namespaces), and include all template arguments, e.g. `--expose-as-struct 'MyLibrary::Vector3<int>'`. (The `'...'` quotes are not a part of the syntax, use quotes appropriate for your shell if needed.)
 

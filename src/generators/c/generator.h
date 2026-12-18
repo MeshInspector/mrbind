@@ -1652,7 +1652,8 @@ namespace mrbind::C
         // This is done for each of the three individually, they can be set to `-1` individually.
         // We never accept `type`s for which we don't already know those parameters.
         // Here if `field_comment` isn't empty, it must end with a trailing newline, and include leading slashes.
-        using EmitExposedStructFieldFunc = std::function<void(const cppdecl::Type &field_cpp_type, std::string field_comment, std::string field_name, TypeSizeAndAlignment field_expected_size_and_alignment, std::size_t field_expected_offset)>;
+        // `field_is_private` marks the fields that are private in C++. This only goes to the interop description.
+        using EmitExposedStructFieldFunc = std::function<void(const cppdecl::Type &field_cpp_type, std::string field_comment, std::string field_name, TypeSizeAndAlignment field_expected_size_and_alignment, std::size_t field_expected_offset, bool field_is_private)>;
 
         // Calls `func` once, where you can then call `emit_field()` one or more times to emit fields.
         // If `expected_size_and_alignment.{size,alignment}` are not `-1`, then they are validated against the values computed form the fields you create.

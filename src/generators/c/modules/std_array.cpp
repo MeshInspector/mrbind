@@ -192,7 +192,8 @@ namespace mrbind::C::Modules
                                         "", // No comment.
                                         "elems", // The field name. This is arbitrary.
                                         array_size_and_alignment, // Same as what the entire struct has.
-                                        0 // The offset is zero, since this is the first field.
+                                        0, // The offset is zero, since this is the first field.
+                                        false // Not private.
                                     );
                                 }
                             );

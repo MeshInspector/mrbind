@@ -241,6 +241,9 @@ namespace mrbind
                         },
                         [&](const ClassField &elem)
                         {
+                            if (elem.is_private)
+                                return;
+
                             // The name is intentionally without the template arguments.
                             HandleMember(elem, elem.name, inherited_fields);
                         },

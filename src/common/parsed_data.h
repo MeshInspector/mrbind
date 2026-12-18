@@ -581,6 +581,10 @@ namespace mrbind
 
             (bool)(is_static, false)
 
+            // A non-public non-static data member. Those are only emitted for classes that might be exposed as structs (`--expose-as-struct` in the C generator),
+            //   since those need all the fields to reproduce the layout. Everything else should ignore those fields.
+            (bool)(is_private, false)
+
             (std::optional<DeclInheritedFrom>)(inherited_from)
 
             (std::size_t)(type_size) // It's easier to have this here for now, than to create a global type registry.

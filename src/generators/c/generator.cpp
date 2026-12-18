@@ -4041,7 +4041,7 @@ namespace mrbind::C
         std::size_t total_size = 0;
         std::size_t total_alignment = 0;
 
-        func([&](const cppdecl::Type &field_cpp_type, std::string field_comment, std::string field_name, TypeSizeAndAlignment field_expected_size_and_alignment, std::size_t field_expected_offset)
+        func([&](const cppdecl::Type &field_cpp_type, std::string field_comment, std::string field_name, TypeSizeAndAlignment field_expected_size_and_alignment, std::size_t field_expected_offset, bool field_is_private)
         {
             const bool is_first = total_size == 0;
 
@@ -4103,6 +4103,7 @@ namespace mrbind::C
                 CInterop::ClassField &new_field = class_desc->fields.emplace_back();
                 new_field.comment = MakeCommentForInterop(field_comment);
                 new_field.is_static = false;
+                new_field.is_private = field_is_private;
                 new_field.type = CppdeclToCodeForComments(field_cpp_type);
                 new_field.name = CppdeclToCodeForComments(ParseQualNameOrThrow(field_name)); // Should be unnecessary, just in case.
                 new_field.full_name = CppdeclToCodeForComments(ParseQualNameOrThrow(field_name)); // This one is definitely necessary, because of the template arguments.
@@ -5256,7 +5257,8 @@ namespace mrbind::C
                                     field->comment ? field->comment->text_with_slashes + '\n' : "",
                                     field->name,
                                     {.size = field->type_size, .alignment = field->type_alignment},
-                                    field->byte_offset
+                                    field->byte_offset,
+                                    field->is_private
                                 );
                             }
                         }
@@ -5583,6 +5585,8 @@ namespace mrbind::C
                             {
                                 if (parsed_class_info.is_same_layout_struct && !elem.is_static)
                                     return; // Don't need accessors for non-static fields if we've already emitted the proper struct above.
+                                if (elem.is_private)
+                                    return; // Those are only needed for the layout of exposed structs.
 
                                 self.EmitClassMemberAccessors(file, cl, elem);
                             }

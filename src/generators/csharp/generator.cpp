@@ -6723,6 +6723,11 @@ namespace mrbind::CSharp
                                 // Custom for non-static fields in exposed fields.
                                 if (!field.is_static && class_desc.kind == CInterop::ClassKind::exposed_struct)
                                 {
+                                    // The fields that are private in C++ are only emitted in the by-value struct, to get the right layout.
+                                    if (field.is_private && !is_exposed_struct_by_value)
+                                        continue;
+                                    const std::string access = field.is_private ? "private " : "public ";
+
                                     const cppdecl::Type cpp_type = ParseTypeOrThrow(field.type);
 
                                     auto csharp_type = CppToCSharpKnownSizeType(cpp_type);
@@ -6753,7 +6758,7 @@ namespace mrbind::CSharp
                                             //   and as such don't work as return values: https://stackoverflow.com/a/32115697/2752075
                                             file.WriteString(
                                                 // Put the field first, so that the emitted comment above gets attached to it.
-                                                "public bool " + csharp_field_name + " {get => __storage_" + csharp_field_name + " != 0; set => __storage_" + csharp_field_name + " = value ? (byte)1 : (byte)0;}\n"
+                                                access + "bool " + csharp_field_name + " {get => __storage_" + csharp_field_name + " != 0; set => __storage_" + csharp_field_name + " = value ? (byte)1 : (byte)0;}\n"
                                                 + offset_attr +
                                                 "byte __storage_" + csharp_field_name + ";\n"
                                             );
@@ -6762,7 +6767,7 @@ namespace mrbind::CSharp
                                         {
                                             file.WriteString(
                                                 offset_attr +
-                                                "public " +
+                                                access +
                                                 *csharp_type + " " + csharp_field_name + ";\n"
                                             );
                                         }

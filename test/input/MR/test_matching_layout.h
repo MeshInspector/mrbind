@@ -29,8 +29,33 @@ namespace MR::MatchingLayout
         char y;
     };
 
+    // Private fields are emitted too, to get the right layout. They get no accessors, and are private in C#.
+    class C
+    {
+        int x = 0;
+        // second
+        float y = 0;
+
+      public:
+        C() {}
+        C(int new_x, float new_y) : x(new_x), y(new_y) {}
+        int get_x() const {return x;}
+        float get_y() const {return y;}
+    };
+
+    // Same, but not exposed. Here the private field is not visible at all.
+    class D
+    {
+        int x = 0;
+
+      public:
+        int get_x() const {return x;}
+    };
+
     B foo();
     void bar(B);
+    C qux(C);
+    D quux(D);
     void baz(B = B{});
     B *bleh(B *);
 }
