@@ -327,6 +327,49 @@ namespace mrbind
 
             return ret;
         }
+
+        // Unlike `ExpressionToString()`, doesn't add qualifiers to the variable/function/enumerator names written without them. Type names are still qualified.
+        [[nodiscard]] std::string ExpressionToStringAsIs(const clang::Expr &expr) const
+        {
+            std::string ret;
+            llvm::raw_string_ostream ss(ret);
+
+            #if CLANG_VERSION_MAJOR >= 23
+            // Since Clang 23, `FullyQualifiedName` also affects `DeclRefExpr`s, so we have to print those manually.
+            class PrintingHelper : public clang::PrinterHelper
+            {
+                const clang::PrintingPolicy &printing_policy;
+
+              public:
+                explicit PrintingHelper(const clang::PrintingPolicy &printing_policy) : printing_policy(printing_policy) {}
+
+                bool handledStmt(clang::Stmt *st, llvm::raw_ostream &os) override
+                {
+                    auto ref = llvm::dyn_cast<clang::DeclRefExpr>(st);
+                    if (!ref || ref->getNameInfo().getName().isEmpty())
+                        return false; // Use the default printer.
+
+                    ref->getQualifier().print(os, printing_policy);
+                    if (ref->hasTemplateKeyword())
+                        os << "template ";
+                    ref->getNameInfo().printName(os, printing_policy);
+
+                    // Add template arguments if any.
+                    if (ref->hasExplicitTemplateArgs())
+                        clang::printTemplateArgumentList(os, ref->template_arguments(), printing_policy);
+
+                    return true;
+                }
+            };
+
+            PrintingHelper helper(normal);
+            expr.printPretty(ss, &helper, normal);
+            #else
+            expr.printPretty(ss, nullptr, normal);
+            #endif
+
+            return ret;
+        }
     };
 
     struct LogScope
@@ -896,8 +939,7 @@ namespace mrbind
             // Convert the default argument to string.
             if (params.default_args_mode == VisitorParams::DefaultArgsMode::as_is)
             {
-                llvm::raw_string_ostream ss(out_arg->original_spelling);
-                default_arg->printPretty(ss, nullptr, printing_policies.normal);
+                out_arg->original_spelling = printing_policies.ExpressionToStringAsIs(*default_arg);
             }
             else
             {
