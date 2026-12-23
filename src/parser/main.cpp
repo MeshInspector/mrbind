@@ -2263,16 +2263,27 @@ namespace mrbind
             new_class.type_alignment = DivideByByteSize(ctx->getTypeInfo(ctx->getRecordType(decl)).Align);
             #endif
             new_class.declared_in_file = GetDefinitionLocationFile(*decl, new_class.name);
-            // Remove non-canonical template arguments, since I don't know how to do this with a printing policy.
+            // Replace the template arguments as written with the canonical ones, since I don't know how to do this with a printing policy.
             // Testcase: `namespace MR{ template <E> struct X {}; template <> struct X<E::e2> {}; using F = X<MR::E::e1>; using G = X<MR::E::e2>; }`.
             // Without this, this incorrectly prints `E::e2` without `MR::` (REGARDLESS of how the full specialization is spelled!).
+            // For Clang 23+ the list must stay non-null because Clang expects explicit specializations to have one.
             // WARNING: This for some reason seems to crash `GetCommentString()` (last tested on Clang 18), so we do it after. Weird but ok.
             if (auto templ = llvm::dyn_cast<clang::ClassTemplateSpecializationDecl>(decl))
             {
                 #if CLANG_VERSION_MAJOR == 18
                 templ->setTypeAsWritten(nullptr); // This function got removed in Clang 19.
-                #else // CLANG_VERSION_MAJOR >= 19
+                #elif CLANG_VERSION_MAJOR < 23
                 templ->setTemplateArgsAsWritten(nullptr);
+                #else // CLANG_VERSION_MAJOR >= 23
+                if (auto written = templ->getTemplateArgsAsWritten())
+                {
+                    clang::TemplateArgumentListInfo canonical_args(written->getLAngleLoc(), written->getRAngleLoc());
+                    for (const clang::TemplateArgument &arg : templ->getTemplateArgs().asArray())
+                        canonical_args.addArgument(clang::TemplateArgumentLoc(arg, arg.getKind() == clang::TemplateArgument::Declaration
+                            ? clang::TemplateArgumentLocInfo(*ctx, written->getLAngleLoc())
+                            : ci->getSema().getTrivialTemplateArgumentLoc(arg, clang::QualType(), written->getLAngleLoc()).getLocInfo()));
+                    templ->setTemplateArgsAsWritten(canonical_args);
+                }
                 #endif
             }
             if (auto opt = GetPreferredNameFromCustomAttribute(*decl))
