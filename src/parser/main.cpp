@@ -227,15 +227,15 @@ namespace mrbind
         enum class DefaultArgsMode
         {
             // Adjust default arguments to use fully qualified names. Tell consumers to not add `using namespace` directives that help handle unqualified names.
-            fix,
+            qualified,
             // Adjust default arguments to use fully qualified names, but tell consumers to add `using namespace` anyway just in case.
-            fix_with_using_namespace,
+            qualified_with_using_namespace,
             #if CLANG_VERSION_MAJOR < 23
             // Don't adjust default arguments, tell consumers to add `using namespace`.
             as_is,
             #endif
         };
-        DefaultArgsMode default_args_mode = DefaultArgsMode::fix;
+        DefaultArgsMode default_args_mode = DefaultArgsMode::qualified;
 
         // See the comment of `ParsedFileToMacros()` for explanation.
         bool macros_use_pretty_types = false;
@@ -3652,7 +3652,7 @@ namespace mrbind
             // I thought this was fixed in Clang 22. The situation has improved in some cases (at least enum members are fully qualified now),
             //   but namespace-scoped variables are still unqualified in the output.
             // Oh well. We try to fix this ourselves!
-            params->parsed_result.platform_info.default_arguments_need_using_namespace = params->default_args_mode != VisitorParams::DefaultArgsMode::fix;
+            params->parsed_result.platform_info.default_arguments_need_using_namespace = params->default_args_mode != VisitorParams::DefaultArgsMode::qualified;
             // params->parsed_result.platform_info.default_arguments_need_using_namespace = CLANG_VERSION_MAJOR < 22;
         }
 
@@ -3996,25 +3996,34 @@ int main(int raw_argc, char **raw_argv)
                 .arg_names = {"mode"},
                 .desc =
                     "Only adjust this to work around parser bugs. "
-                    "This controls how the default arguments are parsed. "
-                    "The default mode is `fix`, which attempts to make all names in default arguments fully qualified, which is something the generated C/C++ code usually needs. "
-                    "One alternative mode is `as-is`, which leaves the default arguments as is, and sets a flag in the parser output to tell consumers to add `using namespace` to their generated code, "
-                        "which in can work around the missing qualifiers in some simple cases (e.g. not when the qualifiers refer to a class as opposed to a namespace). This mode is only available when MRBind is built with Clang 22 or older. "
-                    "Another alternative mode is `fix-but-add-using-namespace`, which both attempts to fix the arguments and sets the flag for `using namespace` in case some qualifiers ended up missing.",
+                    "This controls how the default arguments are stringified by the parser. "
+                    "The default mode is `qualified`, which attempts to make all names in default arguments fully qualified, which is something the generated C/C++ code usually needs. "
+                        "In Clang 23 and newer, this functionality is built in. In earlier versions, we emulate it ourselves. "
+                    "One alternative mode is `as-is`. On Clang 23 and newer it makes no difference, but on earlier versions it disables our custom stringification code, and also sets a flag in the parser output to tell the consumers to add `using namespace` to their generated code, "
+                        "which can work around the missing qualifiers in some simple cases (e.g. not when the qualifiers refer to a class as opposed to a namespace). "
+                    "Another alternative mode is `qualified-but-add-using-namespace`, which uses the qualified spelling but sets the flag to enable `using namespace` anyway, in case some qualifiers ended up missing.",
                 .func = [&](mrbind::CommandLineParser::ArgSpan args)
                 {
-                    if (args[0] == "fix")
-                        params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::fix;
+                    if (args[0] == "qualified")
+                    {
+                        params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::qualified;
+                    }
                     else if (args[0] == "as-is")
+                    {
                         #if CLANG_VERSION_MAJOR < 23
                         params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::as_is;
                         #else
-                        throw std::runtime_error("`--default-args=as-is` is not supported when MRBind is built with Clang 23 or newer.");
+                        params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::qualified;
                         #endif
-                    else if (args[0] == "fix-but-add-using-namespace")
-                        params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::fix_with_using_namespace;
+                    }
+                    else if (args[0] == "qualified-but-add-using-namespace")
+                    {
+                        params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::qualified_with_using_namespace;
+                    }
                     else
+                    {
                         throw std::runtime_error("Invalid mode passed to `--default-args`: `" + std::string(args[0]) + "`.");
+                    }
                 },
             });
 
@@ -4051,7 +4060,7 @@ int main(int raw_argc, char **raw_argv)
                     "Only makes sense with `--format=macros`. When specified, we try to preserve the original spelling of types in a few places, "
                     "such as in function parameter lists and return types, and in base class lists of classes. In particular, this prevents typedefs from being expanded. "
                     "But also, at the time of writing it can omit namespace/class qualifiers in rare cases, making consuming the parser output harder. In particular, "
-                    "this can cause errors in the Python backend, but those can usually be counteracted by also adding `--default-args=fix-but-add-using-namespace` (or `=as-is`, but that can add its own issues). "
+                    "this can cause errors in the Python backend, but those can usually be counteracted by also adding `--default-args=qualified-but-add-using-namespace` (or `=as-is`, but that can add its own issues). "
                     "This flag adds `#define MR_USING_PRETTY_TYPE_SPELLING` to the generated file.",
                 .func = [&](mrbind::CommandLineParser::ArgSpan)
                 {
