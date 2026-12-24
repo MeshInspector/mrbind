@@ -230,8 +230,10 @@ namespace mrbind
             fix,
             // Adjust default arguments to use fully qualified names, but tell consumers to add `using namespace` anyway just in case.
             fix_with_using_namespace,
+            #if CLANG_VERSION_MAJOR < 23
             // Don't adjust default arguments, tell consumers to add `using namespace`.
             as_is,
+            #endif
         };
         DefaultArgsMode default_args_mode = DefaultArgsMode::fix;
 
@@ -291,6 +293,8 @@ namespace mrbind
             }
         }
 
+        #if CLANG_VERSION_MAJOR < 23
+        // Since Clang 23, `FullyQualifiedName` also affects `DeclRefExpr`s, so this is no longer needed.
         [[nodiscard]] std::string ExpressionToString(const clang::Expr &expr) const
         {
             class PrintingHelper : public clang::PrinterHelper
@@ -327,49 +331,7 @@ namespace mrbind
 
             return ret;
         }
-
-        // Unlike `ExpressionToString()`, doesn't add qualifiers to the variable/function/enumerator names written without them. Type names are still qualified.
-        [[nodiscard]] std::string ExpressionToStringAsIs(const clang::Expr &expr) const
-        {
-            std::string ret;
-            llvm::raw_string_ostream ss(ret);
-
-            #if CLANG_VERSION_MAJOR >= 23
-            // Since Clang 23, `FullyQualifiedName` also affects `DeclRefExpr`s, so we have to print those manually.
-            class PrintingHelper : public clang::PrinterHelper
-            {
-                const clang::PrintingPolicy &printing_policy;
-
-              public:
-                explicit PrintingHelper(const clang::PrintingPolicy &printing_policy) : printing_policy(printing_policy) {}
-
-                bool handledStmt(clang::Stmt *st, llvm::raw_ostream &os) override
-                {
-                    auto ref = llvm::dyn_cast<clang::DeclRefExpr>(st);
-                    if (!ref || ref->getNameInfo().getName().isEmpty())
-                        return false; // Use the default printer.
-
-                    ref->getQualifier().print(os, printing_policy);
-                    if (ref->hasTemplateKeyword())
-                        os << "template ";
-                    ref->getNameInfo().printName(os, printing_policy);
-
-                    // Add template arguments if any.
-                    if (ref->hasExplicitTemplateArgs())
-                        clang::printTemplateArgumentList(os, ref->template_arguments(), printing_policy);
-
-                    return true;
-                }
-            };
-
-            PrintingHelper helper(normal);
-            expr.printPretty(ss, &helper, normal);
-            #else
-            expr.printPretty(ss, nullptr, normal);
-            #endif
-
-            return ret;
-        }
+        #endif
     };
 
     struct LogScope
@@ -930,20 +892,23 @@ namespace mrbind
 
     // Obtains the default argument value as a string, or empty if none.
     // `out_arg` is the argument as written, while `out_arg_cpp` is slightly adjusted to be viable as a C++ expression (i.e. `{...}` has a its type prepended to it).
-    void GetDefaultArgumentStrings(std::optional<DefaultArgument> &out_arg, const clang::ParmVarDecl &param, const VisitorParams &params, const PrintingPolicies &printing_policies)
+    void GetDefaultArgumentStrings(std::optional<DefaultArgument> &out_arg, const clang::ParmVarDecl &param, [[maybe_unused]] const VisitorParams &params, const PrintingPolicies &printing_policies)
     {
         if (const clang::Expr *default_arg = param.getDefaultArg())
         {
             out_arg.emplace();
 
             // Convert the default argument to string.
-            if (params.default_args_mode == VisitorParams::DefaultArgsMode::as_is)
-            {
-                out_arg->original_spelling = printing_policies.ExpressionToStringAsIs(*default_arg);
-            }
-            else
+            #if CLANG_VERSION_MAJOR < 23
+            if (params.default_args_mode != VisitorParams::DefaultArgsMode::as_is)
             {
                 out_arg->original_spelling = printing_policies.ExpressionToString(*default_arg);
+            }
+            else
+            #endif
+            {
+                llvm::raw_string_ostream ss(out_arg->original_spelling);
+                default_arg->printPretty(ss, nullptr, printing_policies.normal);
             }
 
             // Remove the newlines! They come up if the default argument is a lambda, even despite us setting `clang::PrintingPolicy::IncludeNewlines = false`.
@@ -4034,14 +3999,18 @@ int main(int raw_argc, char **raw_argv)
                     "This controls how the default arguments are parsed. "
                     "The default mode is `fix`, which attempts to make all names in default arguments fully qualified, which is something the generated C/C++ code usually needs. "
                     "One alternative mode is `as-is`, which leaves the default arguments as is, and sets a flag in the parser output to tell consumers to add `using namespace` to their generated code, "
-                        "which in can work around the missing qualifiers in some simple cases (e.g. not when the qualifiers refer to a class as opposed to a namespace). "
+                        "which in can work around the missing qualifiers in some simple cases (e.g. not when the qualifiers refer to a class as opposed to a namespace). This mode is only available when MRBind is built with Clang 22 or older. "
                     "Another alternative mode is `fix-but-add-using-namespace`, which both attempts to fix the arguments and sets the flag for `using namespace` in case some qualifiers ended up missing.",
                 .func = [&](mrbind::CommandLineParser::ArgSpan args)
                 {
                     if (args[0] == "fix")
                         params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::fix;
                     else if (args[0] == "as-is")
+                        #if CLANG_VERSION_MAJOR < 23
                         params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::as_is;
+                        #else
+                        throw std::runtime_error("`--default-args=as-is` is not supported when MRBind is built with Clang 23 or newer.");
+                        #endif
                     else if (args[0] == "fix-but-add-using-namespace")
                         params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::fix_with_using_namespace;
                     else

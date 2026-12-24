@@ -303,7 +303,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::TestSimpleTypes::SetIntPtrDef`.
-            /// Parameter `_1` defaults to `&global_int`.
+            /// Parameter `_1` defaults to `&MR::TestSimpleTypes::global_int`.
             public static unsafe void SetIntPtrDef(MR.CS.Misc._InOutOpt<int>? _1 = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -345,7 +345,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::TestSimpleTypes::SetIntRefDef`.
-            /// Parameter `_1` defaults to `global_int`.
+            /// Parameter `_1` defaults to `MR::TestSimpleTypes::global_int`.
             public static unsafe void SetIntRefDef(MR.CS.Misc.InOut<int>? _1 = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -375,7 +375,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::TestSimpleTypes::SetVoidPtrDef`.
-            /// Parameter `_1` defaults to `&global_int`.
+            /// Parameter `_1` defaults to `&MR::TestSimpleTypes::global_int`.
             /// Parameter `_1` is a mutable pointer.
             public static unsafe void SetVoidPtrDef(void **_1 = null)
             {
@@ -413,7 +413,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::TestSimpleTypes::SetConstVoidPtrDef`.
-            /// Parameter `_1` defaults to `&global_int`.
+            /// Parameter `_1` defaults to `&MR::TestSimpleTypes::global_int`.
             /// Parameter `_1` is a read-only pointer.
             public static unsafe void SetConstVoidPtrDef(void **_1 = null)
             {
@@ -449,7 +449,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::TestSimpleTypes::SetVoidPtrPtrDef`.
-            /// Parameter `_1` defaults to `&global_void_ptr`.
+            /// Parameter `_1` defaults to `&MR::TestSimpleTypes::global_void_ptr`.
             public static unsafe void SetVoidPtrPtrDef(void ***_1 = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -512,7 +512,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::TestSimpleTypes::SetEnumPtrDef`.
-            /// Parameter `_1` defaults to `&global_enum`.
+            /// Parameter `_1` defaults to `&MR::TestSimpleTypes::global_enum`.
             public static unsafe void SetEnumPtrDef(MR.CS.Misc._InOutOpt<MR.CS.TestSimpleTypes.E>? _1 = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -554,7 +554,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::TestSimpleTypes::SetEnumRefDef`.
-            /// Parameter `_1` defaults to `global_enum`.
+            /// Parameter `_1` defaults to `MR::TestSimpleTypes::global_enum`.
             public static unsafe void SetEnumRefDef(MR.CS.Misc.InOut<MR.CS.TestSimpleTypes.E>? _1 = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -611,7 +611,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::TestSimpleTypes::SetEnum2PtrDef`.
-            /// Parameter `_1` defaults to `&global_enum2`.
+            /// Parameter `_1` defaults to `&MR::TestSimpleTypes::global_enum2`.
             public static unsafe void SetEnum2PtrDef(MR.CS.Misc._InOutOpt<MR.CS.TestSimpleTypes.E2>? _1 = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -653,7 +653,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::TestSimpleTypes::SetEnum2RefDef`.
-            /// Parameter `_1` defaults to `global_enum2`.
+            /// Parameter `_1` defaults to `MR::TestSimpleTypes::global_enum2`.
             public static unsafe void SetEnum2RefDef(MR.CS.Misc.InOut<MR.CS.TestSimpleTypes.E2>? _1 = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
