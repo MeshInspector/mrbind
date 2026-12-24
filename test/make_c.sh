@@ -95,7 +95,6 @@ build/mrbind \
     -o test/output_c/parsed.json \
     --copy-inherited-members \
     --infer-lifetime-constructors \
-    --default-args=as-is \
     --no-rewrite-comparisons \
     "${MRBIND_FLAGS[@]}"
 

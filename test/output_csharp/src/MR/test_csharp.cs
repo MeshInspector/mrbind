@@ -27261,7 +27261,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_bool_ref`.
-            /// Parameter `b` defaults to `default_bool`.
+            /// Parameter `b` defaults to `MR::CSharp::default_bool`.
             public static unsafe void TestBoolRef(ref bool a, MR.CS.Misc.InOut<bool>? b = null)
             {
                 fixed (bool *__ptr_a = &a)
@@ -27275,7 +27275,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_bool_ref2`.
-            /// Parameter `b` defaults to `default_bool`.
+            /// Parameter `b` defaults to `MR::CSharp::default_bool`.
             public static unsafe int TestBoolRef2(ref bool a, MR.CS.Misc.InOut<bool>? b = null)
             {
                 fixed (bool *__ptr_a = &a)
@@ -27307,7 +27307,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_bool_cref`.
-            /// Parameter `_2` defaults to `default_bool`.
+            /// Parameter `_2` defaults to `MR::CSharp::default_bool`.
             public static unsafe bool TestBoolCref(bool _1, bool? _2 = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27318,7 +27318,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_int_ref`.
-            /// Parameter `b` defaults to `default_int`.
+            /// Parameter `b` defaults to `MR::CSharp::default_int`.
             public static unsafe ref int TestIntRef(ref int a, MR.CS.Misc.InOut<int>? b = null)
             {
                 fixed (int *__ptr_a = &a)
@@ -27333,7 +27333,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_int_cref`.
-            /// Parameter `b` defaults to `default_int`.
+            /// Parameter `b` defaults to `MR::CSharp::default_int`.
             public static unsafe int TestIntCref(int a, int? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27366,7 +27366,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_int_ptr`.
-            /// Parameter `c` defaults to `&default_int`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_int`.
             public static unsafe MR.CS.Misc.Ref<int>? TestIntPtr(MR.CS.Misc.InOut<int>? a, MR.CS.Misc.InOut<int>? b = null, MR.CS.Misc._InOutOpt<int>? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27383,7 +27383,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_int_cptr`.
-            /// Parameter `c` defaults to `&default_int`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_int`.
             public static unsafe int? TestIntCptr(int? a, int? b = null, MR.CS.Misc._InOpt<int>? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27408,7 +27408,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_ushort_ref`.
-            /// Parameter `b` defaults to `default_ushort`.
+            /// Parameter `b` defaults to `MR::CSharp::default_ushort`.
             public static unsafe ref ushort TestUshortRef(ref ushort a, MR.CS.Misc.InOut<ushort>? b = null)
             {
                 fixed (ushort *__ptr_a = &a)
@@ -27423,7 +27423,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_ushort_cref`.
-            /// Parameter `b` defaults to `default_ushort`.
+            /// Parameter `b` defaults to `MR::CSharp::default_ushort`.
             public static unsafe ushort TestUshortCref(ushort a, ushort? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27434,7 +27434,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_ushort_rref`.
-            /// Parameter `b` defaults to `(unsigned short&&)default_ushort`.
+            /// Parameter `b` defaults to `(unsigned short&&)MR::CSharp::default_ushort`.
             public static unsafe ushort TestUshortRref(MR.CS.Misc._MoveRef _move_a, ushort a, MR.CS.Misc._MoveRef _move_b = default, ushort? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27445,7 +27445,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_ushort_crref`.
-            /// Parameter `b` defaults to `(unsigned short&&)default_ushort`.
+            /// Parameter `b` defaults to `(unsigned short&&)MR::CSharp::default_ushort`.
             public static unsafe ushort TestUshortCrref(MR.CS.Misc._MoveRef _move_a, ushort a, MR.CS.Misc._MoveRef _move_b = default, ushort? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27456,7 +27456,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_ushort_ptr`.
-            /// Parameter `c` defaults to `&default_ushort`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_ushort`.
             public static unsafe MR.CS.Misc.Ref<ushort>? TestUshortPtr(MR.CS.Misc.InOut<ushort>? a, MR.CS.Misc.InOut<ushort>? b = null, MR.CS.Misc._InOutOpt<ushort>? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27473,7 +27473,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_ushort_cptr`.
-            /// Parameter `c` defaults to `&default_ushort`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_ushort`.
             public static unsafe ushort? TestUshortCptr(ushort? a, ushort? b = null, MR.CS.Misc._InOpt<ushort>? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27547,7 +27547,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_enum_ref`.
-            /// Parameter `b` defaults to `default_e1`.
+            /// Parameter `b` defaults to `MR::CSharp::default_e1`.
             public static unsafe ref MR.CS.CSharp.E1 TestEnumRef(ref MR.CS.CSharp.E1 a, MR.CS.Misc.InOut<MR.CS.CSharp.E1>? b = null)
             {
                 fixed (MR.CS.CSharp.E1 *__ptr_a = &a)
@@ -27562,7 +27562,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_enum_cref`.
-            /// Parameter `b` defaults to `default_e1`.
+            /// Parameter `b` defaults to `MR::CSharp::default_e1`.
             public static unsafe MR.CS.CSharp.E1 TestEnumCref(MR.CS.CSharp.E1 a, MR.CS.CSharp.E1? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27573,7 +27573,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_enum_rref`.
-            /// Parameter `b` defaults to `(MR::CSharp::E1&&)default_e1`.
+            /// Parameter `b` defaults to `(MR::CSharp::E1&&)MR::CSharp::default_e1`.
             public static unsafe MR.CS.CSharp.E1 TestEnumRref(MR.CS.Misc._MoveRef _move_a, MR.CS.CSharp.E1 a, MR.CS.Misc._MoveRef _move_b = default, MR.CS.CSharp.E1? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27584,7 +27584,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_enum_crref`.
-            /// Parameter `b` defaults to `(MR::CSharp::E1&&)default_e1`.
+            /// Parameter `b` defaults to `(MR::CSharp::E1&&)MR::CSharp::default_e1`.
             public static unsafe MR.CS.CSharp.E1 TestEnumCrref(MR.CS.Misc._MoveRef _move_a, MR.CS.CSharp.E1 a, MR.CS.Misc._MoveRef _move_b = default, MR.CS.CSharp.E1? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27595,7 +27595,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_enum_ptr`.
-            /// Parameter `c` defaults to `&default_e1`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_e1`.
             public static unsafe MR.CS.Misc.Ref<MR.CS.CSharp.E1>? TestEnumPtr(MR.CS.Misc.InOut<MR.CS.CSharp.E1>? a, MR.CS.Misc.InOut<MR.CS.CSharp.E1>? b = null, MR.CS.Misc._InOutOpt<MR.CS.CSharp.E1>? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27612,7 +27612,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_enum_cptr`.
-            /// Parameter `c` defaults to `&default_e1`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_e1`.
             public static unsafe MR.CS.CSharp.E1? TestEnumCptr(MR.CS.CSharp.E1? a, MR.CS.CSharp.E1? b = null, MR.CS.Misc._InOpt<MR.CS.CSharp.E1>? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27639,7 +27639,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_enum_ref`.
-            /// Parameter `b` defaults to `default_e2`.
+            /// Parameter `b` defaults to `MR::CSharp::default_e2`.
             public static unsafe ref MR.CS.CSharp.E2 TestEnumRef(ref MR.CS.CSharp.E2 a, MR.CS.Misc.InOut<MR.CS.CSharp.E2>? b = null)
             {
                 fixed (MR.CS.CSharp.E2 *__ptr_a = &a)
@@ -27656,7 +27656,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_enum_cref`.
-            /// Parameter `b` defaults to `default_e2`.
+            /// Parameter `b` defaults to `MR::CSharp::default_e2`.
             public static unsafe MR.CS.CSharp.E2 TestEnumCref(MR.CS.CSharp.E2 a, MR.CS.CSharp.E2? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27669,7 +27669,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_enum_rref`.
-            /// Parameter `b` defaults to `(MR::CSharp::E2&&)default_e2`.
+            /// Parameter `b` defaults to `(MR::CSharp::E2&&)MR::CSharp::default_e2`.
             public static unsafe MR.CS.CSharp.E2 TestEnumRref(MR.CS.Misc._MoveRef _move_a, MR.CS.CSharp.E2 a, MR.CS.Misc._MoveRef _move_b = default, MR.CS.CSharp.E2? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27682,7 +27682,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_enum_crref`.
-            /// Parameter `b` defaults to `(MR::CSharp::E2&&)default_e2`.
+            /// Parameter `b` defaults to `(MR::CSharp::E2&&)MR::CSharp::default_e2`.
             public static unsafe MR.CS.CSharp.E2 TestEnumCrref(MR.CS.Misc._MoveRef _move_a, MR.CS.CSharp.E2 a, MR.CS.Misc._MoveRef _move_b = default, MR.CS.CSharp.E2? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27695,7 +27695,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_enum_ptr`.
-            /// Parameter `c` defaults to `&default_e2`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_e2`.
             public static unsafe MR.CS.Misc.Ref<MR.CS.CSharp.E2>? TestEnumPtr(MR.CS.Misc.InOut<MR.CS.CSharp.E2>? a, MR.CS.Misc.InOut<MR.CS.CSharp.E2>? b = null, MR.CS.Misc._InOutOpt<MR.CS.CSharp.E2>? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27715,7 +27715,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_enum_cptr`.
-            /// Parameter `c` defaults to `&default_e2`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_e2`.
             public static unsafe MR.CS.CSharp.E2? TestEnumCptr(MR.CS.CSharp.E2? a, MR.CS.CSharp.E2? b = null, MR.CS.Misc._InOpt<MR.CS.CSharp.E2>? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27742,7 +27742,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_trivial_ref`.
-            /// Parameter `b` defaults to `default_trivial`.
+            /// Parameter `b` defaults to `MR::CSharp::default_trivial`.
             public static unsafe MR.CS.CSharp.Trivial TestClassTrivialRef(MR.CS.CSharp.Trivial a, MR.CS.CSharp.Trivial? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27752,7 +27752,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_trivial_cref`.
-            /// Parameter `b` defaults to `default_trivial`.
+            /// Parameter `b` defaults to `MR::CSharp::default_trivial`.
             public static unsafe MR.CS.CSharp.Const_Trivial TestClassTrivialCref(MR.CS.CSharp.Const_Trivial a, MR.CS.CSharp.Const_Trivial? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27762,7 +27762,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_trivial_rref`.
-            /// Parameter `b` defaults to `(MR::CSharp::Trivial&&)default_trivial`.
+            /// Parameter `b` defaults to `(MR::CSharp::Trivial&&)MR::CSharp::default_trivial`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.CSharp.Trivial> TestClassTrivialRref(MR.CS.Misc._Moved<MR.CS.CSharp.Trivial> a, MR.CS.Misc._Moved<MR.CS.CSharp.Trivial>? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27772,7 +27772,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_trivial_crref`.
-            /// Parameter `b` defaults to `(MR::CSharp::Trivial&&)default_trivial`.
+            /// Parameter `b` defaults to `(MR::CSharp::Trivial&&)MR::CSharp::default_trivial`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.CSharp.Const_Trivial> TestClassTrivialCrref(MR.CS.Misc._Moved<MR.CS.CSharp.Const_Trivial> a, MR.CS.Misc._Moved<MR.CS.CSharp.Const_Trivial>? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27782,7 +27782,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_trivial_ptr`.
-            /// Parameter `c` defaults to `&default_trivial`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_trivial`.
             public static unsafe MR.CS.CSharp.Trivial? TestClassTrivialPtr(MR.CS.CSharp.Trivial? a, MR.CS.CSharp.Trivial? b = null, MR.CS.CSharp._InOptMut_Trivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27793,7 +27793,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_trivial_cptr`.
-            /// Parameter `c` defaults to `&default_trivial`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_trivial`.
             public static unsafe MR.CS.CSharp.Const_Trivial? TestClassTrivialCptr(MR.CS.CSharp.Const_Trivial? a, MR.CS.CSharp.Const_Trivial? b = null, MR.CS.CSharp._InOptConst_Trivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27814,7 +27814,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_nontrivial_ref`.
-            /// Parameter `b` defaults to `default_nontrivial`.
+            /// Parameter `b` defaults to `MR::CSharp::default_nontrivial`.
             public static unsafe MR.CS.CSharp.NonTrivial TestClassNontrivialRef(MR.CS.CSharp.NonTrivial a, MR.CS.CSharp.NonTrivial? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27824,7 +27824,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_nontrivial_cref`.
-            /// Parameter `b` defaults to `default_nontrivial`.
+            /// Parameter `b` defaults to `MR::CSharp::default_nontrivial`.
             public static unsafe MR.CS.CSharp.Const_NonTrivial TestClassNontrivialCref(MR.CS.CSharp.Const_NonTrivial a, MR.CS.CSharp.Const_NonTrivial? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27834,7 +27834,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_nontrivial_rref`.
-            /// Parameter `b` defaults to `(MR::CSharp::NonTrivial&&)default_nontrivial`.
+            /// Parameter `b` defaults to `(MR::CSharp::NonTrivial&&)MR::CSharp::default_nontrivial`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.CSharp.NonTrivial> TestClassNontrivialRref(MR.CS.Misc._Moved<MR.CS.CSharp.NonTrivial> a, MR.CS.Misc._Moved<MR.CS.CSharp.NonTrivial>? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27844,7 +27844,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_nontrivial_crref`.
-            /// Parameter `b` defaults to `(MR::CSharp::NonTrivial&&)default_nontrivial`.
+            /// Parameter `b` defaults to `(MR::CSharp::NonTrivial&&)MR::CSharp::default_nontrivial`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.CSharp.Const_NonTrivial> TestClassNontrivialCrref(MR.CS.Misc._Moved<MR.CS.CSharp.Const_NonTrivial> a, MR.CS.Misc._Moved<MR.CS.CSharp.Const_NonTrivial>? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27854,7 +27854,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_nontrivial_ptr`.
-            /// Parameter `c` defaults to `&default_nontrivial`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_nontrivial`.
             public static unsafe MR.CS.CSharp.NonTrivial? TestClassNontrivialPtr(MR.CS.CSharp.NonTrivial? a, MR.CS.CSharp.NonTrivial? b = null, MR.CS.CSharp._InOptMut_NonTrivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27865,7 +27865,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_nontrivial_cptr`.
-            /// Parameter `c` defaults to `&default_nontrivial`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_nontrivial`.
             public static unsafe MR.CS.CSharp.Const_NonTrivial? TestClassNontrivialCptr(MR.CS.CSharp.Const_NonTrivial? a, MR.CS.CSharp.Const_NonTrivial? b = null, MR.CS.CSharp._InOptConst_NonTrivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27914,7 +27914,7 @@ public static partial class MR
 
             // Poking a shared pointer type for a single class causes `std::shared_ptr` to be instantiated for the entire hierarchy (when `--bind-shared-ptr-virally`, which is required for `C#`).
             /// Generated from function `MR::CSharp::test_shptr`.
-            /// Parameter `b` defaults to `default_shptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_shptr`.
             public static unsafe MR.CS.Std.SharedPtr_MRCSharpSA TestShptr(MR.CS.Std._ByValue_SharedPtr_MRCSharpSA a, MR.CS.Std._ByValue_SharedPtr_MRCSharpSA? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27924,7 +27924,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_shptr_ref`.
-            /// Parameter `b` defaults to `default_shptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_shptr`.
             public static unsafe MR.CS.Std.SharedPtr_MRCSharpSA TestShptrRef(MR.CS.Std.SharedPtr_MRCSharpSA a, MR.CS.Std.SharedPtr_MRCSharpSA? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27934,7 +27934,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_shptr_cref`.
-            /// Parameter `b` defaults to `default_shptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_shptr`.
             public static unsafe MR.CS.Std.Const_SharedPtr_MRCSharpSA TestShptrCref(MR.CS.Std.Const_SharedPtr_MRCSharpSA a, MR.CS.Std.Const_SharedPtr_MRCSharpSA? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27944,7 +27944,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_shptr_rref`.
-            /// Parameter `b` defaults to `(std::shared_ptr<MR::CSharp::SA>&&)default_shptr`.
+            /// Parameter `b` defaults to `(std::shared_ptr<MR::CSharp::SA>&&)MR::CSharp::default_shptr`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.Std.SharedPtr_MRCSharpSA> TestShptrRref(MR.CS.Misc._Moved<MR.CS.Std.SharedPtr_MRCSharpSA> a, MR.CS.Misc._Moved<MR.CS.Std.SharedPtr_MRCSharpSA>? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27954,7 +27954,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_shptr_crref`.
-            /// Parameter `b` defaults to `(std::shared_ptr<MR::CSharp::SA>&&)default_shptr`.
+            /// Parameter `b` defaults to `(std::shared_ptr<MR::CSharp::SA>&&)MR::CSharp::default_shptr`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.Std.Const_SharedPtr_MRCSharpSA> TestShptrCrref(MR.CS.Misc._Moved<MR.CS.Std.Const_SharedPtr_MRCSharpSA> a, MR.CS.Misc._Moved<MR.CS.Std.Const_SharedPtr_MRCSharpSA>? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27964,7 +27964,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_shptr_ptr`.
-            /// Parameter `b` defaults to `&default_shptr`.
+            /// Parameter `b` defaults to `&MR::CSharp::default_shptr`.
             public static unsafe MR.CS.Std.SharedPtr_MRCSharpSA? TestShptrPtr(MR.CS.Std.SharedPtr_MRCSharpSA? a, MR.CS.Std._InOptMut_SharedPtr_MRCSharpSA? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27975,7 +27975,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_shptr_cptr`.
-            /// Parameter `b` defaults to `&default_shptr`.
+            /// Parameter `b` defaults to `&MR::CSharp::default_shptr`.
             public static unsafe MR.CS.Std.Const_SharedPtr_MRCSharpSA? TestShptrCptr(MR.CS.Std.Const_SharedPtr_MRCSharpSA? a, MR.CS.Std._InOptConst_SharedPtr_MRCSharpSA? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27986,7 +27986,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_shcptr`.
-            /// Parameter `b` defaults to `default_shcptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_shcptr`.
             public static unsafe MR.CS.Std.SharedPtr_ConstMRCSharpSA TestShcptr(MR.CS.Std._ByValue_SharedPtr_ConstMRCSharpSA a, MR.CS.Std._ByValue_SharedPtr_ConstMRCSharpSA? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -27996,7 +27996,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_shcptr_ref`.
-            /// Parameter `b` defaults to `default_shcptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_shcptr`.
             public static unsafe MR.CS.Std.SharedPtr_ConstMRCSharpSA TestShcptrRef(MR.CS.Std.SharedPtr_ConstMRCSharpSA a, MR.CS.Std.SharedPtr_ConstMRCSharpSA? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28006,7 +28006,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_shcptr_cref`.
-            /// Parameter `b` defaults to `default_shcptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_shcptr`.
             public static unsafe MR.CS.Std.Const_SharedPtr_ConstMRCSharpSA TestShcptrCref(MR.CS.Std.Const_SharedPtr_ConstMRCSharpSA a, MR.CS.Std.Const_SharedPtr_ConstMRCSharpSA? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28016,7 +28016,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_shcptr_rref`.
-            /// Parameter `b` defaults to `(std::shared_ptr<const MR::CSharp::SA>&&)default_shcptr`.
+            /// Parameter `b` defaults to `(std::shared_ptr<const MR::CSharp::SA>&&)MR::CSharp::default_shcptr`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.Std.SharedPtr_ConstMRCSharpSA> TestShcptrRref(MR.CS.Misc._Moved<MR.CS.Std.SharedPtr_ConstMRCSharpSA> a, MR.CS.Misc._Moved<MR.CS.Std.SharedPtr_ConstMRCSharpSA>? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28026,7 +28026,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_shcptr_crref`.
-            /// Parameter `b` defaults to `(std::shared_ptr<const MR::CSharp::SA>&&)default_shcptr`.
+            /// Parameter `b` defaults to `(std::shared_ptr<const MR::CSharp::SA>&&)MR::CSharp::default_shcptr`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.Std.Const_SharedPtr_ConstMRCSharpSA> TestShcptrCrref(MR.CS.Misc._Moved<MR.CS.Std.Const_SharedPtr_ConstMRCSharpSA> a, MR.CS.Misc._Moved<MR.CS.Std.Const_SharedPtr_ConstMRCSharpSA>? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28036,7 +28036,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_shcptr_ptr`.
-            /// Parameter `b` defaults to `&default_shcptr`.
+            /// Parameter `b` defaults to `&MR::CSharp::default_shcptr`.
             public static unsafe MR.CS.Std.SharedPtr_ConstMRCSharpSA? TestShcptrPtr(MR.CS.Std.SharedPtr_ConstMRCSharpSA? a, MR.CS.Std._InOptMut_SharedPtr_ConstMRCSharpSA? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28047,7 +28047,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_shcptr_cptr`.
-            /// Parameter `b` defaults to `&default_shcptr`.
+            /// Parameter `b` defaults to `&MR::CSharp::default_shcptr`.
             public static unsafe MR.CS.Std.Const_SharedPtr_ConstMRCSharpSA? TestShcptrCptr(MR.CS.Std.Const_SharedPtr_ConstMRCSharpSA? a, MR.CS.Std._InOptConst_SharedPtr_ConstMRCSharpSA? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28067,7 +28067,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_string`.
-            /// Parameter `b` defaults to `default_string`.
+            /// Parameter `b` defaults to `MR::CSharp::default_string`.
             public static unsafe MR.CS.Std.String TestString(string a, string? b = null)
             {
                 byte[] __bytes_a = System.Text.Encoding.UTF8.GetBytes(a);
@@ -28090,7 +28090,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_string_ref`.
-            /// Parameter `b` defaults to `default_string`.
+            /// Parameter `b` defaults to `MR::CSharp::default_string`.
             public static unsafe MR.CS.Std.String TestStringRef(MR.CS.Std.String a, MR.CS.Std.String? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28100,7 +28100,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_string_cref`.
-            /// Parameter `b` defaults to `default_string`.
+            /// Parameter `b` defaults to `MR::CSharp::default_string`.
             public static unsafe MR.CS.Std.Const_String TestStringCref(string a, string? b = null)
             {
                 byte[] __bytes_a = System.Text.Encoding.UTF8.GetBytes(a);
@@ -28123,7 +28123,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_string_rref`.
-            /// Parameter `b` defaults to `(std::string&&)default_string`.
+            /// Parameter `b` defaults to `(std::string&&)MR::CSharp::default_string`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.Std.String> TestStringRref(MR.CS.Misc._MoveRef _move_a, string a, MR.CS.Misc._MoveRef _move_b = default, string? b = null)
             {
                 byte[] __bytes_a = System.Text.Encoding.UTF8.GetBytes(a);
@@ -28146,7 +28146,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_string_crref`.
-            /// Parameter `b` defaults to `(std::string&&)default_string`.
+            /// Parameter `b` defaults to `(std::string&&)MR::CSharp::default_string`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.Std.Const_String> TestStringCrref(MR.CS.Misc._MoveRef _move_a, string a, MR.CS.Misc._MoveRef _move_b = default, string? b = null)
             {
                 byte[] __bytes_a = System.Text.Encoding.UTF8.GetBytes(a);
@@ -28169,7 +28169,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_string_ptr`.
-            /// Parameter `b` defaults to `&default_string`.
+            /// Parameter `b` defaults to `&MR::CSharp::default_string`.
             public static unsafe MR.CS.Std.String? TestStringPtr(MR.CS.Std.String? a, MR.CS.Std._InOptMut_String? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28180,7 +28180,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_string_cptr`.
-            /// Parameter `b` defaults to `&default_string`.
+            /// Parameter `b` defaults to `&MR::CSharp::default_string`.
             public static unsafe MR.CS.Std.Const_String? TestStringCptr(MR.CS.Std.Const_String? a, MR.CS.Std._InOptConst_String? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28191,7 +28191,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_stringview`.
-            /// Parameter `b` defaults to `default_stringview`.
+            /// Parameter `b` defaults to `MR::CSharp::default_stringview`.
             public static unsafe MR.CS.Std.StringView TestStringview(string a, string? b = null)
             {
                 byte[] __bytes_a = System.Text.Encoding.UTF8.GetBytes(a);
@@ -28214,7 +28214,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_stringview_ref`.
-            /// Parameter `b` defaults to `default_stringview`.
+            /// Parameter `b` defaults to `MR::CSharp::default_stringview`.
             public static unsafe MR.CS.Std.StringView TestStringviewRef(MR.CS.Std.StringView a, MR.CS.Std.StringView? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28224,7 +28224,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_stringview_cref`.
-            /// Parameter `b` defaults to `default_stringview`.
+            /// Parameter `b` defaults to `MR::CSharp::default_stringview`.
             public static unsafe MR.CS.Std.Const_StringView TestStringviewCref(string a, string? b = null)
             {
                 byte[] __bytes_a = System.Text.Encoding.UTF8.GetBytes(a);
@@ -28247,7 +28247,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_stringview_rref`.
-            /// Parameter `b` defaults to `(std::string_view&&)default_stringview`.
+            /// Parameter `b` defaults to `(std::string_view&&)MR::CSharp::default_stringview`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.Std.StringView> TestStringviewRref(MR.CS.Misc._MoveRef _move_a, string a, MR.CS.Misc._MoveRef _move_b = default, string? b = null)
             {
                 byte[] __bytes_a = System.Text.Encoding.UTF8.GetBytes(a);
@@ -28270,7 +28270,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_stringview_crref`.
-            /// Parameter `b` defaults to `(std::string_view&&)default_stringview`.
+            /// Parameter `b` defaults to `(std::string_view&&)MR::CSharp::default_stringview`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.Std.Const_StringView> TestStringviewCrref(MR.CS.Misc._MoveRef _move_a, string a, MR.CS.Misc._MoveRef _move_b = default, string? b = null)
             {
                 byte[] __bytes_a = System.Text.Encoding.UTF8.GetBytes(a);
@@ -28293,7 +28293,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_stringview_ptr`.
-            /// Parameter `b` defaults to `&default_stringview`.
+            /// Parameter `b` defaults to `&MR::CSharp::default_stringview`.
             public static unsafe MR.CS.Std.StringView? TestStringviewPtr(MR.CS.Std.StringView? a, MR.CS.Std._InOptMut_StringView? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28304,7 +28304,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_stringview_cptr`.
-            /// Parameter `b` defaults to `&default_stringview`.
+            /// Parameter `b` defaults to `&MR::CSharp::default_stringview`.
             public static unsafe MR.CS.Std.Const_StringView? TestStringviewCptr(MR.CS.Std.Const_StringView? a, MR.CS.Std._InOptConst_StringView? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28315,7 +28315,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_fspath`.
-            /// Parameter `b` defaults to `default_fspath`.
+            /// Parameter `b` defaults to `MR::CSharp::default_fspath`.
             public static unsafe MR.CS.Std.Filesystem.Path TestFspath(string a, string? b = null)
             {
                 byte[] __bytes_a = System.Text.Encoding.UTF8.GetBytes(a);
@@ -28338,7 +28338,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_fspath_ref`.
-            /// Parameter `b` defaults to `default_fspath`.
+            /// Parameter `b` defaults to `MR::CSharp::default_fspath`.
             public static unsafe MR.CS.Std.Filesystem.Path TestFspathRef(MR.CS.Std.Filesystem.Path a, MR.CS.Std.Filesystem.Path? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28348,7 +28348,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_fspath_cref`.
-            /// Parameter `b` defaults to `default_fspath`.
+            /// Parameter `b` defaults to `MR::CSharp::default_fspath`.
             public static unsafe MR.CS.Std.Filesystem.Const_Path TestFspathCref(string a, string? b = null)
             {
                 byte[] __bytes_a = System.Text.Encoding.UTF8.GetBytes(a);
@@ -28371,7 +28371,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_fspath_rref`.
-            /// Parameter `b` defaults to `(std::filesystem::path&&)default_fspath`.
+            /// Parameter `b` defaults to `(std::filesystem::path&&)MR::CSharp::default_fspath`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.Std.Filesystem.Path> TestFspathRref(MR.CS.Misc._MoveRef _move_a, string a, MR.CS.Misc._MoveRef _move_b = default, string? b = null)
             {
                 byte[] __bytes_a = System.Text.Encoding.UTF8.GetBytes(a);
@@ -28394,7 +28394,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_fspath_crref`.
-            /// Parameter `b` defaults to `(std::filesystem::path&&)default_fspath`.
+            /// Parameter `b` defaults to `(std::filesystem::path&&)MR::CSharp::default_fspath`.
             public static unsafe MR.CS.Misc._Moved<MR.CS.Std.Filesystem.Const_Path> TestFspathCrref(MR.CS.Misc._MoveRef _move_a, string a, MR.CS.Misc._MoveRef _move_b = default, string? b = null)
             {
                 byte[] __bytes_a = System.Text.Encoding.UTF8.GetBytes(a);
@@ -28417,7 +28417,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_fspath_ptr`.
-            /// Parameter `b` defaults to `&default_fspath`.
+            /// Parameter `b` defaults to `&MR::CSharp::default_fspath`.
             public static unsafe MR.CS.Std.Filesystem.Path? TestFspathPtr(MR.CS.Std.Filesystem.Path? a, MR.CS.Std.Filesystem._InOptMut_Path? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28428,7 +28428,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_fspath_cptr`.
-            /// Parameter `b` defaults to `&default_fspath`.
+            /// Parameter `b` defaults to `&MR::CSharp::default_fspath`.
             public static unsafe MR.CS.Std.Filesystem.Const_Path? TestFspathCptr(MR.CS.Std.Filesystem.Const_Path? a, MR.CS.Std.Filesystem._InOptConst_Path? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28477,7 +28477,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_convtrivial_ref`.
-            /// Parameter `b` defaults to `default_convtrivial`.
+            /// Parameter `b` defaults to `MR::CSharp::default_convtrivial`.
             public static unsafe MR.CS.CSharp.ConvCtorTrivial TestClassConvtrivialRef(MR.CS.CSharp.ConvCtorTrivial a, MR.CS.CSharp.ConvCtorTrivial? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28487,7 +28487,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_convtrivial_cref`.
-            /// Parameter `b` defaults to `default_convtrivial`.
+            /// Parameter `b` defaults to `MR::CSharp::default_convtrivial`.
             public static unsafe MR.CS.CSharp.Const_ConvCtorTrivial TestClassConvtrivialCref(MR.CS.CSharp.Const_ConvCtorTrivial a, MR.CS.CSharp.Const_ConvCtorTrivial? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28497,7 +28497,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_convtrivial_ptr`.
-            /// Parameter `c` defaults to `&default_convtrivial`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_convtrivial`.
             public static unsafe MR.CS.CSharp.ConvCtorTrivial? TestClassConvtrivialPtr(MR.CS.CSharp.ConvCtorTrivial? a, MR.CS.CSharp.ConvCtorTrivial? b = null, MR.CS.CSharp._InOptMut_ConvCtorTrivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28508,7 +28508,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_convtrivial_cptr`.
-            /// Parameter `c` defaults to `&default_convtrivial`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_convtrivial`.
             public static unsafe MR.CS.CSharp.Const_ConvCtorTrivial? TestClassConvtrivialCptr(MR.CS.CSharp.Const_ConvCtorTrivial? a, MR.CS.CSharp.Const_ConvCtorTrivial? b = null, MR.CS.CSharp._InOptConst_ConvCtorTrivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28529,7 +28529,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_convnontrivial_ref`.
-            /// Parameter `b` defaults to `default_convnontrivial`.
+            /// Parameter `b` defaults to `MR::CSharp::default_convnontrivial`.
             public static unsafe MR.CS.CSharp.ConvCtorNonTrivial TestClassConvnontrivialRef(MR.CS.CSharp.ConvCtorNonTrivial a, MR.CS.CSharp.ConvCtorNonTrivial? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28539,7 +28539,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_convnontrivial_cref`.
-            /// Parameter `b` defaults to `default_convnontrivial`.
+            /// Parameter `b` defaults to `MR::CSharp::default_convnontrivial`.
             public static unsafe MR.CS.CSharp.Const_ConvCtorNonTrivial TestClassConvnontrivialCref(MR.CS.CSharp.Const_ConvCtorNonTrivial a, MR.CS.CSharp.Const_ConvCtorNonTrivial? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28549,7 +28549,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_convnontrivial_ptr`.
-            /// Parameter `c` defaults to `&default_convnontrivial`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_convnontrivial`.
             public static unsafe MR.CS.CSharp.ConvCtorNonTrivial? TestClassConvnontrivialPtr(MR.CS.CSharp.ConvCtorNonTrivial? a, MR.CS.CSharp.ConvCtorNonTrivial? b = null, MR.CS.CSharp._InOptMut_ConvCtorNonTrivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28560,7 +28560,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_class_convnontrivial_cptr`.
-            /// Parameter `c` defaults to `&default_convnontrivial`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_convnontrivial`.
             public static unsafe MR.CS.CSharp.Const_ConvCtorNonTrivial? TestClassConvnontrivialCptr(MR.CS.CSharp.Const_ConvCtorNonTrivial? a, MR.CS.CSharp.Const_ConvCtorNonTrivial? b = null, MR.CS.CSharp._InOptConst_ConvCtorNonTrivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28571,7 +28571,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_exposed`.
-            /// Parameter `b` defaults to `default_exposed`.
+            /// Parameter `b` defaults to `MR::CSharp::default_exposed`.
             public static unsafe MR.CS.CSharp.ExposedLayout TestExposed(MR.CS.CSharp.ExposedLayout a, MR.CS.CSharp._InOpt_ExposedLayout b = default)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28581,7 +28581,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_exposed_ref`.
-            /// Parameter `b` defaults to `default_exposed`.
+            /// Parameter `b` defaults to `MR::CSharp::default_exposed`.
             public static unsafe ref MR.CS.CSharp.ExposedLayout TestExposedRef(ref MR.CS.CSharp.ExposedLayout a, MR.CS.Misc.InOut<MR.CS.CSharp.ExposedLayout>? b = null)
             {
                 fixed (MR.CS.CSharp.ExposedLayout *__ptr_a = &a)
@@ -28596,7 +28596,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_exposed_cref`.
-            /// Parameter `b` defaults to `default_exposed`.
+            /// Parameter `b` defaults to `MR::CSharp::default_exposed`.
             public static unsafe ref readonly MR.CS.CSharp.ExposedLayout TestExposedCref(in MR.CS.CSharp.ExposedLayout a, MR.CS.CSharp.ExposedLayout? b = null)
             {
                 fixed (MR.CS.CSharp.ExposedLayout *__ptr_a = &a)
@@ -28610,7 +28610,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_exposed_rref`.
-            /// Parameter `b` defaults to `(MR::CSharp::ExposedLayout&&)default_exposed`.
+            /// Parameter `b` defaults to `(MR::CSharp::ExposedLayout&&)MR::CSharp::default_exposed`.
             public static unsafe ref readonly MR.CS.CSharp.ExposedLayout TestExposedRref(MR.CS.Misc._MoveRef _move_a, in MR.CS.CSharp.ExposedLayout a, MR.CS.Misc._MoveRef _move_b = default, MR.CS.CSharp.ExposedLayout? b = null)
             {
                 fixed (MR.CS.CSharp.ExposedLayout *__ptr_a = &a)
@@ -28624,7 +28624,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_exposed_crref`.
-            /// Parameter `b` defaults to `(MR::CSharp::ExposedLayout&&)default_exposed`.
+            /// Parameter `b` defaults to `(MR::CSharp::ExposedLayout&&)MR::CSharp::default_exposed`.
             public static unsafe ref readonly MR.CS.CSharp.ExposedLayout TestExposedCrref(MR.CS.Misc._MoveRef _move_a, in MR.CS.CSharp.ExposedLayout a, MR.CS.Misc._MoveRef _move_b = default, MR.CS.CSharp.ExposedLayout? b = null)
             {
                 fixed (MR.CS.CSharp.ExposedLayout *__ptr_a = &a)
@@ -28638,7 +28638,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_exposed_ptr`.
-            /// Parameter `c` defaults to `&default_exposed`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_exposed`.
             public static unsafe MR.CS.Misc.Ref<MR.CS.CSharp.ExposedLayout>? TestExposedPtr(MR.CS.Misc.InOut<MR.CS.CSharp.ExposedLayout>? a, MR.CS.Misc.InOut<MR.CS.CSharp.ExposedLayout>? b = null, MR.CS.Misc._InOutOpt<MR.CS.CSharp.ExposedLayout>? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28655,7 +28655,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_exposed_cptr`.
-            /// Parameter `c` defaults to `&default_exposed`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_exposed`.
             public static unsafe MR.CS.CSharp.ExposedLayout? TestExposedCptr(MR.CS.CSharp.ExposedLayout? a, MR.CS.CSharp.ExposedLayout? b = null, MR.CS.Misc._InOpt<MR.CS.CSharp.ExposedLayout>? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28703,7 +28703,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_exposed`.
-            /// Parameter `b` defaults to `default_exposed_sh`.
+            /// Parameter `b` defaults to `MR::CSharp::default_exposed_sh`.
             public static unsafe MR.CS.CSharp.ExposedLayoutSh TestExposed(MR.CS.CSharp.ExposedLayoutSh a, MR.CS.CSharp._InOpt_ExposedLayoutSh b = default)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28713,7 +28713,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_exposed_ref`.
-            /// Parameter `b` defaults to `default_exposed_sh`.
+            /// Parameter `b` defaults to `MR::CSharp::default_exposed_sh`.
             public static unsafe ref MR.CS.CSharp.ExposedLayoutSh TestExposedRef(ref MR.CS.CSharp.ExposedLayoutSh a, MR.CS.Misc.InOut<MR.CS.CSharp.ExposedLayoutSh>? b = null)
             {
                 fixed (MR.CS.CSharp.ExposedLayoutSh *__ptr_a = &a)
@@ -28728,7 +28728,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_exposed_cref`.
-            /// Parameter `b` defaults to `default_exposed_sh`.
+            /// Parameter `b` defaults to `MR::CSharp::default_exposed_sh`.
             public static unsafe ref readonly MR.CS.CSharp.ExposedLayoutSh TestExposedCref(in MR.CS.CSharp.ExposedLayoutSh a, MR.CS.CSharp.ExposedLayoutSh? b = null)
             {
                 fixed (MR.CS.CSharp.ExposedLayoutSh *__ptr_a = &a)
@@ -28742,7 +28742,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_exposed_ptr`.
-            /// Parameter `c` defaults to `&default_exposed_sh`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_exposed_sh`.
             public static unsafe MR.CS.Misc.Ref<MR.CS.CSharp.ExposedLayoutSh>? TestExposedPtr(MR.CS.Misc.InOut<MR.CS.CSharp.ExposedLayoutSh>? a, MR.CS.Misc.InOut<MR.CS.CSharp.ExposedLayoutSh>? b = null, MR.CS.Misc._InOutOpt<MR.CS.CSharp.ExposedLayoutSh>? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28759,7 +28759,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_exposed_cptr`.
-            /// Parameter `c` defaults to `&default_exposed_sh`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_exposed_sh`.
             public static unsafe MR.CS.CSharp.ExposedLayoutSh? TestExposedCptr(MR.CS.CSharp.ExposedLayoutSh? a, MR.CS.CSharp.ExposedLayoutSh? b = null, MR.CS.Misc._InOpt<MR.CS.CSharp.ExposedLayoutSh>? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28773,8 +28773,8 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optint`.
-            /// Parameter `b` defaults to `default_optint`.
-            /// Parameter `c` defaults to `default_optint`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optint`.
+            /// Parameter `c` defaults to `MR::CSharp::default_optint`.
             public static unsafe MR.CS.Std.Optional_Int TestOptint(int? a, MR.CS.Std.Const_Optional_Int? b = null, MR.CS.Std.Const_Optional_Int? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28785,7 +28785,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optint_ref`.
-            /// Parameter `b` defaults to `default_optint`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optint`.
             public static unsafe MR.CS.Std.Optional_Int TestOptintRef(MR.CS.Std.Optional_Int a, MR.CS.Std.Optional_Int? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28795,7 +28795,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optint_cref`.
-            /// Parameter `b` defaults to `default_optint`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optint`.
             public static unsafe MR.CS.Std.Const_Optional_Int TestOptintCref(int? a, MR.CS.Std.Const_Optional_Int? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28806,7 +28806,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optint_ptr`.
-            /// Parameter `c` defaults to `&default_optint`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_optint`.
             public static unsafe MR.CS.Std.Optional_Int? TestOptintPtr(MR.CS.Std.Optional_Int? a, MR.CS.Std.Optional_Int? b = null, MR.CS.Std._InOptMut_Optional_Int? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28817,7 +28817,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optint_cptr`.
-            /// Parameter `c` defaults to `&default_optint`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_optint`.
             public static unsafe MR.CS.Std.Const_Optional_Int? TestOptintCptr(MR.CS.Std.Const_Optional_Int? a, MR.CS.Std.Const_Optional_Int? b = null, MR.CS.Std._InOptConst_Optional_Int? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28828,8 +28828,8 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optstr`.
-            /// Parameter `b` defaults to `default_optstr`.
-            /// Parameter `c` defaults to `default_optstr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optstr`.
+            /// Parameter `c` defaults to `MR::CSharp::default_optstr`.
             public static unsafe MR.CS.Std.Optional_StdString TestOptstr(string? a, MR.CS.Std._ByValue_Optional_StdString? b = null, MR.CS.Std._ByValue_Optional_StdString? c = null)
             {
                 byte[] __bytes_a;
@@ -28848,7 +28848,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optstr_ref`.
-            /// Parameter `b` defaults to `default_optstr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optstr`.
             public static unsafe MR.CS.Std.Optional_StdString TestOptstrRef(MR.CS.Std.Optional_StdString a, MR.CS.Std.Optional_StdString? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28858,7 +28858,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optstr_cref`.
-            /// Parameter `b` defaults to `default_optstr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optstr`.
             public static unsafe MR.CS.Std.Const_Optional_StdString TestOptstrCref(string? a, MR.CS.Std.Const_Optional_StdString? b = null)
             {
                 byte[] __bytes_a;
@@ -28877,7 +28877,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optstr_ptr`.
-            /// Parameter `c` defaults to `&default_optstr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_optstr`.
             public static unsafe MR.CS.Std.Optional_StdString? TestOptstrPtr(MR.CS.Std.Optional_StdString? a, MR.CS.Std.Optional_StdString? b = null, MR.CS.Std._InOptMut_Optional_StdString? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28888,7 +28888,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optstr_cptr`.
-            /// Parameter `c` defaults to `&default_optstr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_optstr`.
             public static unsafe MR.CS.Std.Const_Optional_StdString? TestOptstrCptr(MR.CS.Std.Const_Optional_StdString? a, MR.CS.Std.Const_Optional_StdString? b = null, MR.CS.Std._InOptConst_Optional_StdString? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28899,8 +28899,8 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_opttriv`.
-            /// Parameter `b` defaults to `default_opttriv`.
-            /// Parameter `c` defaults to `default_opttriv`.
+            /// Parameter `b` defaults to `MR::CSharp::default_opttriv`.
+            /// Parameter `c` defaults to `MR::CSharp::default_opttriv`.
             public static unsafe MR.CS.Std.Optional_MRCSharpTrivial TestOpttriv(MR.CS.CSharp.Const_Trivial? a, MR.CS.Std.Const_Optional_MRCSharpTrivial? b = null, MR.CS.Std.Const_Optional_MRCSharpTrivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28910,7 +28910,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_opttriv_ref`.
-            /// Parameter `b` defaults to `default_opttriv`.
+            /// Parameter `b` defaults to `MR::CSharp::default_opttriv`.
             public static unsafe MR.CS.Std.Optional_MRCSharpTrivial TestOpttrivRef(MR.CS.Std.Optional_MRCSharpTrivial a, MR.CS.Std.Optional_MRCSharpTrivial? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28920,7 +28920,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_opttriv_cref`.
-            /// Parameter `b` defaults to `default_opttriv`.
+            /// Parameter `b` defaults to `MR::CSharp::default_opttriv`.
             public static unsafe MR.CS.Std.Const_Optional_MRCSharpTrivial TestOpttrivCref(MR.CS.CSharp.Const_Trivial? a, MR.CS.Std.Const_Optional_MRCSharpTrivial? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28930,7 +28930,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_opttriv_ptr`.
-            /// Parameter `c` defaults to `&default_opttriv`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_opttriv`.
             public static unsafe MR.CS.Std.Optional_MRCSharpTrivial? TestOpttrivPtr(MR.CS.Std.Optional_MRCSharpTrivial? a, MR.CS.Std.Optional_MRCSharpTrivial? b = null, MR.CS.Std._InOptMut_Optional_MRCSharpTrivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28941,7 +28941,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_opttriv_cptr`.
-            /// Parameter `c` defaults to `&default_opttriv`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_opttriv`.
             public static unsafe MR.CS.Std.Const_Optional_MRCSharpTrivial? TestOpttrivCptr(MR.CS.Std.Const_Optional_MRCSharpTrivial? a, MR.CS.Std.Const_Optional_MRCSharpTrivial? b = null, MR.CS.Std._InOptConst_Optional_MRCSharpTrivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28952,8 +28952,8 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optnontriv`.
-            /// Parameter `b` defaults to `default_optnontriv`.
-            /// Parameter `c` defaults to `default_optnontriv`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optnontriv`.
+            /// Parameter `c` defaults to `MR::CSharp::default_optnontriv`.
             public static unsafe MR.CS.Std.Optional_MRCSharpNonTrivial TestOptnontriv(MR.CS.CSharp._ByValue_NonTrivial? a, MR.CS.CSharp._ByValueOptOpt_NonTrivial? b = null, MR.CS.CSharp._ByValueOptOpt_NonTrivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28963,7 +28963,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optnontriv_ref`.
-            /// Parameter `b` defaults to `default_optnontriv`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optnontriv`.
             public static unsafe MR.CS.Std.Optional_MRCSharpNonTrivial TestOptnontrivRef(MR.CS.Std.Optional_MRCSharpNonTrivial a, MR.CS.Std.Optional_MRCSharpNonTrivial? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28973,7 +28973,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optnontriv_cref`.
-            /// Parameter `b` defaults to `default_optnontriv`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optnontriv`.
             public static unsafe MR.CS.Std.Const_Optional_MRCSharpNonTrivial TestOptnontrivCref(MR.CS.CSharp._ByValue_NonTrivial? a, MR.CS.CSharp._ByValueOptOpt_NonTrivial? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28983,7 +28983,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optnontriv_ptr`.
-            /// Parameter `c` defaults to `&default_optnontriv`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_optnontriv`.
             public static unsafe MR.CS.Std.Optional_MRCSharpNonTrivial? TestOptnontrivPtr(MR.CS.Std.Optional_MRCSharpNonTrivial? a, MR.CS.Std.Optional_MRCSharpNonTrivial? b = null, MR.CS.Std._InOptMut_Optional_MRCSharpNonTrivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -28994,7 +28994,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optnontriv_cptr`.
-            /// Parameter `c` defaults to `&default_optnontriv`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_optnontriv`.
             public static unsafe MR.CS.Std.Const_Optional_MRCSharpNonTrivial? TestOptnontrivCptr(MR.CS.Std.Const_Optional_MRCSharpNonTrivial? a, MR.CS.Std.Const_Optional_MRCSharpNonTrivial? b = null, MR.CS.Std._InOptConst_Optional_MRCSharpNonTrivial? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29005,8 +29005,8 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optshexp`.
-            /// Parameter `b` defaults to `default_optshexp`.
-            /// Parameter `c` defaults to `default_optshexp`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optshexp`.
+            /// Parameter `c` defaults to `MR::CSharp::default_optshexp`.
             public static unsafe MR.CS.Std.Optional_MRCSharpExposedLayoutSh TestOptshexp(MR.CS.CSharp._InOpt_ExposedLayoutSh a, MR.CS.Std.Const_Optional_MRCSharpExposedLayoutSh? b = null, MR.CS.Std.Const_Optional_MRCSharpExposedLayoutSh? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29016,7 +29016,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optshexp_ref`.
-            /// Parameter `b` defaults to `default_optshexp`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optshexp`.
             public static unsafe MR.CS.Std.Optional_MRCSharpExposedLayoutSh TestOptshexpRef(MR.CS.Std.Optional_MRCSharpExposedLayoutSh a, MR.CS.Std.Optional_MRCSharpExposedLayoutSh? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29026,7 +29026,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optshexp_cref`.
-            /// Parameter `b` defaults to `default_optshexp`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optshexp`.
             public static unsafe MR.CS.Std.Const_Optional_MRCSharpExposedLayoutSh TestOptshexpCref(MR.CS.CSharp._InOpt_ExposedLayoutSh a, MR.CS.Std.Const_Optional_MRCSharpExposedLayoutSh? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29036,7 +29036,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optshexp_ptr`.
-            /// Parameter `c` defaults to `&default_optshexp`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_optshexp`.
             public static unsafe MR.CS.Std.Optional_MRCSharpExposedLayoutSh? TestOptshexpPtr(MR.CS.Std.Optional_MRCSharpExposedLayoutSh? a, MR.CS.Std.Optional_MRCSharpExposedLayoutSh? b = null, MR.CS.Std._InOptMut_Optional_MRCSharpExposedLayoutSh? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29047,7 +29047,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optshexp_cptr`.
-            /// Parameter `c` defaults to `&default_optshexp`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_optshexp`.
             public static unsafe MR.CS.Std.Const_Optional_MRCSharpExposedLayoutSh? TestOptshexpCptr(MR.CS.Std.Const_Optional_MRCSharpExposedLayoutSh? a, MR.CS.Std.Const_Optional_MRCSharpExposedLayoutSh? b = null, MR.CS.Std._InOptConst_Optional_MRCSharpExposedLayoutSh? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29058,8 +29058,8 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optshtriv`.
-            /// Parameter `b` defaults to `default_optshtriv`.
-            /// Parameter `c` defaults to `default_optshtriv`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optshtriv`.
+            /// Parameter `c` defaults to `MR::CSharp::default_optshtriv`.
             public static unsafe MR.CS.Std.Optional_MRCSharpSA TestOptshtriv(MR.CS.CSharp.Const_SA? a, MR.CS.Std.Const_Optional_MRCSharpSA? b = null, MR.CS.Std.Const_Optional_MRCSharpSA? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29069,7 +29069,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optshtriv_ref`.
-            /// Parameter `b` defaults to `default_optshtriv`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optshtriv`.
             public static unsafe MR.CS.Std.Optional_MRCSharpSA TestOptshtrivRef(MR.CS.Std.Optional_MRCSharpSA a, MR.CS.Std.Optional_MRCSharpSA? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29079,7 +29079,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optshtriv_cref`.
-            /// Parameter `b` defaults to `default_optshtriv`.
+            /// Parameter `b` defaults to `MR::CSharp::default_optshtriv`.
             public static unsafe MR.CS.Std.Const_Optional_MRCSharpSA TestOptshtrivCref(MR.CS.CSharp.Const_SA? a, MR.CS.Std.Const_Optional_MRCSharpSA? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29089,7 +29089,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optshtriv_ptr`.
-            /// Parameter `c` defaults to `&default_optshtriv`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_optshtriv`.
             public static unsafe MR.CS.Std.Optional_MRCSharpSA? TestOptshtrivPtr(MR.CS.Std.Optional_MRCSharpSA? a, MR.CS.Std.Optional_MRCSharpSA? b = null, MR.CS.Std._InOptMut_Optional_MRCSharpSA? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29100,7 +29100,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_optshtriv_cptr`.
-            /// Parameter `c` defaults to `&default_optshtriv`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_optshtriv`.
             public static unsafe MR.CS.Std.Const_Optional_MRCSharpSA? TestOptshtrivCptr(MR.CS.Std.Const_Optional_MRCSharpSA? a, MR.CS.Std.Const_Optional_MRCSharpSA? b = null, MR.CS.Std._InOptConst_Optional_MRCSharpSA? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29147,7 +29147,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_variant`.
-            /// Parameter `b` defaults to `default_variant`.
+            /// Parameter `b` defaults to `MR::CSharp::default_variant`.
             public static unsafe MR.CS.Std.Variant_StdMonostate_Int_Float TestVariant(MR.CS.Std.Const_Variant_StdMonostate_Int_Float a, MR.CS.Std.Const_Variant_StdMonostate_Int_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29157,7 +29157,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_variant_ref`.
-            /// Parameter `b` defaults to `default_variant`.
+            /// Parameter `b` defaults to `MR::CSharp::default_variant`.
             public static unsafe MR.CS.Std.Variant_StdMonostate_Int_Float TestVariantRef(MR.CS.Std.Variant_StdMonostate_Int_Float a, MR.CS.Std.Variant_StdMonostate_Int_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29167,7 +29167,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_variant_cref`.
-            /// Parameter `b` defaults to `default_variant`.
+            /// Parameter `b` defaults to `MR::CSharp::default_variant`.
             public static unsafe MR.CS.Std.Const_Variant_StdMonostate_Int_Float TestVariantCref(MR.CS.Std.Const_Variant_StdMonostate_Int_Float a, MR.CS.Std.Const_Variant_StdMonostate_Int_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29177,7 +29177,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_variant_ptr`.
-            /// Parameter `b` defaults to `&default_variant`.
+            /// Parameter `b` defaults to `&MR::CSharp::default_variant`.
             public static unsafe MR.CS.Std.Variant_StdMonostate_Int_Float? TestVariantPtr(MR.CS.Std.Variant_StdMonostate_Int_Float? a, MR.CS.Std._InOptMut_Variant_StdMonostate_Int_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29188,7 +29188,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_variant_cptr`.
-            /// Parameter `b` defaults to `&default_variant`.
+            /// Parameter `b` defaults to `&MR::CSharp::default_variant`.
             public static unsafe MR.CS.Std.Const_Variant_StdMonostate_Int_Float? TestVariantCptr(MR.CS.Std.Const_Variant_StdMonostate_Int_Float? a, MR.CS.Std._InOptConst_Variant_StdMonostate_Int_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29246,7 +29246,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_uniqueptr`.
-            /// Parameter `b` defaults to `std::move(default_uniqueptr)`.
+            /// Parameter `b` defaults to `std::move(MR::CSharp::default_uniqueptr)`.
             public static unsafe void *TestUniqueptr(void *a, void **b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29256,7 +29256,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_uniqueptr_ref`.
-            /// Parameter `b` defaults to `default_uniqueptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_uniqueptr`.
             public static unsafe MR.CS.Std.UniquePtr_Int TestUniqueptrRef(MR.CS.Std.UniquePtr_Int a, MR.CS.Std.UniquePtr_Int? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29266,7 +29266,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_uniqueptr_cref`.
-            /// Parameter `b` defaults to `default_uniqueptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_uniqueptr`.
             public static unsafe MR.CS.Std.Const_UniquePtr_Int TestUniqueptrCref(MR.CS.Std.Const_UniquePtr_Int a, MR.CS.Std.Const_UniquePtr_Int? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29276,7 +29276,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_uniqueptr_ptr`.
-            /// Parameter `c` defaults to `&default_uniqueptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_uniqueptr`.
             public static unsafe MR.CS.Std.UniquePtr_Int? TestUniqueptrPtr(MR.CS.Std.UniquePtr_Int? a, MR.CS.Std.UniquePtr_Int? b = null, MR.CS.Std._InOptMut_UniquePtr_Int? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29287,7 +29287,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_uniqueptr_cptr`.
-            /// Parameter `c` defaults to `&default_uniqueptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_uniqueptr`.
             public static unsafe MR.CS.Std.Const_UniquePtr_Int? TestUniqueptrCptr(MR.CS.Std.Const_UniquePtr_Int? a, MR.CS.Std.Const_UniquePtr_Int? b = null, MR.CS.Std._InOptConst_UniquePtr_Int? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29298,7 +29298,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarr_ref`.
-            /// Parameter `b` defaults to `default_plainarr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_plainarr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref MR.CS.ArrayInt42 TestPlainarrRef(ref MR.CS.ArrayInt42 a, MR.CS.ArrayInt42 *b = null)
             {
@@ -29312,7 +29312,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarr_cref`.
-            /// Parameter `b` defaults to `default_plainarr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_plainarr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref readonly MR.CS.ConstArrayInt42 TestPlainarrCref(in MR.CS.ConstArrayInt42 a, MR.CS.ConstArrayInt42 *b = null)
             {
@@ -29326,7 +29326,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarr_rref`.
-            /// Parameter `b` defaults to `(MR::CSharp::PlainArray&&)default_plainarr`.
+            /// Parameter `b` defaults to `(MR::CSharp::PlainArray&&)MR::CSharp::default_plainarr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref MR.CS.ArrayInt42 TestPlainarrRref(MR.CS.Misc._MoveRef _move_a, ref MR.CS.ArrayInt42 a, MR.CS.Misc._MoveRef _move_b = default, MR.CS.ArrayInt42 *b = null)
             {
@@ -29340,7 +29340,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarr_crref`.
-            /// Parameter `b` defaults to `(MR::CSharp::PlainArray&&)default_plainarr`.
+            /// Parameter `b` defaults to `(MR::CSharp::PlainArray&&)MR::CSharp::default_plainarr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref readonly MR.CS.ConstArrayInt42 TestPlainarrCrref(MR.CS.Misc._MoveRef _move_a, in MR.CS.ConstArrayInt42 a, MR.CS.Misc._MoveRef _move_b = default, MR.CS.ConstArrayInt42 *b = null)
             {
@@ -29354,7 +29354,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarr_ptr`.
-            /// Parameter `c` defaults to `&default_plainarr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_plainarr`.
             public static unsafe MR.CS.ArrayInt42 *TestPlainarrPtr(MR.CS.ArrayInt42 *a, MR.CS.ArrayInt42 *b = null, MR.CS.ArrayInt42 **c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29364,7 +29364,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarr_cptr`.
-            /// Parameter `c` defaults to `&default_plainarr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_plainarr`.
             public static unsafe MR.CS.ConstArrayInt42 *TestPlainarrCptr(MR.CS.ConstArrayInt42 *a, MR.CS.ConstArrayInt42 *b = null, MR.CS.ConstArrayInt42 **c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29374,7 +29374,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarr2_ref`.
-            /// Parameter `b` defaults to `default_plainarr2`.
+            /// Parameter `b` defaults to `MR::CSharp::default_plainarr2`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref MR.CS.ArrayInt10_20 TestPlainarr2Ref(ref MR.CS.ArrayInt10_20 a, MR.CS.ArrayInt10_20 *b = null)
             {
@@ -29388,7 +29388,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarr2_cref`.
-            /// Parameter `b` defaults to `default_plainarr2`.
+            /// Parameter `b` defaults to `MR::CSharp::default_plainarr2`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref readonly MR.CS.ConstArrayInt10_20 TestPlainarr2Cref(in MR.CS.ConstArrayInt10_20 a, MR.CS.ConstArrayInt10_20 *b = null)
             {
@@ -29402,7 +29402,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarr2_rref`.
-            /// Parameter `b` defaults to `(MR::CSharp::PlainArray2&&)default_plainarr2`.
+            /// Parameter `b` defaults to `(MR::CSharp::PlainArray2&&)MR::CSharp::default_plainarr2`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref MR.CS.ArrayInt10_20 TestPlainarr2Rref(MR.CS.Misc._MoveRef _move_a, ref MR.CS.ArrayInt10_20 a, MR.CS.Misc._MoveRef _move_b = default, MR.CS.ArrayInt10_20 *b = null)
             {
@@ -29416,7 +29416,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarr2_crref`.
-            /// Parameter `b` defaults to `(MR::CSharp::PlainArray2&&)default_plainarr2`.
+            /// Parameter `b` defaults to `(MR::CSharp::PlainArray2&&)MR::CSharp::default_plainarr2`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref readonly MR.CS.ConstArrayInt10_20 TestPlainarr2Crref(MR.CS.Misc._MoveRef _move_a, in MR.CS.ConstArrayInt10_20 a, MR.CS.Misc._MoveRef _move_b = default, MR.CS.ConstArrayInt10_20 *b = null)
             {
@@ -29430,7 +29430,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarr2_ptr`.
-            /// Parameter `c` defaults to `&default_plainarr2`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_plainarr2`.
             public static unsafe MR.CS.ArrayInt10_20 *TestPlainarr2Ptr(MR.CS.ArrayInt10_20 *a, MR.CS.ArrayInt10_20 *b = null, MR.CS.ArrayInt10_20 **c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29440,7 +29440,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarr2_cptr`.
-            /// Parameter `c` defaults to `&default_plainarr2`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_plainarr2`.
             public static unsafe MR.CS.ConstArrayInt10_20 *TestPlainarr2Cptr(MR.CS.ConstArrayInt10_20 *a, MR.CS.ConstArrayInt10_20 *b = null, MR.CS.ConstArrayInt10_20 **c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29450,7 +29450,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarrenum_ref`.
-            /// Parameter `b` defaults to `default_plainarrenum`.
+            /// Parameter `b` defaults to `MR::CSharp::default_plainarrenum`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref MR.CS.CSharp.ArrayE1_42 TestPlainarrenumRef(ref MR.CS.CSharp.ArrayE1_42 a, MR.CS.CSharp.ArrayE1_42 *b = null)
             {
@@ -29464,7 +29464,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarrenum_cref`.
-            /// Parameter `b` defaults to `default_plainarrenum`.
+            /// Parameter `b` defaults to `MR::CSharp::default_plainarrenum`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref readonly MR.CS.CSharp.ConstArrayE1_42 TestPlainarrenumCref(in MR.CS.CSharp.ConstArrayE1_42 a, MR.CS.CSharp.ConstArrayE1_42 *b = null)
             {
@@ -29478,7 +29478,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarrenum_ptr`.
-            /// Parameter `c` defaults to `&default_plainarrenum`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_plainarrenum`.
             public static unsafe MR.CS.CSharp.ArrayE1_42 *TestPlainarrenumPtr(MR.CS.CSharp.ArrayE1_42 *a, MR.CS.CSharp.ArrayE1_42 *b = null, MR.CS.CSharp.ArrayE1_42 **c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29488,7 +29488,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarrenum_cptr`.
-            /// Parameter `c` defaults to `&default_plainarrenum`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_plainarrenum`.
             public static unsafe MR.CS.CSharp.ConstArrayE1_42 *TestPlainarrenumCptr(MR.CS.CSharp.ConstArrayE1_42 *a, MR.CS.CSharp.ConstArrayE1_42 *b = null, MR.CS.CSharp.ConstArrayE1_42 **c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29498,7 +29498,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarrenum2_ref`.
-            /// Parameter `b` defaults to `default_plainarrenum2`.
+            /// Parameter `b` defaults to `MR::CSharp::default_plainarrenum2`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref MR.CS.CSharp.ArrayE1_10_20 TestPlainarrenum2Ref(ref MR.CS.CSharp.ArrayE1_10_20 a, MR.CS.CSharp.ArrayE1_10_20 *b = null)
             {
@@ -29512,7 +29512,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarrenum2_cref`.
-            /// Parameter `b` defaults to `default_plainarrenum2`.
+            /// Parameter `b` defaults to `MR::CSharp::default_plainarrenum2`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref readonly MR.CS.CSharp.ConstArrayE1_10_20 TestPlainarrenum2Cref(in MR.CS.CSharp.ConstArrayE1_10_20 a, MR.CS.CSharp.ConstArrayE1_10_20 *b = null)
             {
@@ -29526,7 +29526,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarrenum2_ptr`.
-            /// Parameter `c` defaults to `&default_plainarrenum2`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_plainarrenum2`.
             public static unsafe MR.CS.CSharp.ArrayE1_10_20 *TestPlainarrenum2Ptr(MR.CS.CSharp.ArrayE1_10_20 *a, MR.CS.CSharp.ArrayE1_10_20 *b = null, MR.CS.CSharp.ArrayE1_10_20 **c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29536,7 +29536,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_plainarrenum2_cptr`.
-            /// Parameter `c` defaults to `&default_plainarrenum2`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_plainarrenum2`.
             public static unsafe MR.CS.CSharp.ConstArrayE1_10_20 *TestPlainarrenum2Cptr(MR.CS.CSharp.ConstArrayE1_10_20 *a, MR.CS.CSharp.ConstArrayE1_10_20 *b = null, MR.CS.CSharp.ConstArrayE1_10_20 **c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29571,7 +29571,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_intptr_ref`.
-            /// Parameter `b` defaults to `default_intptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_intptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref int *TestIntptrRef(ref int *a, int **b = null)
             {
@@ -29585,7 +29585,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_intptr_cref`.
-            /// Parameter `b` defaults to `default_intptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_intptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref readonly int *TestIntptrCref(in int *a, int **b = null)
             {
@@ -29599,7 +29599,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_intptr_ptr`.
-            /// Parameter `c` defaults to `&default_intptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_intptr`.
             public static unsafe int **TestIntptrPtr(int **a, int **b = null, int ***c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29609,7 +29609,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_intptr_cptr`.
-            /// Parameter `c` defaults to `&default_intptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_intptr`.
             public static unsafe int **TestIntptrCptr(int **a, int **b = null, int ***c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29619,7 +29619,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_intcptr_ref`.
-            /// Parameter `b` defaults to `default_intcptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_intcptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref int *TestIntcptrRef(ref int *a, int **b = null)
             {
@@ -29633,7 +29633,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_intcptr_cref`.
-            /// Parameter `b` defaults to `default_intcptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_intcptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref readonly int *TestIntcptrCref(in int *a, int **b = null)
             {
@@ -29647,7 +29647,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_intcptr_ptr`.
-            /// Parameter `c` defaults to `&default_intcptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_intcptr`.
             public static unsafe int **TestIntcptrPtr(int **a, int **b = null, int ***c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29657,7 +29657,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_intcptr_cptr`.
-            /// Parameter `c` defaults to `&default_intcptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_intcptr`.
             public static unsafe int **TestIntcptrCptr(int **a, int **b = null, int ***c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29667,7 +29667,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_intptrptr_ref`.
-            /// Parameter `b` defaults to `default_intptrptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_intptrptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref int **TestIntptrptrRef(ref int **a, int ***b = null)
             {
@@ -29681,7 +29681,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_intptrptr_cref`.
-            /// Parameter `b` defaults to `default_intptrptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_intptrptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref readonly int **TestIntptrptrCref(in int **a, int ***b = null)
             {
@@ -29695,7 +29695,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_intptrptr_ptr`.
-            /// Parameter `c` defaults to `&default_intptrptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_intptrptr`.
             public static unsafe int ***TestIntptrptrPtr(int ***a, int ***b = null, int ****c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29705,7 +29705,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_intptrptr_cptr`.
-            /// Parameter `c` defaults to `&default_intptrptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_intptrptr`.
             public static unsafe int ***TestIntptrptrCptr(int ***a, int ***b = null, int ****c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29715,7 +29715,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_voidptr_ref`.
-            /// Parameter `b` defaults to `default_voidptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_voidptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref void *TestVoidptrRef(ref void *a, void **b = null)
             {
@@ -29729,7 +29729,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_voidptr_cref`.
-            /// Parameter `b` defaults to `default_voidptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_voidptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref readonly void *TestVoidptrCref(in void *a, void **b = null)
             {
@@ -29743,7 +29743,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_voidptr_ptr`.
-            /// Parameter `c` defaults to `&default_voidptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_voidptr`.
             public static unsafe void **TestVoidptrPtr(void **a, void **b = null, void ***c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29753,7 +29753,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_voidptr_cptr`.
-            /// Parameter `c` defaults to `&default_voidptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_voidptr`.
             public static unsafe void **TestVoidptrCptr(void **a, void **b = null, void ***c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29763,7 +29763,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_voidptrptr_ref`.
-            /// Parameter `b` defaults to `default_voidptrptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_voidptrptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref void **TestVoidptrptrRef(ref void **a, void ***b = null)
             {
@@ -29777,7 +29777,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_voidptrptr_cref`.
-            /// Parameter `b` defaults to `default_voidptrptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_voidptrptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref readonly void **TestVoidptrptrCref(in void **a, void ***b = null)
             {
@@ -29791,7 +29791,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_voidptrptr_ptr`.
-            /// Parameter `c` defaults to `&default_voidptrptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_voidptrptr`.
             public static unsafe void ***TestVoidptrptrPtr(void ***a, void ***b = null, void ****c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29801,7 +29801,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_voidptrptr_cptr`.
-            /// Parameter `c` defaults to `&default_voidptrptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_voidptrptr`.
             public static unsafe void ***TestVoidptrptrCptr(void ***a, void ***b = null, void ****c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29811,7 +29811,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_arrptr_ref`.
-            /// Parameter `b` defaults to `default_arrptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_arrptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref MR.CS.ArrayInt42 *TestArrptrRef(ref MR.CS.ArrayInt42 *a, MR.CS.ArrayInt42 **b = null)
             {
@@ -29825,7 +29825,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_arrptr_cref`.
-            /// Parameter `b` defaults to `default_arrptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_arrptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref readonly MR.CS.ArrayInt42 *TestArrptrCref(in MR.CS.ArrayInt42 *a, MR.CS.ArrayInt42 **b = null)
             {
@@ -29839,7 +29839,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_arrptr_ptr`.
-            /// Parameter `c` defaults to `&default_arrptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_arrptr`.
             public static unsafe MR.CS.ArrayInt42 **TestArrptrPtr(MR.CS.ArrayInt42 **a, MR.CS.ArrayInt42 **b = null, MR.CS.ArrayInt42 ***c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29849,7 +29849,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_arrptr_cptr`.
-            /// Parameter `c` defaults to `&default_arrptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_arrptr`.
             public static unsafe MR.CS.ArrayInt42 **TestArrptrCptr(MR.CS.ArrayInt42 **a, MR.CS.ArrayInt42 **b = null, MR.CS.ArrayInt42 ***c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29859,7 +29859,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_arrcptr_ref`.
-            /// Parameter `b` defaults to `default_arrcptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_arrcptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref MR.CS.ConstArrayInt42 *TestArrcptrRef(ref MR.CS.ConstArrayInt42 *a, MR.CS.ConstArrayInt42 **b = null)
             {
@@ -29873,7 +29873,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_arrcptr_cref`.
-            /// Parameter `b` defaults to `default_arrcptr`.
+            /// Parameter `b` defaults to `MR::CSharp::default_arrcptr`.
             /// In C++ this function returns an rvalue reference.
             public static unsafe ref readonly MR.CS.ConstArrayInt42 *TestArrcptrCref(in MR.CS.ConstArrayInt42 *a, MR.CS.ConstArrayInt42 **b = null)
             {
@@ -29887,7 +29887,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_arrcptr_ptr`.
-            /// Parameter `c` defaults to `&default_arrcptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_arrcptr`.
             public static unsafe MR.CS.ConstArrayInt42 **TestArrcptrPtr(MR.CS.ConstArrayInt42 **a, MR.CS.ConstArrayInt42 **b = null, MR.CS.ConstArrayInt42 ***c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -29897,7 +29897,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_arrcptr_cptr`.
-            /// Parameter `c` defaults to `&default_arrcptr`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_arrcptr`.
             public static unsafe MR.CS.ConstArrayInt42 **TestArrcptrCptr(MR.CS.ConstArrayInt42 **a, MR.CS.ConstArrayInt42 **b = null, MR.CS.ConstArrayInt42 ***c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30263,7 +30263,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_int_ref`.
-            /// Parameter `b` defaults to `default_expected_int`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_int`.
             public static unsafe MR.CS.Std.Expected_Int_Float TestExpectedIntRef(MR.CS.Std.Expected_Int_Float a, MR.CS.Std.Expected_Int_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30273,7 +30273,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_int_cref`.
-            /// Parameter `b` defaults to `default_expected_int`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_int`.
             public static unsafe MR.CS.Std.Const_Expected_Int_Float TestExpectedIntCref(MR.CS.Std.Const_Expected_Int_Float a, MR.CS.Std.Const_Expected_Int_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30283,7 +30283,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_int_ptr`.
-            /// Parameter `c` defaults to `&default_expected_int`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_int`.
             public static unsafe MR.CS.Std.Expected_Int_Float? TestExpectedIntPtr(MR.CS.Std.Expected_Int_Float? a, MR.CS.Std.Expected_Int_Float? b = null, MR.CS.Std._InOptMut_Expected_Int_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30294,7 +30294,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_int_cptr`.
-            /// Parameter `c` defaults to `&default_expected_int`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_int`.
             public static unsafe MR.CS.Std.Const_Expected_Int_Float? TestExpectedIntCptr(MR.CS.Std.Const_Expected_Int_Float? a, MR.CS.Std.Const_Expected_Int_Float? b = null, MR.CS.Std._InOptConst_Expected_Int_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30317,7 +30317,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_void_ref`.
-            /// Parameter `b` defaults to `default_expected_void`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_void`.
             public static unsafe MR.CS.Std.Expected_Void_Float TestExpectedVoidRef(MR.CS.Std.Expected_Void_Float a, MR.CS.Std.Expected_Void_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30327,7 +30327,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_void_cref`.
-            /// Parameter `b` defaults to `default_expected_void`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_void`.
             public static unsafe MR.CS.Std.Const_Expected_Void_Float TestExpectedVoidCref(MR.CS.Std.Const_Expected_Void_Float a, MR.CS.Std.Const_Expected_Void_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30337,7 +30337,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_void_ptr`.
-            /// Parameter `c` defaults to `&default_expected_void`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_void`.
             public static unsafe MR.CS.Std.Expected_Void_Float? TestExpectedVoidPtr(MR.CS.Std.Expected_Void_Float? a, MR.CS.Std.Expected_Void_Float? b = null, MR.CS.Std._InOptMut_Expected_Void_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30348,7 +30348,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_void_cptr`.
-            /// Parameter `c` defaults to `&default_expected_void`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_void`.
             public static unsafe MR.CS.Std.Const_Expected_Void_Float? TestExpectedVoidCptr(MR.CS.Std.Const_Expected_Void_Float? a, MR.CS.Std.Const_Expected_Void_Float? b = null, MR.CS.Std._InOptConst_Expected_Void_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30372,7 +30372,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_enum_ref`.
-            /// Parameter `b` defaults to `default_expected_enum`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_enum`.
             public static unsafe MR.CS.Std.Expected_MRCSharpE1_Float TestExpectedEnumRef(MR.CS.Std.Expected_MRCSharpE1_Float a, MR.CS.Std.Expected_MRCSharpE1_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30382,7 +30382,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_enum_cref`.
-            /// Parameter `b` defaults to `default_expected_enum`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_enum`.
             public static unsafe MR.CS.Std.Const_Expected_MRCSharpE1_Float TestExpectedEnumCref(MR.CS.Std.Const_Expected_MRCSharpE1_Float a, MR.CS.Std.Const_Expected_MRCSharpE1_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30392,7 +30392,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_enum_ptr`.
-            /// Parameter `c` defaults to `&default_expected_enum`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_enum`.
             public static unsafe MR.CS.Std.Expected_MRCSharpE1_Float? TestExpectedEnumPtr(MR.CS.Std.Expected_MRCSharpE1_Float? a, MR.CS.Std.Expected_MRCSharpE1_Float? b = null, MR.CS.Std._InOptMut_Expected_MRCSharpE1_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30403,7 +30403,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_enum_cptr`.
-            /// Parameter `c` defaults to `&default_expected_enum`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_enum`.
             public static unsafe MR.CS.Std.Const_Expected_MRCSharpE1_Float? TestExpectedEnumCptr(MR.CS.Std.Const_Expected_MRCSharpE1_Float? a, MR.CS.Std.Const_Expected_MRCSharpE1_Float? b = null, MR.CS.Std._InOptConst_Expected_MRCSharpE1_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30427,7 +30427,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_triv_ref`.
-            /// Parameter `b` defaults to `default_expected_triv`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_triv`.
             public static unsafe MR.CS.Std.Expected_MRCSharpTrivial_Float TestExpectedTrivRef(MR.CS.Std.Expected_MRCSharpTrivial_Float a, MR.CS.Std.Expected_MRCSharpTrivial_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30437,7 +30437,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_triv_cref`.
-            /// Parameter `b` defaults to `default_expected_triv`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_triv`.
             public static unsafe MR.CS.Std.Const_Expected_MRCSharpTrivial_Float TestExpectedTrivCref(MR.CS.Std.Const_Expected_MRCSharpTrivial_Float a, MR.CS.Std.Const_Expected_MRCSharpTrivial_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30447,7 +30447,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_triv_ptr`.
-            /// Parameter `c` defaults to `&default_expected_triv`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_triv`.
             public static unsafe MR.CS.Std.Expected_MRCSharpTrivial_Float? TestExpectedTrivPtr(MR.CS.Std.Expected_MRCSharpTrivial_Float? a, MR.CS.Std.Expected_MRCSharpTrivial_Float? b = null, MR.CS.Std._InOptMut_Expected_MRCSharpTrivial_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30458,7 +30458,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_triv_cptr`.
-            /// Parameter `c` defaults to `&default_expected_triv`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_triv`.
             public static unsafe MR.CS.Std.Const_Expected_MRCSharpTrivial_Float? TestExpectedTrivCptr(MR.CS.Std.Const_Expected_MRCSharpTrivial_Float? a, MR.CS.Std.Const_Expected_MRCSharpTrivial_Float? b = null, MR.CS.Std._InOptConst_Expected_MRCSharpTrivial_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30482,7 +30482,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_nontriv_ref`.
-            /// Parameter `b` defaults to `default_expected_nontriv`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_nontriv`.
             public static unsafe MR.CS.Std.Expected_MRCSharpNonTrivial_Float TestExpectedNontrivRef(MR.CS.Std.Expected_MRCSharpNonTrivial_Float a, MR.CS.Std.Expected_MRCSharpNonTrivial_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30492,7 +30492,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_nontriv_cref`.
-            /// Parameter `b` defaults to `default_expected_nontriv`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_nontriv`.
             public static unsafe MR.CS.Std.Const_Expected_MRCSharpNonTrivial_Float TestExpectedNontrivCref(MR.CS.Std.Const_Expected_MRCSharpNonTrivial_Float a, MR.CS.Std.Const_Expected_MRCSharpNonTrivial_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30502,7 +30502,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_nontriv_ptr`.
-            /// Parameter `c` defaults to `&default_expected_nontriv`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_nontriv`.
             public static unsafe MR.CS.Std.Expected_MRCSharpNonTrivial_Float? TestExpectedNontrivPtr(MR.CS.Std.Expected_MRCSharpNonTrivial_Float? a, MR.CS.Std.Expected_MRCSharpNonTrivial_Float? b = null, MR.CS.Std._InOptMut_Expected_MRCSharpNonTrivial_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30513,7 +30513,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_nontriv_cptr`.
-            /// Parameter `c` defaults to `&default_expected_nontriv`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_nontriv`.
             public static unsafe MR.CS.Std.Const_Expected_MRCSharpNonTrivial_Float? TestExpectedNontrivCptr(MR.CS.Std.Const_Expected_MRCSharpNonTrivial_Float? a, MR.CS.Std.Const_Expected_MRCSharpNonTrivial_Float? b = null, MR.CS.Std._InOptConst_Expected_MRCSharpNonTrivial_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30537,7 +30537,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_shared_ref`.
-            /// Parameter `b` defaults to `default_expected_shared`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_shared`.
             public static unsafe MR.CS.Std.Expected_MRCSharpSA_Float TestExpectedSharedRef(MR.CS.Std.Expected_MRCSharpSA_Float a, MR.CS.Std.Expected_MRCSharpSA_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30547,7 +30547,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_shared_cref`.
-            /// Parameter `b` defaults to `default_expected_shared`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_shared`.
             public static unsafe MR.CS.Std.Const_Expected_MRCSharpSA_Float TestExpectedSharedCref(MR.CS.Std.Const_Expected_MRCSharpSA_Float a, MR.CS.Std.Const_Expected_MRCSharpSA_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30557,7 +30557,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_shared_ptr`.
-            /// Parameter `c` defaults to `&default_expected_shared`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_shared`.
             public static unsafe MR.CS.Std.Expected_MRCSharpSA_Float? TestExpectedSharedPtr(MR.CS.Std.Expected_MRCSharpSA_Float? a, MR.CS.Std.Expected_MRCSharpSA_Float? b = null, MR.CS.Std._InOptMut_Expected_MRCSharpSA_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30568,7 +30568,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_shared_cptr`.
-            /// Parameter `c` defaults to `&default_expected_shared`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_shared`.
             public static unsafe MR.CS.Std.Const_Expected_MRCSharpSA_Float? TestExpectedSharedCptr(MR.CS.Std.Const_Expected_MRCSharpSA_Float? a, MR.CS.Std.Const_Expected_MRCSharpSA_Float? b = null, MR.CS.Std._InOptConst_Expected_MRCSharpSA_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30592,7 +30592,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_exposed_ref`.
-            /// Parameter `b` defaults to `default_expected_exposed`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_exposed`.
             public static unsafe MR.CS.Std.Expected_MRCSharpExposedLayout_Float TestExpectedExposedRef(MR.CS.Std.Expected_MRCSharpExposedLayout_Float a, MR.CS.Std.Expected_MRCSharpExposedLayout_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30602,7 +30602,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_exposed_cref`.
-            /// Parameter `b` defaults to `default_expected_exposed`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_exposed`.
             public static unsafe MR.CS.Std.Const_Expected_MRCSharpExposedLayout_Float TestExpectedExposedCref(MR.CS.Std.Const_Expected_MRCSharpExposedLayout_Float a, MR.CS.Std.Const_Expected_MRCSharpExposedLayout_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30612,7 +30612,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_exposed_ptr`.
-            /// Parameter `c` defaults to `&default_expected_exposed`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_exposed`.
             public static unsafe MR.CS.Std.Expected_MRCSharpExposedLayout_Float? TestExpectedExposedPtr(MR.CS.Std.Expected_MRCSharpExposedLayout_Float? a, MR.CS.Std.Expected_MRCSharpExposedLayout_Float? b = null, MR.CS.Std._InOptMut_Expected_MRCSharpExposedLayout_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30623,7 +30623,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_exposed_cptr`.
-            /// Parameter `c` defaults to `&default_expected_exposed`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_exposed`.
             public static unsafe MR.CS.Std.Const_Expected_MRCSharpExposedLayout_Float? TestExpectedExposedCptr(MR.CS.Std.Const_Expected_MRCSharpExposedLayout_Float? a, MR.CS.Std.Const_Expected_MRCSharpExposedLayout_Float? b = null, MR.CS.Std._InOptConst_Expected_MRCSharpExposedLayout_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30647,7 +30647,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_exposed_shared_ref`.
-            /// Parameter `b` defaults to `default_expected_exposed_shared`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_exposed_shared`.
             public static unsafe MR.CS.Std.Expected_MRCSharpExposedLayoutSh_Float TestExpectedExposedSharedRef(MR.CS.Std.Expected_MRCSharpExposedLayoutSh_Float a, MR.CS.Std.Expected_MRCSharpExposedLayoutSh_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30657,7 +30657,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_exposed_shared_cref`.
-            /// Parameter `b` defaults to `default_expected_exposed_shared`.
+            /// Parameter `b` defaults to `MR::CSharp::default_expected_exposed_shared`.
             public static unsafe MR.CS.Std.Const_Expected_MRCSharpExposedLayoutSh_Float TestExpectedExposedSharedCref(MR.CS.Std.Const_Expected_MRCSharpExposedLayoutSh_Float a, MR.CS.Std.Const_Expected_MRCSharpExposedLayoutSh_Float? b = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30667,7 +30667,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_exposed_shared_ptr`.
-            /// Parameter `c` defaults to `&default_expected_exposed_shared`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_exposed_shared`.
             public static unsafe MR.CS.Std.Expected_MRCSharpExposedLayoutSh_Float? TestExpectedExposedSharedPtr(MR.CS.Std.Expected_MRCSharpExposedLayoutSh_Float? a, MR.CS.Std.Expected_MRCSharpExposedLayoutSh_Float? b = null, MR.CS.Std._InOptMut_Expected_MRCSharpExposedLayoutSh_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();
@@ -30678,7 +30678,7 @@ public static partial class MR
             }
 
             /// Generated from function `MR::CSharp::test_expected_exposed_shared_cptr`.
-            /// Parameter `c` defaults to `&default_expected_exposed_shared`.
+            /// Parameter `c` defaults to `&MR::CSharp::default_expected_exposed_shared`.
             public static unsafe MR.CS.Std.Const_Expected_MRCSharpExposedLayoutSh_Float? TestExpectedExposedSharedCptr(MR.CS.Std.Const_Expected_MRCSharpExposedLayoutSh_Float? a, MR.CS.Std.Const_Expected_MRCSharpExposedLayoutSh_Float? b = null, MR.CS.Std._InOptConst_Expected_MRCSharpExposedLayoutSh_Float? c = null)
             {
                 MR.CS.Misc._Exceptions.Prepare();

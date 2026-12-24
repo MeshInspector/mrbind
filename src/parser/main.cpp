@@ -227,13 +227,15 @@ namespace mrbind
         enum class DefaultArgsMode
         {
             // Adjust default arguments to use fully qualified names. Tell consumers to not add `using namespace` directives that help handle unqualified names.
-            fix,
+            qualified,
             // Adjust default arguments to use fully qualified names, but tell consumers to add `using namespace` anyway just in case.
-            fix_with_using_namespace,
+            qualified_with_using_namespace,
+            #if CLANG_VERSION_MAJOR < 23
             // Don't adjust default arguments, tell consumers to add `using namespace`.
             as_is,
+            #endif
         };
-        DefaultArgsMode default_args_mode = DefaultArgsMode::fix;
+        DefaultArgsMode default_args_mode = DefaultArgsMode::qualified;
 
         // See the comment of `ParsedFileToMacros()` for explanation.
         bool macros_use_pretty_types = false;
@@ -291,6 +293,8 @@ namespace mrbind
             }
         }
 
+        #if CLANG_VERSION_MAJOR < 23
+        // Since Clang 23, `FullyQualifiedName` also affects `DeclRefExpr`s, so this is no longer needed.
         [[nodiscard]] std::string ExpressionToString(const clang::Expr &expr) const
         {
             class PrintingHelper : public clang::PrinterHelper
@@ -327,6 +331,7 @@ namespace mrbind
 
             return ret;
         }
+        #endif
     };
 
     struct LogScope
@@ -887,21 +892,23 @@ namespace mrbind
 
     // Obtains the default argument value as a string, or empty if none.
     // `out_arg` is the argument as written, while `out_arg_cpp` is slightly adjusted to be viable as a C++ expression (i.e. `{...}` has a its type prepended to it).
-    void GetDefaultArgumentStrings(std::optional<DefaultArgument> &out_arg, const clang::ParmVarDecl &param, const VisitorParams &params, const PrintingPolicies &printing_policies)
+    void GetDefaultArgumentStrings(std::optional<DefaultArgument> &out_arg, const clang::ParmVarDecl &param, [[maybe_unused]] const VisitorParams &params, const PrintingPolicies &printing_policies)
     {
         if (const clang::Expr *default_arg = param.getDefaultArg())
         {
             out_arg.emplace();
 
             // Convert the default argument to string.
-            if (params.default_args_mode == VisitorParams::DefaultArgsMode::as_is)
+            #if CLANG_VERSION_MAJOR < 23
+            if (params.default_args_mode != VisitorParams::DefaultArgsMode::as_is)
+            {
+                out_arg->original_spelling = printing_policies.ExpressionToString(*default_arg);
+            }
+            else
+            #endif
             {
                 llvm::raw_string_ostream ss(out_arg->original_spelling);
                 default_arg->printPretty(ss, nullptr, printing_policies.normal);
-            }
-            else
-            {
-                out_arg->original_spelling = printing_policies.ExpressionToString(*default_arg);
             }
 
             // Remove the newlines! They come up if the default argument is a lambda, even despite us setting `clang::PrintingPolicy::IncludeNewlines = false`.
@@ -2263,16 +2270,27 @@ namespace mrbind
             new_class.type_alignment = DivideByByteSize(ctx->getTypeInfo(ctx->getRecordType(decl)).Align);
             #endif
             new_class.declared_in_file = GetDefinitionLocationFile(*decl, new_class.name);
-            // Remove non-canonical template arguments, since I don't know how to do this with a printing policy.
+            // Replace the template arguments as written with the canonical ones, since I don't know how to do this with a printing policy.
             // Testcase: `namespace MR{ template <E> struct X {}; template <> struct X<E::e2> {}; using F = X<MR::E::e1>; using G = X<MR::E::e2>; }`.
             // Without this, this incorrectly prints `E::e2` without `MR::` (REGARDLESS of how the full specialization is spelled!).
+            // For Clang 23+ the list must stay non-null because Clang expects explicit specializations to have one.
             // WARNING: This for some reason seems to crash `GetCommentString()` (last tested on Clang 18), so we do it after. Weird but ok.
             if (auto templ = llvm::dyn_cast<clang::ClassTemplateSpecializationDecl>(decl))
             {
                 #if CLANG_VERSION_MAJOR == 18
                 templ->setTypeAsWritten(nullptr); // This function got removed in Clang 19.
-                #else // CLANG_VERSION_MAJOR >= 19
+                #elif CLANG_VERSION_MAJOR < 23
                 templ->setTemplateArgsAsWritten(nullptr);
+                #else // CLANG_VERSION_MAJOR >= 23
+                if (auto written = templ->getTemplateArgsAsWritten())
+                {
+                    clang::TemplateArgumentListInfo canonical_args(written->getLAngleLoc(), written->getRAngleLoc());
+                    for (const clang::TemplateArgument &arg : templ->getTemplateArgs().asArray())
+                        canonical_args.addArgument(clang::TemplateArgumentLoc(arg, arg.getKind() == clang::TemplateArgument::Declaration
+                            ? clang::TemplateArgumentLocInfo(*ctx, written->getLAngleLoc())
+                            : ci->getSema().getTrivialTemplateArgumentLoc(arg, clang::QualType(), written->getLAngleLoc()).getLocInfo()));
+                    templ->setTemplateArgsAsWritten(canonical_args);
+                }
                 #endif
             }
             if (auto opt = GetPreferredNameFromCustomAttribute(*decl))
@@ -3634,7 +3652,7 @@ namespace mrbind
             // I thought this was fixed in Clang 22. The situation has improved in some cases (at least enum members are fully qualified now),
             //   but namespace-scoped variables are still unqualified in the output.
             // Oh well. We try to fix this ourselves!
-            params->parsed_result.platform_info.default_arguments_need_using_namespace = params->default_args_mode != VisitorParams::DefaultArgsMode::fix;
+            params->parsed_result.platform_info.default_arguments_need_using_namespace = params->default_args_mode != VisitorParams::DefaultArgsMode::qualified;
             // params->parsed_result.platform_info.default_arguments_need_using_namespace = CLANG_VERSION_MAJOR < 22;
         }
 
@@ -3978,21 +3996,34 @@ int main(int raw_argc, char **raw_argv)
                 .arg_names = {"mode"},
                 .desc =
                     "Only adjust this to work around parser bugs. "
-                    "This controls how the default arguments are parsed. "
-                    "The default mode is `fix`, which attempts to make all names in default arguments fully qualified, which is something the generated C/C++ code usually needs. "
-                    "One alternative mode is `as-is`, which leaves the default arguments as is, and sets a flag in the parser output to tell consumers to add `using namespace` to their generated code, "
-                        "which in can work around the missing qualifiers in some simple cases (e.g. not when the qualifiers refer to a class as opposed to a namespace). "
-                    "Another alternative mode is `fix-but-add-using-namespace`, which both attempts to fix the arguments and sets the flag for `using namespace` in case some qualifiers ended up missing.",
+                    "This controls how the default arguments are stringified by the parser. "
+                    "The default mode is `qualified`, which attempts to make all names in default arguments fully qualified, which is something the generated C/C++ code usually needs. "
+                        "In Clang 23 and newer, this functionality is built in. In earlier versions, we emulate it ourselves. "
+                    "One alternative mode is `as-is`. On Clang 23 and newer it makes no difference, but on earlier versions it disables our custom stringification code, and also sets a flag in the parser output to tell the consumers to add `using namespace` to their generated code, "
+                        "which can work around the missing qualifiers in some simple cases (e.g. not when the qualifiers refer to a class as opposed to a namespace). "
+                    "Another alternative mode is `qualified-but-add-using-namespace`, which uses the qualified spelling but sets the flag to enable `using namespace` anyway, in case some qualifiers ended up missing.",
                 .func = [&](mrbind::CommandLineParser::ArgSpan args)
                 {
-                    if (args[0] == "fix")
-                        params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::fix;
+                    if (args[0] == "qualified")
+                    {
+                        params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::qualified;
+                    }
                     else if (args[0] == "as-is")
+                    {
+                        #if CLANG_VERSION_MAJOR < 23
                         params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::as_is;
-                    else if (args[0] == "fix-but-add-using-namespace")
-                        params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::fix_with_using_namespace;
+                        #else
+                        params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::qualified;
+                        #endif
+                    }
+                    else if (args[0] == "qualified-but-add-using-namespace")
+                    {
+                        params.default_args_mode = mrbind::VisitorParams::DefaultArgsMode::qualified_with_using_namespace;
+                    }
                     else
+                    {
                         throw std::runtime_error("Invalid mode passed to `--default-args`: `" + std::string(args[0]) + "`.");
+                    }
                 },
             });
 
@@ -4029,7 +4060,7 @@ int main(int raw_argc, char **raw_argv)
                     "Only makes sense with `--format=macros`. When specified, we try to preserve the original spelling of types in a few places, "
                     "such as in function parameter lists and return types, and in base class lists of classes. In particular, this prevents typedefs from being expanded. "
                     "But also, at the time of writing it can omit namespace/class qualifiers in rare cases, making consuming the parser output harder. In particular, "
-                    "this can cause errors in the Python backend, but those can usually be counteracted by also adding `--default-args=fix-but-add-using-namespace` (or `=as-is`, but that can add its own issues). "
+                    "this can cause errors in the Python backend, but those can usually be counteracted by also adding `--default-args=qualified-but-add-using-namespace` (or `=as-is`, but that can add its own issues). "
                     "This flag adds `#define MR_USING_PRETTY_TYPE_SPELLING` to the generated file.",
                 .func = [&](mrbind::CommandLineParser::ArgSpan)
                 {
