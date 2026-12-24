@@ -6,9 +6,9 @@ MRBind parses C++ headers and can generates bindings for them for the following 
 
 * **C#** - Uses a custom code generator, and uses `[DllImport]` to load the C bindings. The resulting C# assembly can be made cross-platform (at least across all of: Win/Linux/Mac (both x64 and ARM64) and Wasm) as long as you compile the generated C shared library for every platform you want to support.
 
-* **Python** - Uses [pybind11](https://github.com/pybind/pybind11), with some custom logic to better handle certain types.
+* **Python** (legacy version) - Uses [pybind11](https://github.com/pybind/pybind11), with some custom logic to better handle certain types.
 
-* **Rust**, **Java** - Custom generators, call our C bindings like the C# backend. Vibecoded, so live in [a separate aptly named branch](https://github.com/MeshInspector/mrbind/tree/vibecoded), but seem to work fine despite being vibecoded. Also see [note on AI usage below.](#ai-usage-and-policy)
+* **Python**, **Rust**, **Java** - Custom generators, call our C bindings like the C# backend. Vibecoded, so live in [a separate aptly named branch](https://github.com/MeshInspector/mrbind/tree/vibecoded), but we use them in production and they seem to work fine. Also see [note on AI usage below.](#ai-usage-and-policy)
 
 The parser is shared between all the output languages, so the APIs produced for different languages should match closely.
 
@@ -30,13 +30,13 @@ MRBind is meant to cover a large API surface area with minimal effort, but in tu
 
 ### AI usage and policy
 
-All documentation in `master` are handwritten, including this one.
+All documentation in `master` is handwritten, including this readme.
 
-The parser and C/C#/Python backends are handwritten, but I've since received some simple AI contributions that were merged after manual review and cleanup (or manually reimplemented sometimes).
+The parser and C/C#/legacy-Python backends are handwritten, but I've since received some simple AI contributions that were merged after manual review and cleanup (or manually reimplemented sometimes).
 
-Rust and Java backends are a vibecoded contribution, and are kept [in the `vibecoded` branch](https://github.com/MeshInspector/mrbind/tree/vibecoded) to not taint the `master`. They pass some internal tests and seem to work well enough. Their documentation is generated.
+Rust/Java/new-Python backends are a vibecoded contribution, and are kept [in the `vibecoded` branch](https://github.com/MeshInspector/mrbind/tree/vibecoded) to not taint the `master`. They pass some internal tests and seem to work well enough. Their documentation is generated.
 
-While it would be nice to live in a timeline where vibecoding isn't a thing, we aren't in one. I can't refuse vibecoded internal contributions if they are useful, on the grounds of being vibecoded alone. This process is the next best thing I can do.
+While it would be nice to live in a timeline where large-scale vibecoding isn't a thing, we aren't in one. I can't refuse vibecoded internal contributions if they are useful, on the grounds of being vibecoded alone. This process is the next best thing I can do.
 
 ## Usage
 
@@ -78,7 +78,7 @@ Which language features we can expose to the bindings.
 
 It's impotant to note that this only applies to the functions/classes you expose. It's fine if unsupported features appear in code that's not exposed, such as any libraries you use, or your own entities you manually exclude from the bindings.
 
-Feature | C | C# | Python | Comments
+Feature | C | C# | Python (legacy version) | Comments
 ---|---|---|---|---
 Templates                                        | ✅ | ✅ | ✅ | We don't use the templating mechanism in any of the languages, instead the template arguments are baked into the names. Also read about [Adding specific template specializations](/docs/adding_template_specializations.md).
 Customizing type names                           | ✅ | ✅ | ⚠️ | In Python, doesn't work in template arguments. Read about [Customizing type names](/docs/customizing_type_names.md).
@@ -105,7 +105,7 @@ The list includes both standard types, and some types from third-party libraries
 
 If you need something from here that's marked "simple to implement", open an issue.
 
-Type | C | C# | Python | Comments
+Type | C | C# | Python (legacy version) | Comments
 ---|---|---|---|---
 `std::vector`             | ✅ | ✅ | ✅ |
 `std::deque`              | ✅ | ✅ | ❌ | Not yet implemented, should be simple to add.
