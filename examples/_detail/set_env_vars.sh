@@ -8,7 +8,7 @@ if [[ ! -f ../build/mrbind ]]; then
 fi
 
 if [[ ! -f cxx.txt ]]; then
-    echo 'Didn'"'"'t find the `examples/cxx.txt` file. Put your compiler name in there, it usually must be either `clang++` or suffixed with a version, e.g. `clang++-22`.'
+    echo 'Didn'"'"'t find the `examples/cxx.txt` file. Put your compiler name in there, it usually must be either `clang++` or suffixed with a version, e.g. `clang++-23`.'
     exit 1
 fi
 

@@ -2,7 +2,7 @@
 
 MRBind is written in C++ and needs to be compiled before use. There are no binary releases.
 
-MRBind depends on Clang's libraries for parsing, which you have to install. Clang 18 or newer is required. Versions up to 22 are known to work (which the latest version at the time of writing).
+MRBind depends on Clang's libraries for parsing, which you have to install. Clang 18 or newer is required. Versions up to 23 are known to work (which the latest version at the time of writing).
 
 If a new version of Clang is released and I haven't updated this file yet, you can still try it. It might work with no code changes or minimal code changes. Please report the results in a ticket, or send a PR.
 
@@ -11,14 +11,14 @@ If a new version of Clang is released and I haven't updated this file yet, you c
 <details><summary><b>Ubuntu:</b></summary>
 
 ```sh
-CLANG_VER=22
+CLANG_VER=23
 sudo apt install clang-tools-$CLANG_VER libclang-$CLANG_VER-dev llvm-$CLANG_VER-dev
 ```
 
 Newer Clang versions could be missing from the repositories. In that case, use Clang's [official binary packages](https://apt.llvm.org/llvm.sh). This makes it possible to install newer Clang even on older Ubuntu versions:
 
 ```sh
-CLANG_VER=22
+CLANG_VER=23
 wget https://apt.llvm.org/llvm.sh
 chmod +x llvm.sh
 sudo ./llvm.sh $CLANG_VER
