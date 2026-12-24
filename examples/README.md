@@ -10,7 +10,7 @@ Before running those scripts, you need to:
 
 * Compile MRBind [as documented here](/docs/building_mrbind.md), in the directory named `./build`.
 
-* Create a file named `examples/cxx.txt` with your compiler name in it, which must be a version of Clang matching the version of libclang that was used when building MRBind. Typically it will contain either `clang++` or one with a version number, e.g. `clang++-22`.
+* Create a file named `examples/cxx.txt` with your compiler name in it, which must be a version of Clang matching the version of libclang that was used when building MRBind. Typically it will contain either `clang++` or one with a version number, e.g. `clang++-23`.
 
 Then run any of the language-specific examples:
 
