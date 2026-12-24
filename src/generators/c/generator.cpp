@@ -2429,7 +2429,8 @@ namespace mrbind::C
         param.cpp_type = std::move(new_class);
         if (kind.is_const)
             param.cpp_type.AddQualifiers(cppdecl::CvQualifiers::const_);
-        param.cpp_type.AddModifier(cppdecl::Reference{.kind = kind.is_rvalue ? cppdecl::RefQualifier::rvalue : cppdecl::RefQualifier::lvalue});
+        if (kind.kind != Param::Kind::static_)
+            param.cpp_type.AddModifier(cppdecl::Reference{.kind = kind.is_rvalue ? cppdecl::RefQualifier::rvalue : cppdecl::RefQualifier::lvalue});
         param.name = "_this";
     }
 
